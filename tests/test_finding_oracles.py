@@ -24,3 +24,22 @@ def test_other_small_oracles():
     assert oracles['multiplication']('3') == ['1', '2', '2', '11']
     assert oracles['squares']('5\n0 0\n0 2\n2 0\n2 2\n1 1\n') == ['1']
     with pytest.raises(AssertionError): oracles['squares']('2\n0 0\n0 0\n')
+
+
+def test_centroid_all_edge_replacements():
+    assert oracles['centroids']('3\n1 2\n2 3\n') == ['1', '1', '1']
+    assert oracles['centroids']('5\n1 2\n1 3\n1 4\n1 5\n') == ['1', '0', '0', '0', '0']
+    with pytest.raises(AssertionError): oracles['centroids']('4\n1 2\n2 3\n3 1\n')
+
+
+def test_reading_finishes_before_next_reread():
+    assert oracles['reading']('5 5 10 5 4') == ['1']
+    assert oracles['reading']('12 4 12 4 1') == ['3']
+    assert oracles['reading']('15 1 100 0 0') == ['15']
+
+
+def test_lamps_exhaustive_subsets_and_blocked_origin():
+    assert oracles['lamps']('6 2 3\n1 3\n1 2 3\n') == ['6']
+    assert oracles['lamps']('4 3 4\n1 2 3\n1 10 100 1000\n') == ['1000']
+    assert oracles['lamps']('5 1 5\n0\n3 3 3 3 3\n') == ['-1']
+    assert oracles['lamps']('7 4 3\n2 4 5 6\n3 14 15\n') == ['-1']

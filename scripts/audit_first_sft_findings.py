@@ -127,8 +127,83 @@ def squares(test):
     return [str(count)]
 
 
+def centroids(test):
+    # The missing formula in the archived statement is n/2, independently
+    # inspected in the original Codeforces formula image:
+    # https://espresso.codeforces.com/a64c1b2df604f8cfa9acf6716a3cc1424488361e.png
+    lines = test.splitlines(); n = int(lines[0]); assert 2 <= n <= 400_000 and len(lines) == n
+    edges = set()
+    for line in lines[1:]:
+        u, v = map(int, line.split()); assert 1 <= u <= n and 1 <= v <= n and u != v
+        edges.add(tuple(sorted((u-1, v-1))))
+    assert len(edges) == n-1 and n <= 12
+    def components(es, removed=None):
+        remaining = set(range(n))-{removed}; sizes = []
+        while remaining:
+            start = remaining.pop(); group = {start}; pending = [start]
+            while pending:
+                u = pending.pop()
+                for x, y in es:
+                    v = y if x == u else x if y == u else None
+                    if v in remaining:
+                        remaining.remove(v); group.add(v); pending.append(v)
+            sizes.append(len(group))
+        return sizes
+    assert components(edges) == [n]
+    answers = [0]*n
+    def observe(es):
+        for v in range(n):
+            if max(components(es, v)) * 2 <= n: answers[v] = 1
+    observe(edges)
+    # Enumerate every possible edge removal/insertion; retain only trees.
+    for old in edges:
+        rest = edges-{old}
+        for u in range(n):
+            for v in range(u+1, n):
+                new = rest | {(u, v)}
+                if len(new) == n-1 and components(new) == [n]: observe(new)
+    return list(map(str, answers))
+
+
+def reading(test):
+    c, v0, v1, acceleration, overlap = map(int, test.split())
+    assert 1 <= c <= 1000 and 0 <= overlap < v0 <= v1 <= 1000 and 0 <= acceleration <= 1000
+    last_page = days = 0
+    while last_page < c:
+        speed = min(v1, v0+days*acceleration)
+        if days: last_page -= overlap
+        # Simulate individual pages rather than use the candidate's formula.
+        for _ in range(speed):
+            last_page += 1
+            if last_page == c: break
+        days += 1
+    return [str(days)]
+
+
+def lamps(test):
+    lines = test.splitlines(); assert len(lines) == 3
+    n, m, k = map(int, lines[0].split())
+    blocked = list(map(int, lines[1].split())); costs = list(map(int, lines[2].split()))
+    assert 1 <= k <= n <= 10**6 and 0 <= m <= n and len(blocked) == m and len(costs) == k
+    assert all(0 <= x < n for x in blocked) and all(x < y for x, y in zip(blocked, blocked[1:]))
+    assert all(1 <= c <= 10**6 for c in costs) and n <= 14
+    allowed = [x for x in range(n) if x not in blocked]; best = None
+    for power, cost in enumerate(costs, 1):
+        for mask in range(1, 1 << len(allowed)):
+            covered = 0; count = 0
+            for i, position in enumerate(allowed):
+                if mask & (1 << i):
+                    if position > covered: break
+                    covered = max(covered, position+power); count += 1
+            if covered >= n:
+                value = cost*count
+                best = value if best is None else min(best, value)
+    return [str(-1 if best is None else best)]
+
+
 ORACLES = {'1053_C': boxes, '1107_D': compression, '1227_A': segments,
-           '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares}
+           '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares,
+           '709_E': centroids, '820_A': reading, '990_E': lamps}
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
