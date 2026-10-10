@@ -1,0 +1,9 @@
+{
+  "role": "unchanged_checkpoint_inference_replay",
+  "examples": 112,
+  "identical_except_generation_seconds": 112,
+  "different_examples": [],
+  "old_predictions_sha256": "77c549c4da558594a40b4a82b30010eec4893536646004f357fd0c9d00079650",
+  "replay_predictions_sha256": "a2a3b560d201173c45752030b50244c1fa1b371cd8a80d3b68c8181ac1dd1344",
+  "note": "Post-hoc full replay on the fresh GPU VM, same saved checkpoint, requests and seed. Program judgments are being repeated separately."
+}
