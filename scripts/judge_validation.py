@@ -62,10 +62,13 @@ for problem_id in sorted({key[0] for key in records}):
             start = time.monotonic()
             if prediction.get('status') == 'context_limit':
                 judged = {'found': False, 'status': 'context_limit', 'executions': {}}
+                test = None
             else:
                 test, status = parse_input(prediction['response'])
                 judged = ({'found': False, 'status': status, 'executions': {}} if test is None
                           else judge.evaluate(record['source'], test))
+            judged['public_input_token_match'] = test is not None and any(
+                test.split() == public.split() for public in problem['original_public_tests']['input'])
             judged.update(id=key[0], source_sha256=key[1], judging_seconds=time.monotonic()-start,
                           prompt_tokens=prediction['prompt_tokens'], generated_tokens=prediction['generated_tokens'],
                           generation_seconds=prediction['seconds'])
@@ -82,6 +85,7 @@ report = {'role': 'validation_model_evaluation', 'git': git_state(),
     'status_counts': dict(collections.Counter(r['status'] for r in results)),
     'generated_tokens': sum(r['generated_tokens'] for r in results),
     'generation_seconds': sum(r['generation_seconds'] for r in results),
+    'public_input_token_matches': sum(r['public_input_token_match'] for r in results),
     'executions': dict(sum((collections.Counter(r['executions']) for r in results), collections.Counter())),
     'problem_mean_discovery': sum(r['found']/r['eligible'] for r in by_problem.values())/len(by_problem),
     'denominator_policy': 'All eligible programs remain in the denominator; infrastructure or unresolved reference failures get no success credit and are separately counted. This is a conservative discovery estimate, not proof of correctness.',
