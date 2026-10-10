@@ -1,0 +1,30 @@
+"""Log measured JSON reports and provenance to a private W&B project."""
+import argparse
+import json
+from pathlib import Path
+import wandb
+from wandb.apis._generated import CREATE_PROJECT_GQL, UpsertModelInput
+from cexsearch.provenance import git_state
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--project',required=True)
+parser.add_argument('--name',required=True)
+parser.add_argument('--report',type=Path,required=True)
+parser.add_argument('--artifact-file',type=Path,action='append',default=[])
+args=parser.parse_args()
+api=wandb.Api()
+# W&B 0.30 public create_project does not expose access; use the installed
+# generated schema to explicitly establish private visibility before uploading.
+request=UpsertModelInput(name=args.project,entity_name='mohamedsobhi777',access='PRIVATE')
+api._service_api.execute_graphql(CREATE_PROJECT_GQL,{'input':request.model_dump()})
+report=json.loads(args.report.read_text())
+with wandb.init(entity='mohamedsobhi777',project=args.project,name=args.name,
+                job_type='development-audit',config={'provenance':git_state(),'report':str(args.report)},
+                settings=wandb.Settings(save_code=False)) as run:
+    metrics={k:v for k,v in report.items() if isinstance(v,(int,float)) and not isinstance(v,bool)}
+    run.log(metrics)
+    run.summary.update({'role':'development_only','report_file':args.report.name})
+    artifact=wandb.Artifact(args.name,type='research-report',metadata={'role':'development_only'})
+    for path in [args.report,*args.artifact_file]: artifact.add_file(str(path),name=path.name)
+    run.log_artifact(artifact)
+    print('RUN_URL='+run.url,flush=True)

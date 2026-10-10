@@ -1,6 +1,6 @@
 # Learning Efficient Counterexample Search with Execution Feedback
 
-**Status:** research setup and provisional manuscript; no experiments or results yet.
+**Status:** execution harness and development data audit implemented; no trained model results yet.
 
 ## Research question
 
@@ -27,3 +27,11 @@ This paper studies the learning method and search efficiency. The companion proj
 The manuscript uses a standard article layout for drafting. It is not yet formatted for conference submission. Author names and affiliations have not been supplied. The abstract is prospective and must be revised from verified results before submission.
 
 No public license has been selected yet. Dataset and model licenses will be checked before redistribution. A public demo and open-source release are planned for later.
+
+## Running the development pilot
+
+See [pilot protocol](docs/pilot-protocol.md) for reproducible setup and commands, [data audit](docs/data-audit.md) for measured data availability, and [related-work matrix](docs/related-work-matrix.md) for known overlap.
+
+The Python package provides a Docker-isolated C++ compiler/runner and independent validators/oracles for three development tasks. It is not yet the full research benchmark. Training and model inference are not implemented.
+
+Experiment tracking: https://wandb.ai/mohamedsobhi777/counterexample-search-rl

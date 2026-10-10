@@ -6,4 +6,4 @@ The pinned first CodeContests training shard contains 342 problems. Twelve have 
 
 UOJ-Bench was inspected at commit `ce1c006d9f6cf57670d15e62c3e63a08ea669adb`. It contains 1,046 hack records across 331 problems and a 672-problem statement file. The native evaluation scripts require `UOJ_API_KEY`. No root license file was present. It remains a candidate external benchmark; no claims of local oracle equivalence or redistribution permission are made. No judge submissions have been sent.
 
-CodeContests' dataset card declares Apache-2.0. The final artifact release must retain upstream attribution and check applicable rights for source-platform content. The current repository stores only audit metadata and independently authored pilot specifications, not bulk source redistribution.
+CodeContests' dataset card declares CC BY 4.0; its acknowledged components include MIT- and Apache-2.0-licensed sources. The final artifact release must retain upstream attribution and check applicable rights for source-platform content. The current repository stores only audit metadata and independently authored pilot specifications, not bulk source redistribution.
