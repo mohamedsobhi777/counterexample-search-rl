@@ -1,0 +1,105 @@
+{
+  "args": [
+    [
+      "-random",
+      "-cex_seed",
+      "101"
+    ],
+    [
+      "-random",
+      "-cex_seed",
+      "101"
+    ],
+    [
+      "-random",
+      "-cex_seed",
+      "102"
+    ],
+    [
+      "-random",
+      "-cex_seed",
+      "103"
+    ],
+    [
+      "-random",
+      "-cex_seed",
+      "104"
+    ]
+  ],
+  "id": "39_H",
+  "runs": [
+    {
+      "returncode": 0,
+      "seconds": 0.002650517039000988,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2\n"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002425552811473608,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2\n"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0022628293372690678,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "4\n"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002368343062698841,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "9\n"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002275621984153986,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "4\n"
+    }
+  ],
+  "source_sha256": "581c1272806760ce24b5447f35c020899bb2cef747002f9dc391275c6bd39270",
+  "validation": [
+    {
+      "returncode": 0,
+      "seconds": 0.002798209898173809,
+      "status": "ok",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0024053137749433517,
+      "status": "ok",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0025005009956657887,
+      "status": "ok",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002232674974948168,
+      "status": "ok",
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002334705088287592,
+      "status": "ok",
+      "stderr": "",
+      "stdout": ""
+    }
+  ]
+}
