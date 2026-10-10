@@ -1,0 +1,91 @@
+{
+  "adapter_B_nonzero_tensors": 252,
+  "adapter_sha256": "f63d41690b2484fcfbdcd249e60ddd0d3ed5a3508317b246151acce02b7584ff",
+  "cli_observation_note": "Training printed final report, then initial CLI exited with reply timeout; saved report and checkpoint independently verified in a subsequent execution.",
+  "config": {
+    "epochs": 1,
+    "gradient_accumulation": 4,
+    "learning_rate": 0.0001,
+    "lora_alpha": 32,
+    "lora_rank": 16,
+    "max_length": 8192,
+    "max_steps": 4,
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "role": "training_mechanics_development",
+    "seed": 20261010
+  },
+  "dataset_sha256": "5218d50feb61c42dd49a5f536ed13acc8d5e7f098afc28214b3e30633e530210",
+  "excluded_examples": 0,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "included_examples": 72,
+  "included_problems": 12,
+  "limitations": [
+    "Training mechanics check only; no held-out evaluation or learned-improvement claim."
+  ],
+  "manifest": {
+    "dataset_sha256": "5218d50feb61c42dd49a5f536ed13acc8d5e7f098afc28214b3e30633e530210",
+    "examples": 72,
+    "git": {
+      "commit": "76b26585fbd0ce8042639d6757760cd8a0586027",
+      "dirty": false
+    },
+    "input_files_sha256": {
+      "outputs/verified-pool-v1/1007_E-records.json": "852377b20c993b257c36d3d397bb648134bac7bfb917375e01e644932f954afd",
+      "outputs/verified-pool-v1/1007_E.json": "8faf7741a8d58423a90777562c023808ec8a772a4e43e8750a5694ad28ed050c",
+      "outputs/verified-pool-v1/1012_B-records.json": "09773241910b35aeda2fea883ca2251a8e966cbbd77c9e2bdba5b979de5d69e0",
+      "outputs/verified-pool-v1/1012_B.json": "184e8721627907e41da5d6ec5c221e93192d168b35f7823eb9071e4b8b24632a",
+      "outputs/verified-pool-v1/1037_B-records.json": "110b25790733bab1e22e1e4e4dfef0a01cb1aecccb5776707ae0985e22e6e5d5",
+      "outputs/verified-pool-v1/1037_B.json": "6983d0d0fa636f1c265265d3e29b9d9186452e141bfb73e7e907ec9b1414744a",
+      "outputs/verified-pool-v1/1065_F-records.json": "e793d79df1810d86a43c2a27c00ffd15683b457b07bb9715371dbba400784912",
+      "outputs/verified-pool-v1/1065_F.json": "887168552c8c8c209aeb8f377349cd9321d820ef35e9f3796a7f112cb470296d",
+      "outputs/verified-pool-v1/1081_D-records.json": "c86007087f17b97aaab25c8c73ec121d8e16183b408781ab1a6a1b9836ce3eaf",
+      "outputs/verified-pool-v1/1081_D.json": "d9420309e6d88f2e9e52db252f39829b437a5eea4852386e92d7e30b796ff768",
+      "outputs/verified-pool-v1/1081_G-records.json": "ad83b68ccc513aecfb9eb6e5bde3cd309012a95bc2094ea36550c54a4dbf6493",
+      "outputs/verified-pool-v1/1081_G.json": "3ad5ea78fe56dc8365e06a9b37afb561b73f846ef309f5062a31f5ca927be6bf",
+      "outputs/verified-pool-v1/1096_E-records.json": "9ef770792578b21f5296ecb8c0dd0ba2a974a9b09fb36b3222fa467939a2ba94",
+      "outputs/verified-pool-v1/1096_E.json": "a194537932a432a7b662974f8e35c9596bd98ca2ce1640c7bb75437dca95ed6e",
+      "outputs/verified-pool-v1/1101_A-records.json": "3516d496023194732259543c311be107d7d5ef62dbe041c424992e6571c7467b",
+      "outputs/verified-pool-v1/1101_A.json": "1e174693f9995d4592a9b2c15958eb23b87532f867aacdbe8d2cd38d02a4199e",
+      "outputs/verified-pool-v1/1129_D-records.json": "57593de479bd2c3e0778d2789bc6c3716a65193a32647ea4600017aa33e40ba5",
+      "outputs/verified-pool-v1/1129_D.json": "ba1fb559997959d95e1173260c4602b92e6f2ba3ccd0ef14a44cbf0cd418f830",
+      "outputs/verified-pool-v1/1136_D-records.json": "9c7f13f50e777427146174a53a472c29f2bf75d431ab79d3dd48fbf1133db8f1",
+      "outputs/verified-pool-v1/1136_D.json": "d831e8f82ce69949be7e25680aebbb74d8ffaad6ff02f7c08fac00bb1fdf50f9",
+      "outputs/verified-pool-v1/1144_B-records.json": "f71a89c121d7d2bf27a3194c4dab386e332480b373d3b266600d1dbcf7eb6fac",
+      "outputs/verified-pool-v1/1144_B.json": "eaa44be7c54c8afb8604a1d35752090f050d8a0e1faeefe1b60f165311106eed",
+      "outputs/verified-pool-v1/1165_A-records.json": "ec4163847fb78b9e09929fbb35737ca963d60487b71f30486adfe9599d71f940",
+      "outputs/verified-pool-v1/1165_A.json": "60b1f03af33efacad5c56d797d334451638593b25d271f9b83cf9d6ab3d6329a",
+      "outputs/verified-pool-v1/metadata.json": "f05eceba2b80c8e812dc5e0e75bf768224281e37a230ec6e8ecb4ca3239b4b86",
+      "outputs/verified-pool-v1/summary.json": "442e0c2cbc77129f23ef34dd09ae4d770d9073391587569903c6c96ab07b29cf"
+    },
+    "note": "Training witnesses are assistant targets only; no held-out data. Token lengths must be audited before training. No truncation applied.",
+    "problems": 12,
+    "quarantine_sha256": "94ad054024cf615c69a2345ada4566d8730280dcf78d6be497ba33bc72aa5b84",
+    "role": "supervised_training_export",
+    "source_counts": {
+      "human": 72
+    },
+    "split_manifest_sha256": "753c82a792cd9e60dc1ab88b7928323371f59743ac4b0e000e15e85e842f5bac"
+  },
+  "metrics": {
+    "epoch": 0.2222222222222222,
+    "total_flos": 415235890560000.0,
+    "train_loss": 2.208316743373871,
+    "train_runtime": 12.0437,
+    "train_samples_per_second": 1.328,
+    "train_steps_per_second": 0.332
+  },
+  "packages": {
+    "accelerate": "1.10.1",
+    "peft": "0.17.1",
+    "transformers": "4.57.1"
+  },
+  "peak_allocated_bytes": 12297566208,
+  "role": "training_mechanics_development",
+  "saved_adapter_all_finite": true,
+  "saved_adapter_tensors": 504,
+  "seconds": 13.57661104500005,
+  "torch": "2.11.0+cu130",
+  "total_parameters": 4055498240,
+  "trainable_parameters": 33030144
+}

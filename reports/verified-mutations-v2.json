@@ -1,0 +1,68 @@
+{
+  "counts": {
+    "candidate_compile_failure": 3,
+    "candidates_considered": 481,
+    "invalid_candidate_inputs": 78,
+    "no_wrong_answer_witness": 129,
+    "public_execution_failure": 51,
+    "public_wrong_answer": 261,
+    "sample_passing_candidates": 166,
+    "unsupported_generator_command": 50,
+    "verified_inputs": 272
+  },
+  "metadata": {
+    "config": {
+      "max_bugs": 6,
+      "output": "outputs/verified-mutations-v2",
+      "problem_limit": 12,
+      "scan_candidates": 80,
+      "source_kind": "synthetic_mutation",
+      "source_proposals": "../human-bug-transfer/outputs/mutation-proposals-v1",
+      "workers": 3
+    },
+    "docker_image": "sha256:03de6875116843ba70709a72851196dbd6b712c3fdecc8fa9f9c8b17aa792679",
+    "git": {
+      "commit": "365dd839d7908dc2cc47ad3150137752b6c120c0",
+      "dirty": false
+    },
+    "selected_ids": [
+      "1007_E",
+      "1012_B",
+      "1037_B",
+      "1065_F",
+      "1081_D",
+      "1081_G",
+      "1096_E",
+      "1101_A",
+      "1129_D",
+      "1136_D",
+      "1144_B",
+      "1165_A"
+    ],
+    "split": "train",
+    "start_unix": 1791640936.8308413,
+    "testlib_sha256": "bb323e3c89285214966076e0d23d5a295c5f6126da7ff198c1276ddb95ecb1a0"
+  },
+  "problems_attempted": 12,
+  "record_files_sha256": {
+    "1007_E-records.json": "483632b37a6526eb2b97a298e0c2f74a50ddcb08cb35a4a321dbc0dc024b948f",
+    "1012_B-records.json": "6097fd795e67cfc763743442581c0da0a589864e45e025239a40e7f9496d7eee",
+    "1037_B-records.json": "dd3438a665e8315568469c31b460d69c00a33241ce0de5424e4bf1943831e1f2",
+    "1065_F-records.json": "63e3f89a711ea544d34a7fdd5a44ddf69163ee9afc86dc29432e836c54d49afd",
+    "1081_D-records.json": "861c7df1394942e2be4e4596a4bf82b06010c1ae640f2b244ff8fc8034606a26",
+    "1081_G-records.json": "4458bf6d335d867f49cbb7a81d54c1182165aaa8c3048797f5c38cc92a78ef09",
+    "1096_E-records.json": "f0657f5c401a750776d10f1b0b9b4c1d47c0a12e48f1c102a9da9723e3ab0415",
+    "1101_A-records.json": "de9d6820c9f0f988b6f2f07c075f94b87f4e954a7aef759c17241dfc56ba46dc",
+    "1129_D-records.json": "5a1ecf9d95b1cfc5ffb12ead1bf0f0f01350e9226b01e974627eb81054318f9f",
+    "1136_D-records.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "1144_B-records.json": "d1242b71aa7369697fc0bc9fb0c778b8f9ea57e061c6c2a182f4064a84b176be",
+    "1165_A-records.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "retained_bugs": 37,
+  "role": "training_pool_construction",
+  "source_kind": "synthetic_mutation",
+  "status_counts": {
+    "no_retained_bugs": 2,
+    "verified": 10
+  }
+}

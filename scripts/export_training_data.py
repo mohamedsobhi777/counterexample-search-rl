@@ -9,7 +9,11 @@ from cexsearch.training_data import make_example
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--pool', type=Path, action='append', required=True)
 parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--matched-selection', type=Path)
+parser.add_argument('--source-kind', choices=['human', 'synthetic_mutation', 'model_generated'])
 args = parser.parse_args()
+if bool(args.matched_selection) != bool(args.source_kind):
+    parser.error('--matched-selection and --source-kind must be supplied together')
 manifest_path = Path('configs/problem-splits-v1.json')
 quarantine_path = Path('reports/pool-overlap-audit.json')
 manifest = {r['id']: r for r in json.loads(manifest_path.read_text())}
@@ -45,6 +49,18 @@ for pool in args.pool:
             examples.append(make_example(record, manifest[problem_id], quarantined))
     if retained != summary.get('retained_bugs', summary.get('retained_human_bugs')):
         raise ValueError('Retained count mismatch')
+selection_info = None
+if args.matched_selection:
+    selection = json.loads(args.matched_selection.read_text())
+    wanted = {(row['id'], source_hash) for row in selection['matched']
+              for source_hash in row['sources'][args.source_kind]}
+    if not wanted or len(wanted) != selection['matched_examples_per_source']:
+        raise ValueError('Invalid matched selection count')
+    examples = [r for r in examples if r['source_kind'] == args.source_kind
+                and (r['id'], r['source_sha256']) in wanted]
+    if {(r['id'], r['source_sha256']) for r in examples} != wanted:
+        raise ValueError('Matched selection references unavailable records')
+    selection_info = {'sha256': sha256_file(args.matched_selection), 'source_kind': args.source_kind}
 examples.sort(key=lambda r: (r['id'], r['source_sha256']))
 args.output.mkdir(parents=True, exist_ok=False)
 dataset = args.output / 'train.jsonl'
@@ -55,7 +71,7 @@ write_json(args.output / 'manifest.json', {
     'source_counts': dict(collections.Counter(r['source_kind'] for r in examples)),
     'split_manifest_sha256': sha256_file(manifest_path),
     'quarantine_sha256': sha256_file(quarantine_path),
-    'dataset_sha256': sha256_file(dataset), 'input_files_sha256': files,
+    'dataset_sha256': sha256_file(dataset), 'input_files_sha256': files, 'matched_selection': selection_info,
     'note': 'Training witnesses are assistant targets only; no held-out data. Token lengths must be audited before training. No truncation applied.',
 })
 print('Exported', len(examples), 'examples on', len({r['id'] for r in examples}), 'training problems')

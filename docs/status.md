@@ -12,11 +12,13 @@ Updated 2026-10-10. The overall research goal remains active; neither paper is c
 - All 53 invalid supplied inputs in the three-task audit occur in generated tests. Independent validation must precede reward computation.
 - Transfer-source audit: 272 problems have paired C++ source pools; four exact within-problem label conflicts across three problems require quarantine.
 - Private W&B projects under `mohamedsobhi777` contain audit and pilot artifacts.
-- Colab session `icips-cex-pilot` was stopped after downloading all outputs. No training job is running.
+- Colab session `icips-cex-pilot` was stopped after downloading all outputs. The inference job is complete.
 
 - Expanded human pool: 72 sample-passing, witness-verified bugs on 12 training tasks; 128 candidates considered. See `reports/verified-human-pool-v1.json`.
 - Two cross-partition hashes quarantined; zero retrospective hits among retained sources/references.
-- AST mutation pipeline produced 603 proposals; shared verification running in `outputs/verified-mutations-v2`. The v1 attempt stopped before execution due to Path serialization, now fixed.
+- Mutation construction finished: 37 verified bugs on 10 of 12 tasks, from 481 considered proposals. The matched-source audit selects 37 examples per source on those 10 tasks.
+- Completion-only SFT export and four leakage/provenance tests pass. All 72 human examples fit the 8,192-token context (maximum 5,757).
+- Four-step LoRA mechanics check completed on Colab A100: finite loss, saved adapter independently checked, 11.5 GiB peak allocated memory. Artifacts downloaded; session `icips-sft-dev` stopped. This is not an efficacy result.
 
 ## Next execution steps
 
@@ -30,12 +32,14 @@ Updated 2026-10-10. The overall research goal remains active; neither paper is c
 
 ## Running construction jobs
 
-- `outputs/verified-mutations-v2`: 12-task mutation verification, up to 80 candidates/task, 3 workers.
+- Completed: `outputs/verified-mutations-v2`; see `reports/verified-mutations-v2.json`.
 - `outputs/verified-pool-rest-v1`: remaining 66 training tasks (offset 12), up to 40 candidates/task, 2 workers.
-- Neither job executes validation/test programs. Only a completed `summary.json` establishes completion. Do not count partial outputs as final results.
+- The remaining job does not execute validation/test programs. Only a completed `summary.json` establishes completion. Do not count partial outputs as final results.
 - Completed human audit: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/4dw0ousm
 - Metadata pool audit: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/newy54pe
 
 ## Operational notes
 
 Use `env -u PYTHONPATH uv run pytest -q` because the workstation exports unrelated ROS plugins. Use the Colab operator skill for GPU jobs. W&B credentials are already in the user's credential store; never copy them into repositories or logs. Use `docs/workflow.md` to reconcile Overleaf before edits. Raw data, downloaded models, and experiment outputs remain gitignored.
+
+Fine-tuning mechanics run and saved adapter: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/ue2ok2v5
