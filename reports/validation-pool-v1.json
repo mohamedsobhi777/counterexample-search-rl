@@ -1,0 +1,57 @@
+{
+  "counts": {
+    "candidate_compile_failure": 8,
+    "candidates_considered": 218,
+    "conflicting_sources": 1,
+    "invalid_candidate_inputs": 84,
+    "no_wrong_answer_witness": 50,
+    "public_execution_failure": 5,
+    "public_wrong_answer": 41,
+    "reference_compile_failure": 1,
+    "reference_execution_failure": 2,
+    "sample_passing_candidates": 164,
+    "unsupported_generator_command": 164,
+    "verified_inputs": 461
+  },
+  "inference_export_sha256": "567f053d7360f30eef8f7338dbc82c14ab037b0f5f2501a321a481f67ff124e9",
+  "known_exclusions": {
+    "1291_E": "Reference disagreement; a separate semantic probe confirms missing solvability validation."
+  },
+  "limitations": [
+    "Validator acceptance and reference agreement are consistency checks, not correctness proofs.",
+    "Data-construction results only; final test has not been executed."
+  ],
+  "metadata_sha256": "5cc6d011bd0f65033406f16d547a3dbfbef36549045833bfc4e18da4bc51853f",
+  "problems_attempted": 20,
+  "record_files_sha256": {
+    "1030_E-records.json": "8e59849b099333c4c26eefdf1359a6c2f3c465ece4582a526e8a8cb5a4afbd43",
+    "1053_C-records.json": "c58aeda15d921d023e85c7290fbd13242b2b6894c2611691fd53b790e2205dc8",
+    "1107_D-records.json": "a7e0e8fe7784bd33f8c36b20b9132cea4cc0962a3cf4887f0f777b9155f9cb56",
+    "1129_A2-records.json": "d26995cbee24b0a9c74f779c80173200d0a333388cce36359c55cb86d5d59651",
+    "1195_D2-records.json": "63fac57f068f8789861c3fa2c4ad7e7a8afc298a4435b18f117b446e6d61e5a3",
+    "1227_A-records.json": "9b919aac36ac507c2336b55ccbf4a6e6e3ed3e177229b714cfdf80f293fb2d69",
+    "1334_D-records.json": "b3b34b7b21320776a66adc795d652204a1d4d93a32338c08e805f0961375482d",
+    "167_C-records.json": "653252b19c239780e44c590e9ade6f1962a4b36f79b916c96ee92345b3bab827",
+    "331_E2-records.json": "5a624edf72e423e888e3ae9088b3c395a80c1d694beca4247271c3124c320e15",
+    "379_A-records.json": "ffb336e3911552517614efa77be55d509dc44c940d65d25356fe180e157f9655",
+    "39_H-records.json": "ca54005e02096e291dfa6912eab550bb81ae607bd47af1723a09c91f31789616",
+    "425_D-records.json": "b8f94a1deff6177d4e25f3dbf4f4b5fce0f89f15295e26407fd5d3d32a529cbd",
+    "544_E-records.json": "07431bb2059d041fe5b3e0dc953cb6986f427f7c3a497dcf5a89048f3433d997",
+    "662_C-records.json": "e9d9c3374c1cc28e4ada7cdd684aa71328b37cc8dba961da141af40a6ee88be8",
+    "709_E-records.json": "af9f0dfab5dc2c3eef03d1c16ca03f507757df80419cab5c43b1401a8e8e4097",
+    "820_A-records.json": "a0fcfd7490959af22e5a7d9ae051d0a12f07fd464ec3ea52b9182d335cfdd610",
+    "915_A-records.json": "4605c9e9a7b7f7bc58ff0990af0a2e645f5b95ea550a4d755f3312ec0e0b7ff7",
+    "938_B-records.json": "4394dfb362e774472e8db79d893dd4b431f6fa69be4da2d7a7ae09e167bc3647",
+    "990_E-records.json": "c68f97836a98621336e288b6f444b82c7caf49826c186566ecb87d69e340c7ae"
+  },
+  "repairs": {
+    "1030_E": "Separate retry after fixing generator command comment parsing; original failure retained in merged metadata."
+  },
+  "retained_bugs": 114,
+  "role": "validation_pool_construction",
+  "source_kind": "human",
+  "status_counts": {
+    "reference_disagreement": 1,
+    "verified": 19
+  }
+}

@@ -20,12 +20,16 @@ items = json.loads(inference.read_text())
 if manifest['role'] != 'validation_inference_export' or len(items) != manifest['examples']:
     raise ValueError('Export metadata mismatch')
 params = manifest['config']['inference']
-output = root/'result'
+run_config = json.loads((root/'run.json').read_text()) if (root/'run.json').exists() else {}
+output_name = run_config.get('output_name', 'result')
+if Path(output_name).name != output_name:
+    raise ValueError('Output name must be a plain directory name')
+output = root/output_name
 output.mkdir(exist_ok=False)
-tokenizer = AutoTokenizer.from_pretrained(params['model'], revision=params['revision'])
+tokenizer = AutoTokenizer.from_pretrained(params['model'], revision=params['revision'], token=False)
 model = AutoModelForCausalLM.from_pretrained(params['model'], revision=params['revision'],
-    torch_dtype=torch.bfloat16, device_map='auto', attn_implementation='sdpa')
-adapter = root/'adapter'
+    torch_dtype=torch.bfloat16, device_map='auto', attn_implementation='sdpa', token=False)
+adapter = Path(run_config.get('adapter_path', str(root/'adapter')))
 if adapter.exists():
     from peft import PeftModel
     model = PeftModel.from_pretrained(model, str(adapter))

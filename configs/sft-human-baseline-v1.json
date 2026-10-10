@@ -1,0 +1,15 @@
+{
+  "role": "supervised_baseline_development",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "seed": 20261010,
+  "max_length": 8192,
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0001,
+  "max_steps": -1,
+  "epochs": 3,
+  "save_strategy": "epoch",
+  "selection_rule": "Use the final three-epoch checkpoint; recipe chosen before inspecting validation model outcomes."
+}

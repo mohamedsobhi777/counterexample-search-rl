@@ -6,6 +6,7 @@ never truncated. This initial run checks training mechanics, not generalization.
 import hashlib
 import importlib.metadata
 import json
+import math
 import subprocess
 import sys
 import time
@@ -27,7 +28,7 @@ if dataset_hash != manifest['dataset_sha256']:
 output = root / 'result'
 output.mkdir(exist_ok=False)
 set_seed(config['seed'])
-tokenizer = AutoTokenizer.from_pretrained(config['model'], revision=config['revision'])
+tokenizer = AutoTokenizer.from_pretrained(config['model'], revision=config['revision'], token=False)
 if tokenizer.pad_token_id is None:
     tokenizer.pad_token = tokenizer.eos_token
 rows = []; audit = []
@@ -59,7 +60,7 @@ def collate(batch):
             for key, pad in [('input_ids', tokenizer.pad_token_id), ('attention_mask', 0), ('labels', -100)]}
 
 model = AutoModelForCausalLM.from_pretrained(config['model'], revision=config['revision'],
-    torch_dtype=torch.bfloat16, attn_implementation='sdpa')
+    torch_dtype=torch.bfloat16, attn_implementation='sdpa', token=False)
 model.config.use_cache = False
 model = get_peft_model(model, LoraConfig(r=config['lora_rank'], lora_alpha=config['lora_alpha'],
     lora_dropout=0.05, target_modules='all-linear', bias='none', task_type='CAUSAL_LM'))
@@ -69,13 +70,18 @@ args = TrainingArguments(output_dir=str(output / 'checkpoints'),
     learning_rate=config['learning_rate'], max_steps=config['max_steps'],
     num_train_epochs=config['epochs'], warmup_ratio=0.05, lr_scheduler_type='cosine',
     bf16=True, gradient_checkpointing=True, gradient_checkpointing_kwargs={'use_reentrant': False},
-    logging_steps=1, save_strategy='no', report_to='none', seed=config['seed'], data_seed=config['seed'],
+    logging_steps=1, save_strategy=config.get('save_strategy', 'no'), save_total_limit=3,
+    report_to='none', seed=config['seed'], data_seed=config['seed'],
     dataloader_num_workers=0, remove_unused_columns=False, optim='adamw_torch',
     label_names=['labels'])
 trainer = Trainer(model=model, args=args, train_dataset=rows, data_collator=collate)
 torch.cuda.reset_peak_memory_stats()
 started = time.monotonic()
 result = trainer.train()
+if not math.isfinite(result.metrics['train_loss']):
+    raise RuntimeError('Nonfinite training loss')
+if not all(torch.isfinite(param).all() for param in model.parameters() if param.requires_grad):
+    raise RuntimeError('Nonfinite adapter weights')
 model.save_pretrained(output / 'adapter')
 tokenizer.save_pretrained(output / 'adapter')
 adapter_norms = {name: float(param.detach().float().norm().cpu())
@@ -91,7 +97,7 @@ report = {'role': config['role'], 'config': config, 'dataset_sha256': dataset_ha
     'gpu': torch.cuda.get_device_name(), 'torch': torch.__version__,
     'packages': {name: importlib.metadata.version(name) for name in ['transformers', 'peft', 'accelerate']},
     'adapter_B_nonzero_tensors': sum(value > 0 for value in adapter_norms.values()),
-    'limitations': ['Training mechanics check only; no held-out evaluation or learned-improvement claim.']}
+    'limitations': ['This report contains training metrics only; independent validation is required for any learned-improvement claim.']}
 (output / 'report.json').write_text(json.dumps(report, indent=2))
 (output / 'training-log.json').write_text(json.dumps(trainer.state.log_history, indent=2))
 print(json.dumps({key: report[key] for key in ['role', 'included_examples', 'metrics', 'seconds', 'peak_allocated_bytes']}), flush=True)
