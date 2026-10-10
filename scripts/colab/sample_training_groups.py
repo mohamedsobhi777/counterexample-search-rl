@@ -55,11 +55,16 @@ policy_generation = GenerationConfig(do_sample=True, max_new_tokens=config['max_
     temperature=1., top_p=1., top_k=0, repetition_penalty=1.,
     eos_token_id=model.generation_config.eos_token_id,
     bos_token_id=model.generation_config.bos_token_id, pad_token_id=tokenizer.eos_token_id)
+effective, _ = model._prepare_generation_config(policy_generation, use_model_defaults=False)
+if (effective.temperature, effective.top_p, effective.top_k, effective.repetition_penalty,
+        effective.do_sample) != (1., 1., 0, 1., True):
+    raise ValueError('Effective sampling distribution differs from rollout protocol')
+print('Verified full-softmax sampling: temperature=1, top_p=1, top_k=0', flush=True)
 metadata = {'role': 'training_policy_rollout_samples',
     'manifest_sha256': hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest(),
     'requests_sha256': manifest['requests_sha256'], 'config': config,
     'model_generation_defaults': model.generation_config.to_dict(),
-    'effective_generation_config': policy_generation.to_dict(),
+    'effective_generation_config': effective.to_dict(), 'use_model_defaults': False,
     'gpu': torch.cuda.get_device_name(), 'torch': torch.__version__,
     'packages': {'transformers': '4.57.1', 'peft': '0.17.1', 'accelerate': '1.10.1'}}
 (output/'metadata.json').write_text(json.dumps(metadata, indent=2))
@@ -77,7 +82,7 @@ with (output/'samples.jsonl').open('x') as stream:
         else:
             set_seed(request['seed']); torch.cuda.synchronize(); started = time.monotonic()
             with torch.inference_mode():
-                result = model.generate(**batch, generation_config=policy_generation)
+                result = model.generate(**batch, generation_config=policy_generation, use_model_defaults=False)
             torch.cuda.synchronize(); elapsed = time.monotonic()-started
             completion = result[0, len(prompt_ids):].tolist()
             row.update(status='generated', completion_ids=completion, generated_tokens=len(completion),
