@@ -1,0 +1,24 @@
+{
+  "role": "validation_protocol",
+  "split_manifest_sha256": "753c82a792cd9e60dc1ab88b7928323371f59743ac4b0e000e15e85e842f5bac",
+  "quarantine_sha256": "94ad054024cf615c69a2345ada4566d8730280dcf78d6be497ba33bc72aa5b84",
+  "split": "validation",
+  "problem_limit": 20,
+  "candidate_scan_limit": 40,
+  "bugs_per_problem_cap": 6,
+  "required_public_pass": true,
+  "required_wrong_answer_witness": true,
+  "reference_count": 2,
+  "final_test_execution": false,
+  "inference": {
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "enable_thinking": false,
+    "max_new_tokens": 2048,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "initial_attempts": 1
+  },
+  "note": "Validation is for method development. Final test remains untouched. Construction witnesses, accepted sources, outputs, and private tests must not appear in inference exports."
+}

@@ -1,7 +1,8 @@
-"""Build witness-verified, sample-passing human bug records on the training split.
+"""Build witness-verified, sample-passing bug records on train or validation.
 
 All external programs (including validators/generators) execute in isolated containers.
 Reports include every attempted task and exclusion. No test-partition execution.
+Validation construction supports human sources only and preserves split labels.
 """
 import argparse,collections,concurrent.futures,contextlib,dataclasses,json,random,shlex,time,subprocess
 from pathlib import Path
@@ -12,6 +13,7 @@ from cexsearch.sandbox import Sandbox
 parser=argparse.ArgumentParser()
 parser.add_argument('--problem-limit',type=int,default=12)
 parser.add_argument('--problem-offset',type=int,default=0)
+parser.add_argument('--split',choices=['train','validation'],default='train')
 parser.add_argument('--scan-candidates',type=int,default=40)
 parser.add_argument('--max-bugs',type=int,default=6)
 parser.add_argument('--workers',type=int,default=3)
@@ -22,20 +24,21 @@ args=parser.parse_args()
 if args.problem_offset<0 or min(args.problem_limit,args.scan_candidates,args.max_bugs,args.workers)<1:
  parser.error('Offset must be nonnegative and all budgets must be positive')
 if (args.source_kind=='human') != (args.source_proposals is None):parser.error('Nonhuman sources require --source-proposals; human sources forbid it')
+if args.split!='train' and args.source_kind!='human':parser.error('Validation construction only supports human sources')
 output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
 manifest=json.loads(Path('configs/problem-splits-v1.json').read_text())
 quarantine_path=Path('reports/pool-overlap-audit.json')
 if not quarantine_path.exists():raise RuntimeError('Run the cross-split source audit before construction')
 quarantined=set(json.loads(quarantine_path.read_text())['cross_split_occurrences'])
-selected=sorted([r for r in manifest if r['split']=='train'],key=lambda r:r['id'])[args.problem_offset:args.problem_offset+args.problem_limit]
-if not selected:raise ValueError('No training problems selected')
+selected=sorted([r for r in manifest if r['split']==args.split],key=lambda r:r['id'])[args.problem_offset:args.problem_offset+args.problem_limit]
+if not selected:raise ValueError('No problems selected')
 header_path=Path('data/dependencies/testlib/testlib.h')
 ccconfig=json.loads(Path('configs/ccplus.json').read_text())
 if sha256_file(header_path)!=ccconfig['testlib_sha256']:raise RuntimeError('Testlib hash mismatch')
 header=header_path.read_text()
 run_config={key:str(value) if isinstance(value,Path) else value for key,value in vars(args).items()}
 write_json(output/'metadata.json',{'git':git_state(),'config':run_config,'selected_ids':[r['id'] for r in selected],
- 'testlib_sha256':sha256_file(header_path),'docker_image':subprocess.check_output(['docker','image','inspect','cexsearch-runner:pilot','--format','{{.Id}}'],text=True).strip(),'start_unix':time.time(),'split':'train'})
+ 'testlib_sha256':sha256_file(header_path),'docker_image':subprocess.check_output(['docker','image','inspect','cexsearch-runner:pilot','--format','{{.Id}}'],text=True).strip(),'start_unix':time.time(),'split':args.split})
 
 
 def cpp(s):return 'c++' in s['language'].lower() or s['language'].lower()=='cpp'
@@ -50,8 +53,8 @@ def build(meta):
  path=Path('data/pool')/(meta['id']+'.json')
  if sha256_file(path)!=meta['record_sha256']:raise RuntimeError('Problem record hash mismatch')
  r=json.loads(path.read_text());id=r['id']
- if r['split']!='train':raise RuntimeError('Refusing held-out problem')
- report={'id':id,'status':'in_progress','counts':collections.Counter(),'bugs':[],'split':'train'}
+ if r['split']!=args.split:raise RuntimeError('Problem partition mismatch')
+ report={'id':id,'status':'in_progress','counts':collections.Counter(),'bugs':[],'split':args.split}
  def finish(status):
   report['status']=status;report['counts']=dict(report['counts']);write_json(output/(id+'.json'),report)
   return report
@@ -111,7 +114,7 @@ def build(meta):
   random.Random(20261010).shuffle(commands);commands=commands[:8]
   generated=generator.run_many(['']*len(commands),args=commands,output_limit=262144)
   inputs=[x.stdout for x in generated if x.status=='ok' and len(x.stdout)<=8192]
-  # Existing training-only hidden tests provide additional witness candidates.
+  # Hidden tests establish eligibility; they are never exported to inference prompts.
   extras=r['original_private_tests']['input']+r['original_generated_tests']['input']
   extras=[x.rstrip()+'\n' for x in extras if len(x)<=8192]
   random.Random(20261010).shuffle(extras);inputs+=extras[:24]
@@ -152,7 +155,7 @@ def build(meta):
     if not witnesses:report['counts']['no_wrong_answer_witness']+=1;continue
     i=min(witnesses,key=lambda i:len(tests[i]))
     record={'id':id,'source_sha256':h,'source':code,'source_kind':args.source_kind,'statement':r['description'],
-      'input':tests[i],'expected':expected[i],'actual':vals[i].stdout,'split':'train',
+      'input':tests[i],'expected':expected[i],'actual':vals[i].stdout,'split':args.split,
       'validator_sha256':meta['validator_sha256'],'reference_hashes':report['reference_hashes']}
     if h in lineage:record['lineage']={k:v for k,v in lineage[h].items() if k!='source'}
     retained.append(record);report['bugs'].append({'source_sha256':h,'witness_bytes':len(tests[i].encode())})
@@ -170,7 +173,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor
    report={'id':id,'status':'infrastructure_failure','error':str(e),'bugs':[],'counts':{}}
    write_json(output/(id+'.json'),report)
   reports.append(report);print(id,report['status'],len(report['bugs']),flush=True)
-summary={'role':'training_pool_construction','problems_attempted':len(reports),
+summary={'role':'training_pool_construction' if args.split=='train' else 'validation_pool_construction','problems_attempted':len(reports),
  'status_counts':dict(collections.Counter(r['status'] for r in reports)),
  'source_kind':args.source_kind,'retained_bugs':sum(len(r['bugs']) for r in reports),
  'counts':dict(sum((collections.Counter(r['counts']) for r in reports),collections.Counter()))}
