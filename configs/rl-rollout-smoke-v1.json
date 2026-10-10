@@ -1,0 +1,16 @@
+{
+  "role": "training_policy_rollout_protocol",
+  "problems": 32,
+  "samples_per_source": 4,
+  "seed": 20261011,
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+  "max_new_tokens": 2048,
+  "max_context_tokens": 8192,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "enable_thinking": false,
+  "note": "Initial training-only, single-turn reward-variance and pipeline check. One source per selected problem; selection is frozen before rewards. This export is not an optimizer run or the full RL study."
+}
