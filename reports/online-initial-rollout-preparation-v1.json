@@ -1,0 +1,13 @@
+{
+  "role": "prepared_initial_online_training_rollout",
+  "round_index": 0,
+  "groups": 32,
+  "requests": 128,
+  "adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+  "manifest_sha256": "a8f914320db31bf6411b2d7b54473c891e5fe89113fac10b475a3c9347a9852a",
+  "online_protocol_sha256": "46db9b4d70e00097e5c2f361328ab9e6fe596ad8f481f12c95644152d309e268",
+  "online_schedule_sha256": "8c7535889813803ef9e49a1bc71c3bf64cb0883a8b71b8c76127aca5f0203e5b",
+  "requests_sha256": "52211942865d5d44ef8536e53aa6403d9b2062751e28a86b600e85cbd5166faa",
+  "wrong_adapter_negative_check_rejected": true,
+  "note": "Prepared training-only inputs at the original SFT checkpoint. No sampling, judging or update has run. Extended trainer integration remains required."
+}
