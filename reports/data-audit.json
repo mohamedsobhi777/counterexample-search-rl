@@ -1,0 +1,75 @@
+{
+  "dataset": "deepmind/code_contests",
+  "exclusions_note": "Counts describe one training shard, not the complete dataset. Programs are not yet execution-validated.",
+  "file_io_problems": 0,
+  "language_counts": {
+    "incorrect_solutions": {
+      "0": 22119,
+      "1": 6149,
+      "2": 107126,
+      "3": 41878,
+      "4": 28187
+    },
+    "solutions": {
+      "1": 8681,
+      "2": 45029,
+      "3": 45942,
+      "4": 23986
+    }
+  },
+  "no_correct_programs": 12,
+  "no_incorrect_programs": 70,
+  "normalized_statement_duplicate_rows": 0,
+  "problems": 342,
+  "revision": "802411c3010cb00d1b05bad57ca77365a3c699d6",
+  "role": "development_only",
+  "shard": "data/train-00000-of-00039-e991a271dbfa9925.parquet",
+  "shard_sha256": "950bfdefde1f274edf93963e7e23c93ab16034de344aa7b7c32d14145e8d5232",
+  "test_counts": {
+    "generated_tests": 26127,
+    "private_tests": 5043,
+    "public_tests": 676
+  },
+  "uoj": {
+    "files": {
+      "hacks.json": {
+        "rows": 1046,
+        "sha256": "f50637e688df8ee8f7fc3ca3b86b75f2e9e6489104555efdcfc9479777b58f65",
+        "unique_problems": 331
+      },
+      "problems.json": {
+        "rows": 672,
+        "sha256": "8fc3c7e3353d4c78fe0f6e1289625bfce1257e4dfe56254d275b820c7ccabf80",
+        "unique_problems": 672
+      },
+      "sampled_ac_submissions.json": {
+        "rows": 5060,
+        "sha256": "ce560ae427906db5d872b77230dfc6f824f5fcb2c3fdfdfb4c9616e428b84df6",
+        "unique_problems": 330
+      },
+      "sampled_hacks.json": {
+        "rows": 100,
+        "sha256": "b3f81b3b743b0e4ddb4d226740d480174bfe1235fd0fb1e9e14304f2536f4eaa",
+        "unique_problems": 75
+      },
+      "sampled_large_submission_pairs.json": {
+        "rows": 500,
+        "sha256": "7484b43a68846cba43d2f664bebb891a56e27ac35a5b13eb065f861ecc4844a3",
+        "unique_problems": 256
+      },
+      "sampled_small_submission_pairs.json": {
+        "rows": 50,
+        "sha256": "0fe565e0160dd2fc7dd06b2e4e0200de5eb2f878837a508de7670abd19cb23b3",
+        "unique_problems": 37
+      },
+      "small_submission_pairs.json": {
+        "rows": 216,
+        "sha256": "4b83be1865148e8dcd9cdff22b9ebe60bd6f5fbeca42cf3d55651dd6f16182e0",
+        "unique_problems": 129
+      }
+    },
+    "requires_judge_api": true,
+    "revision": "ce1c006d9f6cf57670d15e62c3e63a08ea669adb",
+    "root_license_files": []
+  }
+}

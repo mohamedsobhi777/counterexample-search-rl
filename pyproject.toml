@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cexsearch"
+version = "0.1.0"
+description = "Reproducible counterexample search research harness"
+requires-python = ">=3.11"
+dependencies = ["huggingface-hub", "pyarrow", "wandb"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["docker: requires the cexsearch-runner Docker image"]

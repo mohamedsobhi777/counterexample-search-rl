@@ -1,0 +1,8 @@
+{
+  "dataset": "deepmind/code_contests",
+  "revision": "802411c3010cb00d1b05bad57ca77365a3c699d6",
+  "shard": "data/train-00000-of-00039-e991a271dbfa9925.parquet",
+  "split_role": "development_only",
+  "seed": 20261010,
+  "wandb_entity": "mohamedsobhi777"
+}
