@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\title{Learning Efficient Counterexample Search with Execution Feedback}
+\author{Author information pending}
+\date{Working research draft --- October 10, 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\textbf{Research protocol: no experimental results yet.}
+\end{center}
+\begin{abstract}
+Finding an input that exposes a program error is a central activity in competitive programming and debugging. Existing language-model approaches motivate studying whether training can improve the efficiency of this search beyond repeated inference. We propose to investigate an adaptive policy that generates test inputs, observes execution feedback, and revises its search under a fixed budget. The planned method combines supervised initialization with reinforcement learning using independently validated counterexamples as feedback. Our evaluation will compare conventional testing, an untrained model with identical tools, supervised fine-tuning, and reinforcement learning on held-out problems and human submissions. We will measure verified bug-discovery rates, input validity, and token and execution costs, and isolate the effects of feedback, training data, and reward design. This working draft specifies the research protocol; experiments have not yet been conducted and no performance improvements are claimed.
+\end{abstract}
+\section{Motivation and Research Question}
+Can execution-guided training improve counterexample discovery on unseen human programs under matched inference and execution budgets?
+
+This manuscript records a proposed study. Its contribution and novelty require a full comparison with prior work and empirical validation.
+\section{Initial Related Work}
+CodeHacker studies targeted adversarial test generation for competitive programming submissions~\cite{shi2026codehacker}. Test Cases Scaling investigates reinforcement learning for sound and adversarial test generation~\cite{xu2026tcs}. UOJ-Bench evaluates code generation, hacking, and repair using real submissions~\cite{xu2026uoj}. These works establish substantial overlap with the broad topic. The final paper must position its specific research question against their methods and evaluation protocols.
+\section{Proposed Method}
+Each episode receives a problem statement and a candidate program. The policy proposes a test input and observes structured feedback from an independent execution service. A fixed input validator checks the problem constraints. A trusted reference implementation and an appropriate output checker determine whether the candidate fails. The policy cannot modify these components. Initially, we restrict the task to deterministic, non-interactive problems with straightforward output checking.
+
+We will first establish a supervised baseline from verified trajectories, then investigate reinforcement learning. The primary reward is a valid, verified counterexample. Alternative rewards for additional failures across a training-only submission pool are experimental variants, not established contributions. Concrete inputs are the initial action representation; executable generators are a later option if the pilot demonstrates a need.
+
+We will compare sequential feedback with independent sampling and compare reinforcement learning with supervised training on matched successful trajectories. Search budgets, model checkpoints, context limits, and feedback access will be recorded. A failure to discover a counterexample does not establish program correctness.
+\section{Planned Evaluation}
+The evaluation unit is a problem with one or more candidate submissions. Training, validation, and test sets will be separated by problem, with checks for duplicated statements and code. Public data may have appeared in model pretraining; this limitation will be documented rather than described as eliminated.
+
+Primary outcomes are verified bug discovery as a function of token and execution budgets, aggregated by problem. Secondary outcomes include input validity, wall-clock cost, and counterexample size. Wrong answers, crashes, and timeouts will be reported separately. Reference disagreements and infrastructure failures will be excluded from success counts and audited.
+
+Baselines include random and boundary-value stress testing, mutation-based search where suitable, an untrained model with the same tools, supervised fine-tuning, and reinforcement learning. Relevant published methods will be assessed for reproducibility. Ablations isolate feedback, reward terms, and exposure to successful trajectories. Confidence intervals will resample problems rather than treating submissions from one problem as independent. Repeated training seeds will be planned after throughput measurements.
+\section{Results Status}
+No training runs or benchmark experiments have been completed. This section intentionally contains no numerical results. Claims will be added only after verification against recorded experiments.
+\section{Limitations and Reproducibility}
+Reference implementations and input validators can contain errors. Disagreements will be investigated, and generated tests will not be labeled successful solely on the model's judgment. Problem-level splitting reduces experimental leakage but cannot guarantee absence of pretraining contamination. Data redistribution and model release depend on applicable licenses. We plan to release code, configurations, split manifests, and permitted model artifacts after validation.
+
+This paper studies the learning method and search efficiency. The companion project studies training-data provenance and transfer. Data-source comparisons become a separate paper only if they provide a substantial independent result.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
