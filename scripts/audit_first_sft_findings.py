@@ -268,7 +268,19 @@ def table_flips(test):
                     for r in range(1 << n) for c in range(1 << m)))]
 
 
-ORACLES = {'1030_E': bit_rearrangements, '1195_D2': submarine,
+def garden(test):
+    values = list(map(int, test.split())); n, length = values[:2]; buckets = values[2:]
+    assert 1 <= n <= 100 and 1 <= length <= 100 and len(buckets) == n
+    assert all(1 <= size <= 100 for size in buckets)
+    # Enumerate hours directly: using one fixed bucket must cover exactly the
+    # garden, with neither overlaps nor watering outside its endpoints.
+    possible = [hours for hours in range(1, length+1)
+                if any(hours*size == length for size in buckets)]
+    assert possible  # The statement guarantees a feasible bucket.
+    return [str(min(possible))]
+
+
+ORACLES = {'915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
            '662_C': table_flips,
            '1053_C': boxes, '1107_D': compression, '1227_A': segments,
            '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares,

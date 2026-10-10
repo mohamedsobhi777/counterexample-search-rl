@@ -1,6 +1,6 @@
 # Learning Efficient Counterexample Search with Execution Feedback
 
-**Status:** verified data construction, supervised fine-tuning, and initial development comparisons completed. Execution-feedback controls are underway; RL and final-test evaluation remain unfinished. See [current status](docs/status.md).
+**Status:** verified data construction, supervised fine-tuning, and initial development comparisons completed. A first one-step RLOO training check is verified. Execution-feedback controls are underway; RL efficacy, extended training, and final-test evaluation remain unfinished. See [current status](docs/status.md).
 
 ## Research question
 
@@ -16,7 +16,7 @@ Can execution-guided training improve counterexample discovery on unseen human p
 
 ## Layout
 
-`paper/` contains the LaTeX manuscript and bibliography. `docs/` contains the protocol, decisions, and experiment history. `src/` implements the isolated judge and pilot specifications; `scripts/` contains data auditing, conventional testing, GPU inference, judging, and W&B reporting. Supervised LoRA training and inference scripts are implemented.
+`paper/` contains the LaTeX manuscript and bibliography. `docs/` contains the protocol, decisions, and experiment history. `src/` implements the isolated judge and pilot specifications; `scripts/` contains data auditing, conventional testing, GPU inference, judging, and W&B reporting. Supervised LoRA training, grouped reward collection, one-step RLOO, and inference scripts are implemented.
 
 ## Scope
 

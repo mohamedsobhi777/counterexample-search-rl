@@ -4,6 +4,14 @@ import pytest
 oracles = runpy.run_path('scripts/audit_first_sft_findings.py')
 
 
+def test_garden_examples_order_and_solvability():
+    assert oracles['garden']('3 6\n2 3 5\n') == ['2']
+    assert oracles['garden']('6 7\n1 2 3 4 5 6\n') == ['7']
+    assert oracles['garden']('2 2\n2 1\n') == ['1']
+    assert oracles['garden']('2 2\n1 2\n') == ['1']
+    with pytest.raises(AssertionError): oracles['garden']('2 7\n2 3\n')
+
+
 def test_exhaustive_bit_arrangements_match_statement_examples():
     assert oracles['bit_rearrangements']('3\n6 7 14\n') == ['2']
     assert oracles['bit_rearrangements']('4\n1 2 1 16\n') == ['4']

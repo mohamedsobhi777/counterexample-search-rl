@@ -1,0 +1,103 @@
+{
+  "active": 90,
+  "by_problem": {
+    "1030_E": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1053_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1107_D": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1129_A2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1195_D2": {
+      "eligible": 6,
+      "found": 2
+    },
+    "1227_A": {
+      "eligible": 6,
+      "found": 2
+    },
+    "1334_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "167_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "331_E2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "379_A": {
+      "eligible": 6,
+      "found": 5
+    },
+    "39_H": {
+      "eligible": 6,
+      "found": 1
+    },
+    "425_D": {
+      "eligible": 6,
+      "found": 3
+    },
+    "544_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "662_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "709_E": {
+      "eligible": 6,
+      "found": 2
+    },
+    "820_A": {
+      "eligible": 6,
+      "found": 3
+    },
+    "915_A": {
+      "eligible": 4,
+      "found": 1
+    },
+    "938_B": {
+      "eligible": 6,
+      "found": 0
+    },
+    "990_E": {
+      "eligible": 6,
+      "found": 1
+    }
+  },
+  "eligible": 112,
+  "executions": {
+    "candidate_runs": 181,
+    "checker_runs": 361,
+    "reference_runs": 362,
+    "validator_runs": 205
+  },
+  "found": 22,
+  "generated_tokens": 6509,
+  "generation_seconds": 652.5321926210027,
+  "note": "Cumulative development evaluation, conditional on construction and stability screening. Oracle failures earn no discovery credit. Independent semantic and repeat audits remain required for positive findings.",
+  "prompt_tokens": 260864,
+  "role": "validation_episode_progress",
+  "rounds_completed": 2,
+  "status_counts": {
+    "accepted": 158,
+    "candidate_runtime_error": 1,
+    "invalid_input": 24,
+    "wrong_answer": 22
+  },
+  "round_manifest_sha256": "d4f7847e8665a6b4aa1fdf1fa6f7e1371a455a5a552636666e47d92c40d87d13",
+  "judgments_sha256": "1b4ecd78bf77cbf5b0ad6d10f526300f3c8f25325a76c803d8c70539539c556a"
+}
