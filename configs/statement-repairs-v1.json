@@ -1,0 +1,124 @@
+{
+  "limitations": "Illustrative images remain placeholders. This targeted repair is not a complete statement-quality audit. No final-test statements or programs were changed.",
+  "patches": {
+    "1081_G": {
+      "image_sources": [
+        {
+          "sha256": "c9a7b8180e72bd13e3bad9e9bd169a0fb017047ed3a038b36e27ddd533582684",
+          "url": "https://espresso.codeforces.com/ccc467fd4feb5212a5e96dae585e9c16bc2a8315.png"
+        }
+      ],
+      "original_sha256": "20b00a6806e149ab5709f0cd9a79b72f1426a10081c32cc2136c543eeec69eda",
+      "problem_url": "https://codeforces.com/problemset/problem/1081/G",
+      "repaired_sha256": "e704d5fe9155561d74c424ba822d20e4aea5789c5180975f71c27964c38b09d1",
+      "replacements": [
+        "MergeSort(a, l, r, h) returns a new array. If l > r, return an empty array. If h <= 1, return a[l..r] in its current order. Otherwise, let m = floor((l+r)/2); recursively obtain c = MergeSort(a,l,m,h-1) and d = MergeSort(a,m+1,r,h-1). Construct the result by repeatedly comparing the first remaining entries of c and d: remove and append the entry from c if it is strictly smaller, and otherwise remove and append the entry from d. Once either array is exhausted, append the other array's remaining entries in order. Return the resulting array."
+      ]
+    },
+    "147_B": {
+      "image_sources": [
+        {
+          "sha256": "0a1a941c92fb44309a47ddfd1365bea1e854a7cbb8fd12bb8073a11e4ecca3e3",
+          "url": "https://espresso.codeforces.com/0d16348eee67d88f6667edf93a293fdb8b30603c.png"
+        }
+      ],
+      "original_sha256": "453a242651b92405477faf2276496a120f5acd22f38781728ec29dc12723f305",
+      "problem_url": "https://codeforces.com/problemset/problem/147/B",
+      "repaired_sha256": "dc5fee3600d6e65f6697607873afc7b1dd5967dcbc5f516a13ca17e3969ed715",
+      "replacements": [
+        "1 <= n <= 300, 0 <= m <= n*(n-1)/2"
+      ]
+    },
+    "331_E2": {
+      "image_sources": [
+        {
+          "sha256": "b7c18c858251a7b7bdd28cab91d6e5bcbf2e50ad151f2b9ba5e11cf245aa8938",
+          "url": "https://espresso.codeforces.com/8ea7e8d4963d7e2e692b960f3208e1550d376981.png"
+        }
+      ],
+      "original_sha256": "94db39ac323ec1adcf93715f1a86ab11124d8ffd6c190a0684cb51766d84e8c7",
+      "problem_url": "https://codeforces.com/problemset/problem/331/E2",
+      "repaired_sha256": "faf047e0298bf0fd35f5952d71e6cd010a256bca7530b343f3c76d894b288be8",
+      "replacements": [
+        "0 <= m <= n*(n-1)/2"
+      ]
+    },
+    "425_A": {
+      "image_sources": [
+        {
+          "sha256": "16d3dfd361d42cd0a32614fd70f85d2c22c1fd69b9408cc40b1c16bb101c7129",
+          "url": "https://espresso.codeforces.com/eeff175d11496a6af7bbd528a58e3e5c10fdf69d.png"
+        }
+      ],
+      "original_sha256": "edd2afa76626b3914c6472ad8aeec35569b7bfea8136c541f5247cb5c0f9c754",
+      "problem_url": "https://codeforces.com/problemset/problem/425/A",
+      "repaired_sha256": "95aa4446fdcf0a8ef8637522435fe798d3699de0fb96f70893a2898f677ce4e8",
+      "replacements": [
+        "f(a,l,r) = sum(a[i] for i=l,...,r); m(a) = max(f(a,l,r) over 1 <= l <= r <= n)."
+      ]
+    },
+    "571_B": {
+      "image_sources": [
+        {
+          "sha256": "2868645f1cda78f114f484a87dea56ad29b4eb34f5849bd983ba7f3ae50b9430",
+          "url": "https://espresso.codeforces.com/3e1b97e91b1df6d0f262ced182f58f6fa9ba3dad.png"
+        }
+      ],
+      "original_sha256": "16140a9e70fedc1e954c3e69a702806aaca93108a0217e80d1affbd3cff11ce4",
+      "problem_url": "https://codeforces.com/problemset/problem/571/B",
+      "repaired_sha256": "99f7c66749f2eb9d5bf38fa40d8af078c355c4c44ed229cba36c2f1a54b118c9",
+      "replacements": [
+        "sum(abs(A[i]-A[i+k]) for i=1,...,n-k)"
+      ]
+    },
+    "687_D": {
+      "image_sources": [
+        {
+          "sha256": "32ae8f126fdfe221df9f18a94a2a2c0b2d6b80727f6cc4b05767154f6382b95a",
+          "url": "https://espresso.codeforces.com/35f3aad2494424c9e12bd0da665aab328b1f30a9.png"
+        }
+      ],
+      "original_sha256": "9c87dfb6df728e38abbc53769367c549b1288dd5b22b47c8db12e6df87208c8a",
+      "problem_url": "https://codeforces.com/problemset/problem/687/D",
+      "repaired_sha256": "cbb56681c8839e2555a3f5cbf09145fcf951b5d46c19f4daa1dd8a9e99bce255",
+      "replacements": [
+        "1 <= m <= n*(n-1)/2"
+      ]
+    },
+    "709_E": {
+      "image_sources": [
+        {
+          "sha256": "0b8faedd3ba7111c2034cdbe27d948af24186c5f584a4616b453c47676dcca11",
+          "url": "https://espresso.codeforces.com/a64c1b2df604f8cfa9acf6716a3cc1424488361e.png"
+        }
+      ],
+      "original_sha256": "153133f31d39db1315c6daac5652fe7129a78e7770e6be6d00b52144d8b6ec5b",
+      "problem_url": "https://codeforces.com/problemset/problem/709/E",
+      "repaired_sha256": "18d78f8af6eefa941da079ba1742ead6d3e7d0be37742dedb94a28c9ac4efc69",
+      "replacements": [
+        "n/2"
+      ]
+    },
+    "920_E": {
+      "image_sources": [
+        {
+          "sha256": "8fb2b429743989aba4e4d8a4016bc015acc425ef327678d4a92f9cd55ce0f93e",
+          "url": "https://espresso.codeforces.com/674d9858011b0046ef87a26aa39f2b9cac65bfac.png"
+        },
+        {
+          "sha256": "4ebdbf5f3c0e00abfff9711af9e5a6a767dcb2d511cf87cadb38e3c18226afa6",
+          "url": "https://espresso.codeforces.com/281a6739c6f74c0372a4f47d5c23a7f33b6f01d3.png"
+        }
+      ],
+      "original_sha256": "725465948ed3e60ecf440884d37507b05224b35aed886183a1df447d3e78603f",
+      "problem_url": "https://codeforces.com/problemset/problem/920/E",
+      "repaired_sha256": "c33c299a84db1c2cb7779268f2822ca6182355d64bae5b5bea39757187b7e089",
+      "replacements": [
+        "n*(n-1)/2 - m",
+        "0 <= m <= min(n*(n-1)/2, 200000)"
+      ]
+    }
+  },
+  "review": "Original publisher images visually inspected; formulas transcribed, pseudocode paraphrased. Only missing substantive formulas/pseudocode in the audited train/validation pool are replaced. Original records remain unchanged.",
+  "role": "statement_repairs"
+}

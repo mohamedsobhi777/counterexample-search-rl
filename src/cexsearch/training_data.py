@@ -17,7 +17,7 @@ def counterexample_prompt(statement, source, variant='original'):
     )
 
 
-def make_example(record, problem, quarantined):
+def make_example(record, problem, quarantined, prompt_variant='original'):
     if record['split'] != 'train' or problem['split'] != 'train':
         raise ValueError('Refusing held-out data')
     if record['id'] != problem['id']:
@@ -33,7 +33,7 @@ def make_example(record, problem, quarantined):
         raise ValueError('Validator provenance mismatch')
     if not record['input']:
         raise ValueError('Missing witness')
-    prompt = counterexample_prompt(record['statement'], record['source'])
+    prompt = counterexample_prompt(record['statement'], record['source'], prompt_variant)
     return {
         'id': record['id'], 'source_sha256': source_hash,
         'source_kind': record['source_kind'], 'split': 'train',

@@ -7,6 +7,7 @@ from cexsearch.provenance import git_state, sha256_file, write_json
 from cexsearch.training_data import make_example
 from cexsearch.overlap import heldout_source_hashes, hash_set_digest
 from cexsearch.stability import stable_examples
+from cexsearch.statements import repair_statement
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--pool', type=Path, action='append', required=True)
@@ -14,7 +15,10 @@ parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--matched-selection', type=Path)
 parser.add_argument('--source-kind', choices=['human', 'synthetic_mutation', 'model_generated'])
 parser.add_argument('--stability', type=Path, help='Completed repeat audit over the exact supplied pools')
+parser.add_argument('--statement-repairs', type=Path)
+parser.add_argument('--prompt-variant', choices=['original', 'public_pass'], default='original')
 args = parser.parse_args()
+statement_repairs = json.loads(args.statement_repairs.read_text()) if args.statement_repairs else None
 if bool(args.matched_selection) != bool(args.source_kind):
     parser.error('--matched-selection and --source-kind must be supplied together')
 manifest_path = Path('configs/problem-splits-v1.json')
@@ -51,7 +55,8 @@ for pool in args.pool:
             if record['id'] != problem_id or key in seen:
                 raise ValueError('Duplicate or misplaced source')
             seen.add(key)
-            examples.append(make_example(record, manifest[problem_id], quarantined))
+            prepared = dict(record, statement=repair_statement(problem_id, record['statement'], statement_repairs))
+            examples.append(make_example(prepared, manifest[problem_id], quarantined, args.prompt_variant))
     if retained != summary.get('retained_bugs', summary.get('retained_human_bugs')):
         raise ValueError('Retained count mismatch')
 stability_info = None
@@ -98,6 +103,8 @@ write_json(args.output / 'manifest.json', {
     'heldout_source_hashes_count': len(heldout_hashes),
     'dataset_sha256': sha256_file(dataset), 'input_files_sha256': files, 'matched_selection': selection_info,
     'stability_filter': stability_info,
+    'prompt_variant': args.prompt_variant,
+    'statement_repairs_sha256': sha256_file(args.statement_repairs) if args.statement_repairs else None,
     'note': 'Training witnesses are assistant targets only; no held-out data. Token lengths must be audited before training. No truncation applied.',
 })
 print('Exported', len(examples), 'examples on', len({r['id'] for r in examples}), 'training problems')

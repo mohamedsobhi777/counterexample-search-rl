@@ -1,0 +1,199 @@
+{
+  "dataset": "open-r1/codeforces",
+  "decision": "Do not substitute whole alternative statements automatically. Apply only individually reviewed publisher-image repairs from configs/statement-repairs-v1.json.",
+  "findings": [
+    "709_E is aliased to 708/C; the alternative OCR says pi/2 while the original formula image reads n/2.",
+    "1081_G still omits the merge-sort pseudocode.",
+    "Alternative aliases require task/version checks; not all example sequences match.",
+    "Dataset README metadata says cc-by-4.0; its prose license section says ODC-By 4.0. Record this inconsistency before redistribution."
+  ],
+  "readme_sha256": "b9971cff0a797603b79d78f49129830b0a1a4b99d9860e392fba126a4ef4dc69",
+  "records": [
+    {
+      "alternative_id": "1007/E",
+      "id": "1007_E",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "45e47afb4b45edf4ca42c669573d239adf815d53b8c5986e8e4a34bbad2b3458",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1012/B",
+      "id": "1012_B",
+      "matched_alias": null,
+      "public_examples_token_match": false,
+      "record_sha256": "34de1adcabe093e312577d5ddb755cd3b185b5943d24cad369c0782aa8e66230",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1065/F",
+      "id": "1065_F",
+      "matched_alias": null,
+      "public_examples_token_match": false,
+      "record_sha256": "bdf4fb66eb05a46516d6067cd4016f6dee649041ee7a8c0e11bf1cfeb9af4c6a",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1081/G",
+      "id": "1081_G",
+      "matched_alias": null,
+      "public_examples_token_match": false,
+      "record_sha256": "2ee788dddef9f391e467b46505c7d5617c2261d6ff335452af3011ee6733faa5",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1129/A2",
+      "id": "1129_A2",
+      "matched_alias": null,
+      "public_examples_token_match": false,
+      "record_sha256": "3a68119fcd705868fde70d150df94cf045f25b42b3f8383a33853e3aea5be4f8",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1253/F",
+      "id": "1253_F",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "3f0f83437477c62ab911aa9318eef4acfccb679a5a3e84770997f05b50f0b7cd",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "132/B",
+      "id": "133_D",
+      "matched_alias": "133/D",
+      "public_examples_token_match": false,
+      "record_sha256": "76c4c1a6c08c27103c4c5071b72a413d5eee2346512fdd5f190b5d9fab57b993",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1361/E",
+      "id": "1361_E",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "abe7af38ab406a3cce157e7ce8bb0585d60c6c1da8476bb36517fced3a220f9c",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1369/D",
+      "id": "1369_D",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "de955c700f6d9fe208c0b30ae93a715735dcc833e875cf6f25161185e6481beb",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "147/B",
+      "id": "147_B",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "c390c635741bebb7256ed53e35641543d1127761bf7c5d6ee3729266859a98c8",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1490/D",
+      "id": "1490_D",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "4cc7c7cca2582cbf327f8df94e5f1d69529e68135f40a114ca09665dbbf91cd3",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "1506/F",
+      "id": "1506_F",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "d5385315138eef1299ef00151bc0da78b6a6bb5b25bb2cf6dfb1a90b838b509a",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "316/B1",
+      "id": "316_B2",
+      "matched_alias": "316/B2",
+      "public_examples_token_match": false,
+      "record_sha256": "eb3964e8fd1afac0031ee944e24e3eb587a29c6bc029ff0cf44f0df89d4d07cc",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "324/E2",
+      "id": "331_E2",
+      "matched_alias": "331/E2",
+      "public_examples_token_match": false,
+      "record_sha256": "48d9108ce92d3b24538a991f0d20cfe0b1c0e627887e1f18fe8472c7d0fed4fb",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "425/A",
+      "id": "425_A",
+      "matched_alias": null,
+      "public_examples_token_match": false,
+      "record_sha256": "2a1b8e2b0fac77fa2d27d66fe40cf3c83f3e4585a77306762b94ca3c8bbf6e65",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "500/C",
+      "id": "500_C",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "9ca279a568b4310877787cf5b60c69cf48dc93919349c745904e1045f4a48c3c",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "526/A",
+      "id": "526_A",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "4e10a529cfebdf20f23afd887a500d7ce8b6edf12e1f0ea7c4637ca0d828898a",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "571/B",
+      "id": "571_B",
+      "matched_alias": null,
+      "public_examples_token_match": false,
+      "record_sha256": "978f80aff47ec7397251ea7e4bbc15b5f09928dc017934d0fcb505a71ed62e63",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "592/E",
+      "id": "592_E",
+      "matched_alias": null,
+      "public_examples_token_match": false,
+      "record_sha256": "6094f4fa1f0a42860bf98578b638c301519edd8b176d3100ee1a136c96188e99",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "687/D",
+      "id": "687_D",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "be5b5e75100d807b1093c22c9f29fc20e089d1c80126e7649b66876409b52429",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "708/C",
+      "id": "709_E",
+      "matched_alias": "709/E",
+      "public_examples_token_match": true,
+      "record_sha256": "dfd15124562ae9e7dc2d01e60573eac643e88b18759a5b2af50de436e7725e58",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "89/C",
+      "id": "89_C",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "1f5bd52fdcaa32c6838844be8ec5dc0f5d410140a1d2cef76cc60fb5b3a993d4",
+      "used_as_replacement": false
+    },
+    {
+      "alternative_id": "920/E",
+      "id": "920_E",
+      "matched_alias": null,
+      "public_examples_token_match": true,
+      "record_sha256": "8ad5fbbe361b90d54cae889b3213e4591d7f92e29f5b8728ebd7cb964da16629",
+      "used_as_replacement": false
+    }
+  ],
+  "revision": "fbe3f6e903ee854eec2e69e9d96d0306cde59baf",
+  "role": "statement_alternative_audit"
+}

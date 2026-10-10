@@ -8,20 +8,27 @@ from cexsearch.judge import VerifiedJudge
 from cexsearch.provenance import git_state, sha256_file, sha256_text, write_json
 from cexsearch.response import parse_input
 from cexsearch.training_data import counterexample_prompt
+from cexsearch.statements import repair_statement
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--pool', type=Path, required=True)
 p.add_argument('--predictions', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
 p.add_argument('--inference-manifest', type=Path)
+p.add_argument('--statement-repairs', type=Path)
 args = p.parse_args()
 start_git = git_state()
 prompt_variant = 'original'
+repairs = json.loads(args.statement_repairs.read_text()) if args.statement_repairs else None
+expected_repair_hash = None
 if args.inference_manifest:
     inference_manifest = json.loads(args.inference_manifest.read_text())
     if inference_manifest['pool_summary_sha256'] != sha256_file(args.pool/'summary.json'):
         raise ValueError('Inference pool mismatch')
     prompt_variant = inference_manifest['config'].get('prompt_variant', 'original')
+    expected_repair_hash = inference_manifest['config'].get('statement_repairs_sha256')
+if expected_repair_hash != (sha256_file(args.statement_repairs) if args.statement_repairs else None):
+    raise ValueError('Statement repair provenance differs from inference')
 summary = json.loads((args.pool/'summary.json').read_text())
 metadata = json.loads((args.pool/'metadata.json').read_text())
 if summary['role'] != 'validation_pool_construction' or metadata['split'] != 'validation':
@@ -65,7 +72,8 @@ for problem_id in sorted({key[0] for key in records}):
         for key in keys:
             prediction = predictions[key]
             record = records[key]
-            if prediction['prompt_sha256'] != sha256_text(counterexample_prompt(record['statement'], record['source'], prompt_variant)):
+            statement = repair_statement(problem_id, record['statement'], repairs)
+            if prediction['prompt_sha256'] != sha256_text(counterexample_prompt(statement, record['source'], prompt_variant)):
                 raise ValueError('Inference prompt mismatch')
             start = time.monotonic()
             if prediction.get('status') == 'context_limit':
@@ -89,6 +97,7 @@ for problem_id in sorted({r['id'] for r in results}):
     by_problem[problem_id] = {'eligible': len(subset), 'found': sum(r['found'] for r in subset)}
 report = {'role': 'validation_model_evaluation', 'git': start_git, 'end_git': git_state(),
     'prompt_variant': prompt_variant,
+    'statement_repairs_sha256': expected_repair_hash,
     'predictions_sha256': sha256_file(args.predictions), 'pool_summary_sha256': sha256_file(args.pool/'summary.json'),
     'eligible': len(results), 'found': sum(r['found'] for r in results), 'by_problem': by_problem,
     'status_counts': dict(collections.Counter(r['status'] for r in results)),

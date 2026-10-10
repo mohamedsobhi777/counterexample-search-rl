@@ -4,14 +4,18 @@ import json
 from pathlib import Path
 from cexsearch.provenance import git_state, sha256_file, sha256_text, write_json
 from cexsearch.training_data import counterexample_prompt
+from cexsearch.statements import repair_statement
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--pool', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
 p.add_argument('--prompt-variant', choices=['original', 'public_pass'], default='original')
+p.add_argument('--statement-repairs', type=Path)
 args = p.parse_args()
+repairs = json.loads(args.statement_repairs.read_text()) if args.statement_repairs else None
 config = json.loads(Path('configs/validation-v1.json').read_text())
 config['prompt_variant'] = args.prompt_variant
+config['statement_repairs_sha256'] = sha256_file(args.statement_repairs) if args.statement_repairs else None
 manifest_path = Path('configs/problem-splits-v1.json')
 if sha256_file(manifest_path) != config['split_manifest_sha256']:
     raise ValueError('Validation split changed')
@@ -41,7 +45,7 @@ for problem in sorted(expected):
             raise ValueError('Duplicate candidate')
         seen.add(key)
         items.append({'id': problem, 'source_sha256': r['source_sha256'], 'split': 'validation',
-                      'prompt': counterexample_prompt(r['statement'], r['source'], args.prompt_variant)})
+                      'prompt': counterexample_prompt(repair_statement(problem, r['statement'], repairs), r['source'], args.prompt_variant)})
 if len(items) != summary['retained_bugs']:
     raise ValueError('Retained count mismatch')
 args.output.mkdir(parents=True, exist_ok=False)
