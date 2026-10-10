@@ -56,15 +56,35 @@ Training prompts contain the statement and candidate program; assistant targets 
 
 The pinned Qwen3-4B checkpoint~\cite{yang2025qwen3} was fine-tuned with rank-16 LoRA~\cite{hu2021lora} on all linear layers, BF16, completion-only loss, learning rate $10^{-4}$, microbatch size one, and gradient accumulation of four. A three-epoch recipe and final-checkpoint selection were fixed before inspecting validation model outcomes. The run completed 330 optimizer steps in 946.7 seconds on an A100 40 GB, with mean training loss 0.8171 and about 19.2 GiB peak allocated GPU memory. The saved adapter was independently checked for finite weights and nonzero updates. Training loss is not a bug-discovery metric.
 
-The adapter completed all 114 one-attempt validation predictions: 111 parsed as required JSON, three reached the generation cap with malformed JSON, and two copied public inputs by tokens. Independent judging returned 12 wrong answers, 81 accepted outputs, 17 invalid inputs, one candidate runtime error, and three malformed responses. Applying the fixed source stability screen leaves 11 discoveries among 112 candidates (9.82\%). Eight of these findings on seven tasks additionally passed bounded independent Python-oracle checks and 20 repeated executions each. Those targeted post-hoc checks do not establish benchmark-wide validity. Generation used 9,906 tokens and 1,004.3 seconds. A public-pass-aware prompt control is being evaluated for both the untrained and fine-tuned checkpoints; the original baseline below is too weak to support a general training-advantage claim.
+The adapter completed all 114 one-attempt validation predictions: 111 parsed as required JSON, three reached the generation cap with malformed JSON, and two copied public inputs by tokens. Independent judging returned 12 wrong answers, 81 accepted outputs, 17 invalid inputs, one candidate runtime error, and three malformed responses. Applying the fixed source stability screen leaves 11 discoveries among 112 candidates (9.82\%). All 11 retained findings additionally passed bounded independent Python-oracle checks and 20 repeated executions each. Those targeted post-hoc checks do not establish benchmark-wide validity. Generation used 9,906 tokens and 1,004.3 seconds. The matched-prompt control below is complete; the original baseline alone is too weak to support a general training-advantage claim.
 
 \subsection{Untrained Baseline Diagnostic}
 The initial untrained baseline uses non-thinking decoding and one attempt per candidate, with a cap of 2,048 generated tokens. All 114 responses match a public example after tokenization. Judging applies the same final-whitespace normalization as construction and preserves internal formatting. One observed wrong answer came from the unstable, uninitialized-variable program described above. After applying the source stability screen, the baseline finds no failures among 112 candidates across 19 problems. The full run generated 3,293 tokens in 167.6 seconds of measured generation time.
 
-This is a weak diagnostic baseline, not a sufficient comparator for a training claim. Eligibility-aware prompts, reasoning-enabled inference, independent sampling, and iterative execution-feedback controls remain required. The same source stability screen will apply to every model; final benchmark claims also require further constraint audits.
+This is a weak diagnostic baseline, not a sufficient comparator for a training claim. The following subsection completes the public-pass-aware prompt control. Reasoning-enabled inference, independent sampling, and iterative execution-feedback controls remain required. The same source stability screen will apply to every model; final benchmark claims also require further constraint audits.
+
+\subsection{Matched Prompt Control}
+We repeated one-attempt inference with an instruction stating that the candidate passed public screening and requesting a different input. Both checkpoints received identical prompts and decoding caps. The untrained model found 6/112 failures, and SFT found 13/112. All retained successes in both conditions passed separate bounded-oracle checks and 20 repeat executions. SFT generated 7,071 tokens versus 3,309 for the untrained model across the full 114-prediction runs, with 18 versus two validator-rejected inputs. One SFT response was malformed. Thus higher discovery does not establish greater token efficiency.
+
+\begin{table}[t]
+\centering
+\caption{Development validation with the same stability screen. Token counts include all 114 generated responses; discovery denominators exclude two unstable candidates.}
+\begin{tabular}{llrr}
+\hline
+Model & Prompt & Found / 112 & Tokens \\
+\hline
+Untrained & Original & 0 & 3,293 \\
+SFT & Original & 11 & 9,906 \\
+Untrained & Public-pass & 6 & 3,309 \\
+SFT & Public-pass & 13 & 7,071 \\
+\hline
+\end{tabular}
+\end{table}
+
+The public-pass-aware SFT--untrained difference in equal-weight problem-mean discovery is 6.14 percentage points. A paired bootstrap of 19 whole problem clusters (10,000 draws, fixed seed) gives a descriptive 95\% percentile interval of 0.88--12.28 points. This uncertainty is conditional on the selected split and training/inference seed, and is not a confirmatory test or final-test estimate. Reasoning, equal realized-token budgets, repeated seeds, and sequential-feedback comparisons remain outstanding.
 
 \section{Limitations and Reproducibility}
-A literal-placeholder audit found missing images in statements for 20 verified training tasks and three validation tasks. At least one missing image contains a necessary formula (the centroid threshold on 709E), rather than an illustrative diagram. This incompleteness affects the information available to the model. Existing prompts and results are preserved; repaired statements require a new version and matched reruns. The audit does not establish that other statements are complete.
+A literal-placeholder audit found missing images in statements for 20 verified training tasks and three validation tasks. At least one missing image contains a necessary formula (the centroid threshold on 709E), rather than an illustrative diagram. This incompleteness affects the information available to the model. Existing prompts and results are preserved. We prepared content-addressed repairs for eight tasks by inspecting original publisher images, including the missing merge-sort pseudocode. The Open R1 CodeForces transcription~\cite{penedo2025codeforces} was not substituted wholesale: its centroid formula reads pi/2 instead of n/2, and it still omits that pseudocode. A new development recipe combines these repairs, the public-pass-aware prompt, and stability-filtered training data; it cannot isolate their individual effects. The audit does not establish that other statements are complete. In the repaired training exports, seven human and ten mutation examples have target lengths exceeding the initial 2,048-token generation cap. Larger-budget evaluation is therefore required; witness strings are never truncated.
 
 Reference implementations and input validators can contain errors. Disagreements will be investigated, and generated tests will not be labeled successful solely on the model's judgment. Problem-level splitting reduces experimental leakage but cannot guarantee absence of pretraining contamination. Data redistribution and model release depend on applicable licenses. We plan to release code, configurations, split manifests, and permitted model artifacts after validation.
 

@@ -1,44 +1,36 @@
 # Current research state — 2026-10-10
 
-The research goal remains active. Neither paper, the comprehensive evaluation, nor the demo is complete.
+The goal remains active. RL, comprehensive baselines, controlled source-transfer training, final-test evaluation, release, and demo are unfinished.
 
-## Authoritative completed results
+## Completed evidence
 
-- Both private GitHub repositories and Overleaf projects are maintained.
-- Pinned original CodeContests shard: 342 tasks. The authors' CodeContests+ crosswalk yields 121 metadata-eligible tasks: 78 train / 20 validation / 23 final test. Final-test programs have not been executed.
-- Initial human training construction is complete: **441 records on 75 tasks**, from 904 considered candidates. These counts precede stability filtering. `reports/human-training-pool-v1.json` combines both batches; raw runs are `outputs/verified-pool-v1` and `outputs/verified-pool-rest-v1`.
-- Initial validation construction is complete: **114 records on 19 tasks**, at `outputs/verified-validation-v2`. The original parser failure and separate retry remain preserved. Task 1291_E is excluded for reference disagreement; an independent probe confirmed a missing solvability constraint in its validator.
-- Validation stability audit is complete: **112/114 candidates** remain consistent under five repetitions per public input and three repetitions of the stored witness. Two 915_A candidates changed eligibility. See `reports/validation-stability-v1.json`.
-- Untrained one-attempt non-thinking baseline: all 114 predictions copy public examples by tokens. One observed failure came from an uninitialized variable; it returned the expected output only 9/20 times on identical input. The stability-filtered baseline is **0/112**, not a clean 1/114 success rate. Raw results: `outputs/validation-base-v1/judged-v2`. The earlier `judged` run is superseded because it omitted construction's final-newline normalization.
-- **Full human-source SFT completed:** Qwen3-4B, rank-16 LoRA, three epochs / 330 optimizer steps, 439 examples on 75 tasks. Two context exclusions: one 1497_D example (8,565 tokens), one 316_B2 example (10,109 tokens). Training took 946.7 seconds, mean training loss 0.8171, peak allocated memory about 19.2 GiB. Saved weights are finite and independently hashed. Original-prompt validation now gives 11/112 stability-filtered discoveries, versus 0/112 for the weak original base control. No general learned-method advantage is established yet.
-- SFT artifacts are downloaded under `outputs/sft-human-v1/result`; report is `reports/sft-human-v1.json`. This run used the initial pool, not a retrospectively stability-filtered pool.
-- Initial mutation construction: 603 proposals, 481 considered, **37 retained on 10 tasks**. Initial matching gives 37 examples per source. A retrospective audit of all 441 human and 37 mutation records found no exact matches against 37,614 held-out source hashes. Export now enforces this guard. Symmetric stability checks are still required for mutations.
+- Both private GitHub repos and Overleaf drafts are maintained. Pinned CC+ crosswalk: 78 train / 20 validation / 23 final-test tasks. No final-test programs have been executed.
+- Human construction: 441 records / 75 tasks; repeat screening retains 440. Validation: 114 initial records / 19 tasks; repeat screening retains 112. Repeat checks do not prove determinism. A separate missing-solvability constraint was confirmed in the excluded 1291_E validator.
+- Initial Qwen3-4B SFT: 439 context-eligible examples, rank-16 LoRA, three epochs / 330 steps. Artifacts: `outputs/sft-human-v1/result`. This used the initial, unscreened training pool.
+- Completed two-by-two validation: original prompt gives base 0/112 and SFT 11/112; public-pass-aware prompt gives base 6/112 and SFT 13/112. Every retained success now has a bounded independent oracle and 20 repeat checks. All runs are development diagnostics, one seed, with the same maximum decoding caps but unequal realized token costs.
+- Public-pass SFT minus base: problem-mean difference 6.14 percentage points; paired whole-problem bootstrap descriptive 95% interval 0.88–12.28 points. SFT generated 7,071 tokens versus 3,309, and had 18 versus two validator-rejected inputs. This does not establish token efficiency. Reports: `publicpass-training-comparison-v1.json`, `validation-sft-publicpass-stable-v1.json`, and the targeted findings audits.
+- Mutations: 225 initially verified / 60 tasks (37 initial + 188 expanded). Stability retains 223 / 59 tasks, with two 1361_E sources excluded and three variable-output witnesses. All 666 human/mutation records and reference hashes have zero exact matches against 37,614 held-out source hashes. Near-duplicate/pretraining contamination remains possible.
+- After symmetric stability and tokenizer filtering, matched source selection contains 221 examples per source on 59 tasks. See companion `reports/matched-sources-token-eligible-v1.json`. Equal examples do not equal tokens: human targets 27,245 versus mutation targets 58,366; full sequences 332,708 versus 365,083 per pass.
+- Statement audit found literal image placeholders in 20 training and three validation tasks. Nine missing formulas/pseudocode images on eight tasks have individually reviewed repairs, pinned in `configs/statement-repairs-v1.json`. Original records/prompts are preserved. Illustrative placeholders remain. The alternative Open R1 statements were not copied wholesale: a centroid OCR error and omitted pseudocode remain there. See `reports/statement-alternative-audit-v1.json`.
 
-## Active jobs and next actions
+## Active computation
 
-1. Original-prompt SFT inference is complete and downloaded at `outputs/validation-sft-human-v1/result` (114 predictions; hash verified). It has 111 parseable responses, three truncated/malformed responses, and two public-input token matches. Local judging is complete: 12/114 initial successes, 11/112 after the identical stability screen; report `reports/validation-sft-human-stable-v1.json`. Eight findings across seven tasks have independent bounded-oracle checks and 20/20 repeat wrong answers (`sft-first-findings-audit-v1.json` and `sft-additional-findings-audit-v1.json`). Three retained findings still need those targeted checks: 709_E, 820_A, and 990_E. Stronger comparative efficacy claims remain pending. The public-pass-aware untrained control has completed and is downloaded at `outputs/validation-base-publicpass-v1/result`; local judging is running. Colab `icips-sft-human-v1` is now running the matching SFT condition at `/content/icips-validation/result-sft-publicpass-v1`. Preserve all artifacts and export session history before stopping it. Both prompt variants use the same fixed decoding budget; do not compare different prompts as a pure training effect.
-2. Original-prompt SFT judging is complete. Judge remaining prompt-control predictions locally using `scripts/judge_validation.py` and the same `outputs/verified-validation-v2` pool. Apply `scripts/summarize_stable_validation.py` with `outputs/validation-stability-v1` to every model. Independently audit any positive findings for input constraints and repeated failure before interpretation.
-3. **Training stability audit is complete** at `outputs/training-stability-v1`: 440/441 candidates retain consistent outcomes; one 1361_E witness changes eligibility, and six candidates have variable witness-output tokens. See `reports/training-stability-v1.json`. Preserve the initial data and report filtering explicitly.
-4. **Expanded mutation verification is running** at `outputs/verified-mutations-rest-v1` (two workers), from 2,975 proposals on the 63 additional verified parents. Frozen argument bank: `configs/training-generator-commands-v1.json`, matching the original human run despite a parser repair affecting three tasks.
-5. The all-held-out-source guard is implemented and the initial 478 records pass. Run it retrospectively on the expanded mutation batch, which started before the guard was added. Stability-filtered training exports now validate exact pool provenance and candidate sets; `outputs/sft-human-stable-v1` contains 440 records for future runs, before tokenizer context filtering. It does not change the completed initial SFT run.
-6. Complete stronger untrained controls (public-pass-aware prompts, reasoning, independent sampling, iterative execution feedback), SFT/RL matched-data controls, model-generated sources, and the controlled source-transfer study. The present public-copying baseline is insufficient for a training-advantage claim.
-7. Statement-quality audit: 20 verified training tasks and three validation tasks contain literal `<image>` placeholders; 709_E omits the centroid threshold formula. See `reports/statement-placeholder-audit-v1.json`. Preserve current prompts and repair in a new version with matched reruns; do not silently repair one model condition.
-8. Expand and complete the comprehensive benchmark, repeated seeds and uncertainty estimates, final-test evaluation, reproducibility release, and public demo. Keep the second paper only if it supports an independent contribution.
+**Colab `icips-sft-repaired-v1` is training**, at `/content/icips-sft/result`. The recipe is `configs/sft-human-repaired-v1.json`; export is `outputs/sft-human-stable-repaired-v1`. It includes 438 examples after two context exclusions. It jointly changes stability filtering, statement repairs, and prompt alignment, so it is not a single-factor ablation. Select the final three-epoch checkpoint. When complete, verify `complete.json` against the report, history, and adapter; download artifacts and session history. Reuse only for a concrete next experiment, then stop the GPU.
 
-## W&B evidence
+The old `icips-sft-human-v1` session is terminated; all four first-model inference conditions are downloaded. Mutation construction, overlap checks, stability audit, and first-model judging are all complete.
 
-- Initial stability-filtered SFT evaluation: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/oz7ysig3
+## Next work
 
-- Initial independently checked SFT findings: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/punbm2wg
-- All-held-out exact-source audit: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/8uij8kmq
+1. Validate the repaired checkpoint against the untrained model using `outputs/validation-inference-repaired-v1`. Pass `--statement-repairs configs/statement-repairs-v1.json` and the inference manifest to judging. Keep all initial results separate.
+2. Complete reasoning-enabled, independent-sampling, and iterative-feedback controls; then SFT/RL with matched successful-trajectory controls. Several training targets exceed the current 2,048-token action cap: seven human and ten mutation examples in the full screened exports. See `reports/training-action-budget-audit-v1.json`; evaluate larger caps without truncating inputs.
+3. Controlled source study: exported sets are `outputs/sft-matched-human-v1` and `outputs/sft-matched-mutation-v1`, 221 examples each. Add model-generated sources, explicit full-token/target-token budget controls, repeated seeds, and uncertainty analysis. The full-human SFT development result is not a source-transfer result.
+4. Expand the benchmark, audit remaining statement/validator semantics, freeze final evaluation decisions, evaluate final test, prepare reproducibility release and public demo. A second paper requires an independent contribution.
 
-- Full SFT and training curves: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/sixwgcnl
-- Combined human pool: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/w94ktutg
-- Validation pool: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/40loiw30
-- Baseline diagnostic: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/2e3t9bdx
-- Stability-filtered baseline: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/hogyosi7
-- Initial mutations: https://wandb.ai/mohamedsobhi777/human-bug-transfer/runs/yqydxr4e
+## Evidence links
 
-## Operational notes
+- Matched-prompt comparison: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/0ng6wnc6
+- Stronger untrained control: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/zn10q4f5
+- Initial SFT training curves/artifacts: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/sixwgcnl
+- Symmetric source matching before token filtering: https://wandb.ai/mohamedsobhi777/human-bug-transfer/runs/sfxibwdw
 
-Use `env -u PYTHONPATH uv run pytest -q` to avoid unrelated ROS plugins. Follow `docs/workflow.md` for Overleaf synchronization. Raw data, model weights, and experiment outputs are gitignored. Other local/Colab jobs are unrelated; do not stop them. Colab may report a reply timeout after a job has saved its final artifacts: inspect the live session and verify files before deciding to retry. Preserve completed artifacts before stopping a GPU session.
+Use `env -u PYTHONPATH uv run pytest` for local tests; tokenizer-only work uses `uv run --extra tokenization`. Follow `docs/workflow.md` for Overleaf drift checks. Raw data/weights are ignored. Other local/Colab jobs are unrelated; do not stop them. A Colab reply timeout is not proof the job stopped: verify the same session and saved files before retrying.

@@ -38,7 +38,7 @@ This paper studies the learning method and search efficiency. The companion proj
 
 ## Resources
 
-RTX 4090 Laptop GPU, approximately USD 700 Nebius credits, and Colab Pro are available. The user is open to expanding compute. A Colab A100 inference pilot has completed and its session was terminated; no model training has started. Exact model, framework, sample counts, and budgets will follow measured pilot throughput, rather than assumed feasibility.
+RTX 4090 Laptop GPU, approximately USD 700 Nebius credits, and Colab Pro are available. The user is open to expanding compute. Initial Qwen3-4B rank-16 LoRA training and the first two-by-two prompt/model validation are complete. Measured training and inference costs, pinned recipes, and active jobs are recorded in `docs/status.md`; this initial protocol is not the authoritative execution log.
 
 ## Initial related work
 

@@ -1,0 +1,193 @@
+{
+  "conditions": {
+    "human": {
+      "affected_examples": [
+        {
+          "id": "1007_E",
+          "included": true,
+          "prompt_tokens": 1468,
+          "source_kind": "human",
+          "source_sha256": "70c9958d88ecd1be9565b9a8e3d7ca9183ce4d2f5891a1d72d041e51e041134f",
+          "split": "train",
+          "target_tokens": 4312,
+          "total_tokens": 5780
+        },
+        {
+          "id": "316_B2",
+          "included": true,
+          "prompt_tokens": 1330,
+          "source_kind": "human",
+          "source_sha256": "3ef4c1d006de99c20fea973df7a244efb035a161b84ac368f1a5e00ccf22a0d7",
+          "split": "train",
+          "target_tokens": 3900,
+          "total_tokens": 5230
+        },
+        {
+          "id": "316_B2",
+          "included": true,
+          "prompt_tokens": 1524,
+          "source_kind": "human",
+          "source_sha256": "4bc851242ed3eedffe7781203a7af17b84e959f4b07087b079f7001d6484b129",
+          "split": "train",
+          "target_tokens": 3814,
+          "total_tokens": 5338
+        },
+        {
+          "id": "316_B2",
+          "included": true,
+          "prompt_tokens": 1509,
+          "source_kind": "human",
+          "source_sha256": "6e767ee8baada6c236bfc7401c4970a40ef6d9b7a946b2881ee9f2f809da7427",
+          "split": "train",
+          "target_tokens": 3907,
+          "total_tokens": 5416
+        },
+        {
+          "id": "634_C",
+          "included": true,
+          "prompt_tokens": 1291,
+          "source_kind": "human",
+          "source_sha256": "0fa4e6c6232377c7837eb4d04feda4f8d6acbfe69411a3154412a4ae4ec7dab4",
+          "split": "train",
+          "target_tokens": 2193,
+          "total_tokens": 3484
+        },
+        {
+          "id": "687_D",
+          "included": true,
+          "prompt_tokens": 1193,
+          "source_kind": "human",
+          "source_sha256": "07737bd98a2d6048929af7ffeb7b9b03793056302ee0a9782edf1055a46cdbbf",
+          "split": "train",
+          "target_tokens": 3274,
+          "total_tokens": 4467
+        },
+        {
+          "id": "89_C",
+          "included": true,
+          "prompt_tokens": 1136,
+          "source_kind": "human",
+          "source_sha256": "54d0f8901a883cdd6a1cee5ec91c8ceff774b3c598a5c6320c0f96b19eac5570",
+          "split": "train",
+          "target_tokens": 2600,
+          "total_tokens": 3736
+        }
+      ],
+      "included": 438,
+      "max_target_tokens": 4312,
+      "over_2048_target_tokens": 7,
+      "token_audit_sha256": "7775f902df92c8aefea3317de7cd7a65962342a0de7fb421f724739451da52d0"
+    },
+    "mutation": {
+      "affected_examples": [
+        {
+          "id": "1007_E",
+          "included": true,
+          "prompt_tokens": 1687,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "3f34091593685f2a003fb77c30affd89d3dbe73d320c7df503bc64819a9f01d4",
+          "split": "train",
+          "target_tokens": 5870,
+          "total_tokens": 7557
+        },
+        {
+          "id": "1129_D",
+          "included": true,
+          "prompt_tokens": 1521,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "01413e4cd19e840050f626960c4102b9d4e41fac0211138ebf305f1cf6b04ab3",
+          "split": "train",
+          "target_tokens": 3907,
+          "total_tokens": 5428
+        },
+        {
+          "id": "1129_D",
+          "included": true,
+          "prompt_tokens": 1521,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "297c4254dcda34ebb9ea9b7052bb4999e003d296311fd6c3fb2b336cf82d050a",
+          "split": "train",
+          "target_tokens": 3907,
+          "total_tokens": 5428
+        },
+        {
+          "id": "1129_D",
+          "included": true,
+          "prompt_tokens": 1521,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "5262c8acea4a8442938159d79159b4847a73e5464f601d85b5a63265a5525140",
+          "split": "train",
+          "target_tokens": 3907,
+          "total_tokens": 5428
+        },
+        {
+          "id": "1129_D",
+          "included": true,
+          "prompt_tokens": 1521,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "6b7115255c84e7134e23d1c6d8b9803f517fe4c32cf2716ed1b9411dd3fe1344",
+          "split": "train",
+          "target_tokens": 3907,
+          "total_tokens": 5428
+        },
+        {
+          "id": "1129_D",
+          "included": true,
+          "prompt_tokens": 1521,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "98ccc77e2559770aa4d492b0128c84764c75d09bc80814b57ed9005164ad28fb",
+          "split": "train",
+          "target_tokens": 3907,
+          "total_tokens": 5428
+        },
+        {
+          "id": "1129_D",
+          "included": true,
+          "prompt_tokens": 1521,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "b486719e60b1df0f1986c81f83d307d0857f30ceaaf62f92cf97eba779a161d9",
+          "split": "train",
+          "target_tokens": 3907,
+          "total_tokens": 5428
+        },
+        {
+          "id": "730_G",
+          "included": true,
+          "prompt_tokens": 1868,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "8e7b484411d6966307c2e6b578751219cac30945f5bb1ea29621b2ecbb942e8e",
+          "split": "train",
+          "target_tokens": 3553,
+          "total_tokens": 5421
+        },
+        {
+          "id": "730_G",
+          "included": true,
+          "prompt_tokens": 1868,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "ab1ba9ff0f44ac4594c77d567bf46abe40349f52832953fa5448c5e2cd67403e",
+          "split": "train",
+          "target_tokens": 3553,
+          "total_tokens": 5421
+        },
+        {
+          "id": "730_G",
+          "included": true,
+          "prompt_tokens": 1868,
+          "source_kind": "synthetic_mutation",
+          "source_sha256": "fe0c62f3c0d57cc31b2996b01036e069c7be2d95ab9e382c7cfdff25b20ab164",
+          "split": "train",
+          "target_tokens": 3553,
+          "total_tokens": 5421
+        }
+      ],
+      "included": 223,
+      "max_target_tokens": 5870,
+      "over_2048_target_tokens": 10,
+      "token_audit_sha256": "0409de0c45680623f215b47a1705a3f864c157e7278ff4de00f451b577fa4a51"
+    }
+  },
+  "inference_completion_cap": 2048,
+  "note": "Target counts include assistant template termination, so they are an upper-bound-style format audit rather than a retokenized generated-response guarantee. Several targets substantially exceed the one-attempt cap. Current runs remain immutable. Evaluate larger inference budgets and report separate target-token/full-token source controls; do not truncate witness strings.",
+  "role": "training_action_budget_audit"
+}
