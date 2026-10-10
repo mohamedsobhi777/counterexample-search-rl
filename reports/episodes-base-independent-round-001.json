@@ -1,0 +1,102 @@
+{
+  "active": 106,
+  "by_problem": {
+    "1030_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1053_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1107_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1129_A2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1195_D2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1227_A": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1334_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "167_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "331_E2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "379_A": {
+      "eligible": 6,
+      "found": 1
+    },
+    "39_H": {
+      "eligible": 6,
+      "found": 2
+    },
+    "425_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "544_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "662_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "709_E": {
+      "eligible": 6,
+      "found": 2
+    },
+    "820_A": {
+      "eligible": 6,
+      "found": 1
+    },
+    "915_A": {
+      "eligible": 4,
+      "found": 0
+    },
+    "938_B": {
+      "eligible": 6,
+      "found": 0
+    },
+    "990_E": {
+      "eligible": 6,
+      "found": 0
+    }
+  },
+  "eligible": 112,
+  "executions": {
+    "candidate_runs": 215,
+    "checker_runs": 430,
+    "reference_runs": 430,
+    "validator_runs": 219
+  },
+  "found": 6,
+  "generated_tokens": 6463,
+  "generation_seconds": 331.3634212829943,
+  "note": "Cumulative development evaluation, conditional on construction and stability screening. Oracle failures earn no discovery credit. Independent semantic and repeat audits remain required for positive findings.",
+  "prompt_tokens": 260801,
+  "role": "validation_episode_progress",
+  "rounds_completed": 2,
+  "status_counts": {
+    "accepted": 209,
+    "invalid_input": 4,
+    "wrong_answer": 6
+  },
+  "round_manifest_sha256": "0ae2ba711a77b028d9dfe8efd15067ed4dca539efc65b7ac20fcad5705260f65",
+  "judgments_sha256": "4fc64b451e1e9daef81cb28964bf58fc8c3338027ff98b74a5aa80b7ea38a0f5"
+}

@@ -1,0 +1,70 @@
+{
+  "role": "rloo_single_update_smoke_result",
+  "optimizer_steps": 1,
+  "config": {
+    "role": "rloo_single_update_smoke_protocol",
+    "objective": "sequence_reinforce_leave_one_out",
+    "optimizer_steps": 1,
+    "learning_rate": 1e-06,
+    "optimizer": "AdamW",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "kl_beta": 0.0,
+    "reward_standardization": false,
+    "sequence_length_normalization": false,
+    "dropout_during_update": false,
+    "seed": 20261011,
+    "initial_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "note": "One on-policy full-batch gradient step for pipeline validation, averaging over all eligible sequences including constant-reward groups. Sum completion-token log probabilities including EOS. No PPO clipping or stale-sample reuse. Abort without an optimizer step if every eligible group has constant reward. KL-free smoke configuration is not a validated multi-update training recipe."
+  },
+  "request_manifest_sha256": "3bd79355ab102daed8360a18f3b28d2d3ac5b8cf8452ace9d403f361f9433d86",
+  "initial_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+  "initial_adapter_config_sha256": "10aec82edeb43b3758191f73ae7d7624a1594fde30672506e0dd92ff5c19deaa",
+  "selection": {
+    "eligible_completion_tokens": 7895,
+    "eligible_sequences": 128,
+    "group_categories": {
+      "all_one": 2,
+      "all_zero": 10,
+      "mixed": 20
+    },
+    "groups": 32,
+    "successful_completion_tokens": 1645,
+    "successful_sequences": 39
+  },
+  "gradient_sequences": 80,
+  "sequence_denominator": 128,
+  "pre_update_surrogate_loss": -2.194445680361241,
+  "gradient_norm_before_clipping": 9.935790061950684,
+  "adapter_parameter_delta_l2": 0.005714660348391642,
+  "seconds": 64.25373440699968,
+  "peak_allocated_bytes": 10869104128,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.11.0+cu130",
+  "packages": {
+    "transformers": "4.57.1",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1"
+  },
+  "note": "One training-only on-policy RLOO update. No validation improvement is established; matched successful-trajectory SFT and fresh evaluation remain required.",
+  "completion": {
+    "optimizer_steps": 1,
+    "adapter_sha256": "d044f58f23db96e07d35d7fd7892174abdf88180660c2022c92d75e9d68ca233",
+    "report_sha256": "a901a0bb48031c9629e43886a81434a5559c7b8fb70fec299b4512340f82d69b",
+    "optimizer_sha256": "7716d7c129b99d595cc1e257fc0d4b5ff69082bc80e66765fbfe985269cbf578",
+    "pre_update_log_probabilities_sha256": "549dd34ed533b464c12d2fda486da4278bbf18026feea30fec272a3dfa9f563b"
+  },
+  "local_verification": {
+    "all_completion_hashes_match": true,
+    "pre_update_log_probability_coverage": 128,
+    "finite_nonpositive_log_probabilities": true,
+    "finite_adapter_tensors": 504,
+    "changed_adapter_tensors": 504,
+    "adapter_parameter_delta_l2": 0.005714660437392765
+  }
+}

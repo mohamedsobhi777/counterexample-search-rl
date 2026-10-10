@@ -1,0 +1,30 @@
+{
+  "eligible_samples": 128,
+  "executions": {
+    "candidate_runs": 103,
+    "checker_runs": 205,
+    "reference_runs": 206,
+    "validator_runs": 128
+  },
+  "generated_tokens": 7895,
+  "generation_seconds": 773.5576803639988,
+  "group_categories": {
+    "all_one": 2,
+    "all_zero": 10,
+    "mixed": 20
+  },
+  "groups": 32,
+  "judging_seconds": 340.6954345088452,
+  "note": "Training-only reward batch, not a validation result or optimizer run. Full groups with reference/infrastructure failures are excluded. Constant-reward groups are retained and reported. Independent semantic audits remain separate.",
+  "prompt_tokens": 154068,
+  "role": "training_policy_rewards",
+  "samples": 128,
+  "status_counts": {
+    "accepted": 63,
+    "candidate_runtime_error": 1,
+    "invalid_input": 25,
+    "wrong_answer": 39
+  },
+  "verified_wrong_answers": 39,
+  "manifest_sha256": "58daa258ef07fff9a050b9741839ebb5f3cac464048389550ecc45353b6467a4"
+}
