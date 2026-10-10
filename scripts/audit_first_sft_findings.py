@@ -4,6 +4,7 @@ These bounded oracles implement the statement directly. They do not establish
 general validator correctness and must not be used as benchmark-wide oracles.
 """
 import argparse
+import itertools
 import json
 from pathlib import Path
 from cexsearch.provenance import sha256_file, write_json
@@ -221,7 +222,44 @@ def lamps_dynamic(n, blocked, costs):
     return [str(-1 if best is None else best)]
 
 
-ORACLES = {'1053_C': boxes, '1107_D': compression, '1227_A': segments,
+def bit_rearrangements(test):
+    values = list(map(int, test.split())); n = values[0]; a = values[1:]
+    assert 1 <= n <= 300_000 and len(a) == n and all(1 <= x <= 10**18 for x in a)
+    counts = [x.bit_count() for x in a]
+    assert n <= 8 and sum(counts) <= 12  # Exhaustive bounded audit.
+    answer = 0
+    for start in range(n):
+        for end in range(start+1, n+1):
+            row_counts = counts[start:end]; total = sum(row_counts)
+            if total % 2: continue
+            # A zero-XOR arrangement uses at least two set bits per occupied
+            # column, hence at most total/2 columns. Relabel occupied columns
+            # into this finite width, then enumerate all bit permutations.
+            width = total//2; reachable = {0}
+            for count in row_counts:
+                masks = [sum(1 << bit for bit in positions)
+                         for positions in itertools.combinations(range(width), count)]
+                reachable = {old ^ mask for old in reachable for mask in masks}
+            answer += 0 in reachable
+    return [str(answer)]
+
+
+def shuffle_digits(x, y):
+    low_to_high = []
+    for b, a in itertools.zip_longest(str(y)[::-1], str(x)[::-1], fillvalue=''):
+        low_to_high.extend([b, a])
+    return int(''.join(low_to_high)[::-1])
+
+
+def submarine(test):
+    values = list(map(int, test.split())); n = values[0]; a = values[1:]
+    assert 1 <= n <= 100_000 and len(a) == n and all(1 <= x <= 10**9 for x in a)
+    assert n <= 100  # Directly enumerate every ordered pair.
+    return [str(sum(shuffle_digits(x, y) for x in a for y in a) % 998_244_353)]
+
+
+ORACLES = {'1030_E': bit_rearrangements, '1195_D2': submarine,
+           '1053_C': boxes, '1107_D': compression, '1227_A': segments,
            '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares,
            '709_E': centroids, '820_A': reading, '990_E': lamps}
 

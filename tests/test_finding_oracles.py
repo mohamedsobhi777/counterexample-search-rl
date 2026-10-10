@@ -4,6 +4,25 @@ import pytest
 oracles = runpy.run_path('scripts/audit_first_sft_findings.py')
 
 
+def test_exhaustive_bit_arrangements_match_statement_examples():
+    assert oracles['bit_rearrangements']('3\n6 7 14\n') == ['2']
+    assert oracles['bit_rearrangements']('4\n1 2 1 16\n') == ['4']
+    assert oracles['bit_rearrangements']('5\n1 2 4 8 16\n') == ['6']
+    assert oracles['bit_rearrangements']('2\n7 1\n') == ['0']
+    assert oracles['bit_rearrangements']('3\n3 1 2\n') == ['2']
+    with pytest.raises(AssertionError): oracles['bit_rearrangements']('1\n0\n')
+
+
+def test_digit_shuffle_order_lengths_and_modulus():
+    for x, y, expected in [(1111, 2222, 12121212), (7777, 888, 7787878),
+                            (33, 44444, 4443434), (555, 6, 5556), (111, 2222, 2121212)]:
+        assert oracles['shuffle_digits'](x, y) == expected
+    assert oracles['submarine']('3\n12 3 45\n') == ['12330']
+    assert oracles['submarine']('2\n123 456\n') == ['1115598']
+    assert oracles['submarine']('1\n123456789\n') == [str(112233445566778899 % 998_244_353)]
+    with pytest.raises(AssertionError): oracles['submarine']('1\n1000000001\n')
+
+
 def test_compression_checks_bits_within_each_hex_digit():
     assert oracles['compression']('4\n1\n1\n1\n1\n') == ['1']
     assert oracles['compression']('4\nF\nF\nF\nF\n') == ['4']
