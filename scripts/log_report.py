@@ -11,6 +11,7 @@ parser.add_argument('--project',required=True)
 parser.add_argument('--name',required=True)
 parser.add_argument('--report',type=Path,required=True)
 parser.add_argument('--artifact-file',type=Path,action='append',default=[])
+parser.add_argument('--history-file',type=Path,help='Optional Trainer log history to plot by optimizer step')
 args=parser.parse_args()
 api=wandb.Api()
 # W&B 0.30 public create_project does not expose access; use the installed
@@ -30,8 +31,19 @@ with wandb.init(entity='mohamedsobhi777',project=args.project,name=args.name,
         return metrics
     metrics=flatten(report)
     run.log(metrics)
+    if args.history_file:
+        history=json.loads(args.history_file.read_text())
+        by_step={}
+        for event in history:
+            step=event.get('step')
+            if not isinstance(step,int) or step<1:raise ValueError('History requires positive integer optimizer steps')
+            by_step.setdefault(step,{}).update({f'train/{key}':value for key,value in event.items()
+                if key!='step' and isinstance(value,(int,float)) and not isinstance(value,bool)})
+        for step,values in sorted(by_step.items()):run.log(values,step=step)
+        run.summary.update({'history_records':len(history),'history_steps':len(by_step)})
     run.summary.update({'role':report.get('role','research-report'),'report_file':args.report.name})
     artifact=wandb.Artifact(args.name,type='research-report',metadata={'role':report.get('role','research-report')})
-    for path in [args.report,*args.artifact_file]: artifact.add_file(str(path),name=path.name)
+    for path in [args.report,*args.artifact_file,*([args.history_file] if args.history_file else [])]:
+        artifact.add_file(str(path),name=path.name)
     run.log_artifact(artifact)
     print('RUN_URL='+run.url,flush=True)
