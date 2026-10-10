@@ -29,7 +29,8 @@ header_path=Path('data/dependencies/testlib/testlib.h')
 ccconfig=json.loads(Path('configs/ccplus.json').read_text())
 if sha256_file(header_path)!=ccconfig['testlib_sha256']:raise RuntimeError('Testlib hash mismatch')
 header=header_path.read_text()
-write_json(output/'metadata.json',{'git':git_state(),'config':vars(args),'selected_ids':[r['id'] for r in selected],
+run_config={key:str(value) if isinstance(value,Path) else value for key,value in vars(args).items()}
+write_json(output/'metadata.json',{'git':git_state(),'config':run_config,'selected_ids':[r['id'] for r in selected],
  'testlib_sha256':sha256_file(header_path),'docker_image':subprocess.check_output(['docker','image','inspect','cexsearch-runner:pilot','--format','{{.Id}}'],text=True).strip(),'start_unix':time.time(),'split':'train'})
 
 
