@@ -1,0 +1,74 @@
+{
+  "counts": {
+    "candidate_compile_failure": 12,
+    "candidates_considered": 128,
+    "invalid_candidate_inputs": 78,
+    "no_wrong_answer_witness": 11,
+    "public_execution_failure": 1,
+    "public_wrong_answer": 32,
+    "sample_passing_candidates": 83,
+    "unsupported_generator_command": 50,
+    "verified_inputs": 272
+  },
+  "limitations": [
+    "Training construction only; first 12 lexicographically sorted eligible training IDs.",
+    "At most 6 retained bugs per problem; capped candidate and input search.",
+    "Two accepted references and validator probes are consistency checks, not correctness proofs."
+  ],
+  "metadata": {
+    "config": {
+      "max_bugs": 6,
+      "output": "outputs/verified-pool-v1",
+      "problem_limit": 12,
+      "scan_candidates": 40,
+      "workers": 3
+    },
+    "docker_image": "sha256:03de6875116843ba70709a72851196dbd6b712c3fdecc8fa9f9c8b17aa792679",
+    "git": {
+      "commit": "dee650d3efb688d4882a1edd318e13ac4d33e555",
+      "dirty": true
+    },
+    "selected_ids": [
+      "1007_E",
+      "1012_B",
+      "1037_B",
+      "1065_F",
+      "1081_D",
+      "1081_G",
+      "1096_E",
+      "1101_A",
+      "1129_D",
+      "1136_D",
+      "1144_B",
+      "1165_A"
+    ],
+    "split": "train",
+    "start_unix": 1791640577.7108097,
+    "testlib_sha256": "bb323e3c89285214966076e0d23d5a295c5f6126da7ff198c1276ddb95ecb1a0"
+  },
+  "problems_attempted": 12,
+  "record_files_sha256": {
+    "1007_E-records.json": "852377b20c993b257c36d3d397bb648134bac7bfb917375e01e644932f954afd",
+    "1012_B-records.json": "09773241910b35aeda2fea883ca2251a8e966cbbd77c9e2bdba5b979de5d69e0",
+    "1037_B-records.json": "110b25790733bab1e22e1e4e4dfef0a01cb1aecccb5776707ae0985e22e6e5d5",
+    "1065_F-records.json": "e793d79df1810d86a43c2a27c00ffd15683b457b07bb9715371dbba400784912",
+    "1081_D-records.json": "c86007087f17b97aaab25c8c73ec121d8e16183b408781ab1a6a1b9836ce3eaf",
+    "1081_G-records.json": "ad83b68ccc513aecfb9eb6e5bde3cd309012a95bc2094ea36550c54a4dbf6493",
+    "1096_E-records.json": "9ef770792578b21f5296ecb8c0dd0ba2a974a9b09fb36b3222fa467939a2ba94",
+    "1101_A-records.json": "3516d496023194732259543c311be107d7d5ef62dbe041c424992e6571c7467b",
+    "1129_D-records.json": "57593de479bd2c3e0778d2789bc6c3716a65193a32647ea4600017aa33e40ba5",
+    "1136_D-records.json": "9c7f13f50e777427146174a53a472c29f2bf75d431ab79d3dd48fbf1133db8f1",
+    "1144_B-records.json": "f71a89c121d7d2bf27a3194c4dab386e332480b373d3b266600d1dbcf7eb6fac",
+    "1165_A-records.json": "ec4163847fb78b9e09929fbb35737ca963d60487b71f30486adfe9599d71f940"
+  },
+  "retained_human_bugs": 72,
+  "retrospective_quarantine_check": {
+    "note": "Batch started before cross-split quarantine implementation; all retained sources and references were checked afterwards.",
+    "report": "reports/pool-overlap-audit.json",
+    "retained_source_or_reference_hits": 0
+  },
+  "role": "training_pool_construction",
+  "status_counts": {
+    "verified": 12
+  }
+}

@@ -6,7 +6,7 @@ Updated 2026-10-10. The overall research goal remains active; neither paper is c
 
 - Both private repositories and Overleaf projects exist.
 - First CodeContests training shard pinned, downloaded, hashed, and audited: 342 problems.
-- Docker-only C++17 execution harness and three explicit development validators/oracles; 12 tests passed.
+- Docker-only C++17 execution harness and three explicit development validators/oracles; 15 tests passed.
 - Conventional pilot: 29 verified wrong-answer candidates plus one compilation exclusion. Random@24: 25/29; boundary-then-random@24: 28/29.
 - Qwen3-4B single-attempt inference pilot on Colab A100: 15/29; random@1: 13/29; boundary@1: 11/29. No training or generalization claim.
 - All 53 invalid supplied inputs in the three-task audit occur in generated tests. Independent validation must precede reward computation.
@@ -14,10 +14,14 @@ Updated 2026-10-10. The overall research goal remains active; neither paper is c
 - Private W&B projects under `mohamedsobhi777` contain audit and pilot artifacts.
 - Colab session `icips-cex-pilot` was stopped after downloading all outputs. No training job is running.
 
+- Expanded human pool: 72 sample-passing, witness-verified bugs on 12 training tasks; 128 candidates considered. See `reports/verified-human-pool-v1.json`.
+- Two cross-partition hashes quarantined; zero retrospective hits among retained sources/references.
+- AST mutation pipeline produced 603 proposals; shared verification running in `outputs/verified-mutations-v2`. The v1 attempt stopped before execution due to Path serialization, now fixed.
+
 ## Next execution steps
 
 1. Complete the closest-prior-work method/configuration review, especially Agentic Verifier and ATGen. Multi-turn RL itself is already prior art.
-2. Inspect CodeContests+ as a scalable source of generators/validators: https://aclanthology.org/2025.findings-emnlp.299/ and https://huggingface.co/datasets/HexQuant/Code-Contests-Plus. Validate provenance and overlap before using it. No CodeContests+ data has been downloaded yet.
+2. Expand verified training coverage beyond the first 12 tasks. All ten authors' CodeContests+ shards are downloaded and hashed: https://huggingface.co/datasets/ByteDance-Seed/Code-Contests-Plus. The metadata pool has 121 tasks (78 train / 20 validation / 23 test); held-out programs have not been executed.
 3. Expand beyond the three trivial development tasks and require passing valid public examples: the post-hoc pilot model result on sample-passing programs was 0/11. Freeze problem-level train/development/test manifests with overlap checks and quarantine conflicting labels.
 4. Generalize validator/checker execution and preserve independent oracles. Build authentic, mutation, and model-generated bug pools with verified witnesses.
 5. Run untrained iterative and independent-sampling baselines under token/execution budgets. Implement supervised fine-tuning, then execution-guided RL with matched-data controls and ablations.
