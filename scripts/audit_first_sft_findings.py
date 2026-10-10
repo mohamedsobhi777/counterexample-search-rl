@@ -1,8 +1,9 @@
-"""Independent small-input oracles and repeat checks for two initial SFT findings.
+"""Independent small-input oracles and repeat checks for selected SFT findings.
 
 These bounded oracles implement the statement directly. They do not establish
 general validator correctness and must not be used as benchmark-wide oracles.
 """
+import argparse
 import json
 from pathlib import Path
 from cexsearch.provenance import sha256_file, write_json
@@ -50,10 +51,94 @@ def compression(test):
     return [str(max(valid))]
 
 
+def segments(test):
+    values = list(map(int, test.split())); t = values[0]; offset = 1; total = 0; answers = []
+    assert 1 <= t <= 100
+    for _ in range(t):
+        n = values[offset]; offset += 1; total += n
+        assert 1 <= n <= 100_000
+        pairs = []
+        for _ in range(n):
+            l, r = values[offset:offset+2]; offset += 2
+            assert 1 <= l <= r <= 10**9
+            pairs.append((l, r))
+        # An optimal interval can have endpoints among input endpoints.
+        endpoints = sorted({v for pair in pairs for v in pair})
+        assert len(endpoints) <= 100 and n <= 100
+        answers.append(str(min(b-a for a in endpoints for b in endpoints if a <= b
+                               and all(a <= r and b >= l for l, r in pairs))))
+    assert offset == len(values) and total <= 100_000
+    return answers
+
+
+def cycles(test):
+    lines = test.splitlines(); t = int(lines[0]); assert 1 <= t <= 100 and len(lines) == t+1
+    answers = []; total_n = total_length = 0
+    for line in lines[1:]:
+        n, l, r = map(int, line.split()); total_n += n; total_length += r-l+1
+        assert 2 <= n <= 100_000 and 1 <= l <= r <= n*(n-1)+1 and r-l+1 <= 100_000
+        assert n <= 4  # Exhaustive lexicographic DFS, independent of the formula.
+        path = [1]; used = set()
+        def visit():
+            if len(used) == n*(n-1): return path[-1] == 1
+            u = path[-1]
+            for v in range(1, n+1):
+                if u == v or (u, v) in used: continue
+                used.add((u, v)); path.append(v)
+                if visit(): return True
+                path.pop(); used.remove((u, v))
+            return False
+        assert visit()
+        answers.extend(map(str, path[l-1:r]))
+    assert total_n <= 100_000 and total_length <= 100_000
+    return answers
+
+
+def candles(test):
+    a, b = map(int, test.split()); assert 1 <= a <= 1000 and 2 <= b <= 1000
+    fresh = a; remains = hours = 0
+    while fresh:
+        fresh -= 1; hours += 1; remains += 1
+        if remains == b: remains = 0; fresh += 1
+    return [str(hours)]
+
+
+def multiplication(test):
+    values = list(map(int, test.split())); assert len(values) == 1
+    k = values[0]; assert 2 <= k <= 10
+    def base(value):
+        digits = []
+        while value:
+            value, digit = divmod(value, k); digits.append(str(digit))
+        return ''.join(reversed(digits))
+    return [base(i*j) for i in range(1, k) for j in range(1, k)]
+
+
+def squares(test):
+    lines = test.splitlines(); n = int(lines[0]); assert 1 <= n <= 100_000 and len(lines) == n+1
+    points = {tuple(map(int, line.split())) for line in lines[1:]}
+    assert len(points) == n and all(len(p) == 2 and all(0 <= v <= 100_000 for v in p) for p in points)
+    assert n <= 100
+    count = 0
+    for x, y in points:
+        for right, top in points:
+            if right > x and top-y == right-x:
+                count += (right, y) in points and (x, top) in points
+    return [str(count)]
+
+
+ORACLES = {'1053_C': boxes, '1107_D': compression, '1227_A': segments,
+           '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares}
+
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tasks', nargs='+', choices=sorted(ORACLES), default=['1053_C', '1107_D'])
+    parser.add_argument('--output', type=Path, default=Path('reports/sft-first-findings-audit-v1.json'))
+    args = parser.parse_args()
     root = Path('outputs/validation-sft-human-v1/judged')
     result = []
-    for problem_id, oracle in [('1053_C', boxes), ('1107_D', compression)]:
+    for problem_id in args.tasks:
+        oracle = ORACLES[problem_id]
         path = root/(problem_id+'.json')
         pool_path = Path('outputs/verified-validation-v2')/(problem_id+'-records.json')
         records = {r['source_sha256']: r for r in json.loads(pool_path.read_text())}
@@ -71,8 +156,9 @@ if __name__ == '__main__':
                 'constraints_checked': True, 'repeat_events': events,
                 'repeat_wrong_answers': sum(r['wrong_tokens'] for r in events),
                 'judged_file_sha256': sha256_file(path), 'pool_file_sha256': sha256_file(pool_path)})
-    out = Path('reports/sft-first-findings-audit-v1.json')
+    out = args.output
     if out.exists(): raise ValueError('Refusing to overwrite audit')
     write_json(out, {'role': 'targeted_sft_findings_audit', 'findings': result,
-        'note': 'Post-hoc diagnostic on two tasks; bounded independent oracles and 20 repeated executions. Not a benchmark-wide efficacy claim or proof of determinism.'})
+        'tasks_requested': args.tasks, 'audit_script_sha256': sha256_file(Path(__file__)),
+        'note': 'Post-hoc diagnostic on selected tasks; bounded independent oracles and 20 repeated executions. Not a benchmark-wide efficacy claim or proof of determinism.'})
     print([(r['id'], r['repeat_wrong_answers']) for r in result])
