@@ -190,3 +190,9 @@ Verified report and source artifacts: https://wandb.ai/mohamedsobhi777/counterex
 ## 2026-10-10: fresh-round trainer and packaging implemented
 
 Added the online trainer, content-bound execution wrapper and local preparer. The trainer connects the verified sequence-update core and ordered AdamW restoration to the pinned Qwen/LoRA load/save path, preserves each branch independently, and saves complete artifact hashes. Five production pre-model checks pass, alongside seventeen selection/optimizer tests. A real negative packaging attempt rejects old smoke rewards for the newly frozen round zero without creating output. Full Qwen/LoRA integration, successful fresh-round packaging and execution remain outstanding; no extended update result is claimed.
+
+## 2026-10-10: first token-cap audit complete and GPU diagnostic staged
+
+Human-target first-attempt judging completes at 16/112; all sixteen discoveries pass independent checks and twenty repeat wrong answers. Detailed source-study claims are recorded in the companion project and W&B `tu631bvh`. The local report, derived audit inputs and complete audit preserve the same judgment hashes. The paired mutation run remains active.
+
+All eight original SFT archive parts are locally checked, uploaded, remotely reassembled and checked against the frozen archive and adapter hashes. The synthetic Qwen resume diagnostic bundle is staged and all input hashes pass. `reports/online-initial-gpu-staging-v1.json` records staging only; neither that diagnostic nor a fresh RL update has executed. CPU-only reassembly and transfers overlap the active mutation validation session. A downloaded-round verifier is implemented with artifact, selection, probability, parameter and skipped-round checks; it has only passed syntax checks so far and still requires positive/negative artifact tests before use. The manuscript also removes stale statements that described now-completed model/feedback evaluations as outstanding.

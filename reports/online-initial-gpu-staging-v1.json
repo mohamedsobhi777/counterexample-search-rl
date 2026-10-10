@@ -1,0 +1,7 @@
+{
+  "role": "online_initial_adapter_staging",
+  "archive_sha256": "0d13352a0cf62de2b38949e049c9da97916d1540cf03ea35f0eca30607a4391a",
+  "adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+  "diagnostic_bundle_sha256": "3c341c976918b46da501ecb1af952e4f6fde129a14157345b6fed1f793fab804",
+  "note": "CPU-only reassembly; no diagnostic or research update executed."
+}
