@@ -13,6 +13,8 @@ config = json.loads(Path('configs/validation-v1.json').read_text())
 manifest_path = Path('configs/problem-splits-v1.json')
 if sha256_file(manifest_path) != config['split_manifest_sha256']:
     raise ValueError('Validation split changed')
+if sha256_file(Path('reports/pool-overlap-audit.json')) != config['quarantine_sha256']:
+    raise ValueError('Source quarantine changed')
 manifest = {r['id']: r for r in json.loads(manifest_path.read_text())}
 metadata = json.loads((args.pool/'metadata.json').read_text())
 summary = json.loads((args.pool/'summary.json').read_text())

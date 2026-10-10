@@ -23,7 +23,7 @@ Updated 2026-10-10. The overall research goal remains active; neither paper is c
 ## Next execution steps
 
 1. Complete the closest-prior-work method/configuration review, especially Agentic Verifier and ATGen. Multi-turn RL itself is already prior art.
-2. Expand verified training coverage beyond the first 12 tasks. All ten authors' CodeContests+ shards are downloaded and hashed: https://huggingface.co/datasets/ByteDance-Seed/Code-Contests-Plus. The metadata pool has 121 tasks (78 train / 20 validation / 23 test); held-out programs have not been executed.
+2. Expand verified training coverage beyond the first 12 tasks. All ten authors' CodeContests+ shards are downloaded and hashed: https://huggingface.co/datasets/ByteDance-Seed/Code-Contests-Plus. The metadata pool has 121 tasks (78 train / 20 validation / 23 test); validation construction has begun; final-test programs remain untouched.
 3. Expand beyond the three trivial development tasks and require passing valid public examples: the post-hoc pilot model result on sample-passing programs was 0/11. Freeze problem-level train/development/test manifests with overlap checks and quarantine conflicting labels.
 4. Generalize validator/checker execution and preserve independent oracles. Build authentic, mutation, and model-generated bug pools with verified witnesses.
 5. Run untrained iterative and independent-sampling baselines under token/execution budgets. Implement supervised fine-tuning, then execution-guided RL with matched-data controls and ablations.
@@ -37,6 +37,11 @@ Updated 2026-10-10. The overall research goal remains active; neither paper is c
 - The remaining job does not execute validation/test programs. Only a completed `summary.json` establishes completion. Do not count partial outputs as final results.
 - Completed human audit: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/4dw0ousm
 - Metadata pool audit: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/newy54pe
+
+- `outputs/verified-validation-v1`: validation construction on the preassigned 20 tasks, 2 workers. Final-test execution is disabled by the CLI.
+- `outputs/validation-parser-retry-v1`: completed retry of 1030_E after fixing comment parsing; six bugs recovered. Original failure is preserved.
+- 1291_E remains excluded: references disagreed, and an independent two-lamp probe proved that its supplied validator misses the explicit solvability constraint. See `reports/validator-semantics-1291E.json`.
+- Validation inference/export/judging code implemented. Strict response parsing and sandbox judging tests pass, including reference disagreement and invalid input. Inference results are still pending.
 
 ## Operational notes
 
