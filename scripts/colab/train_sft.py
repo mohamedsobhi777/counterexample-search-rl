@@ -60,6 +60,10 @@ if len(audit) != manifest['examples']:
     raise ValueError('Manifest example count mismatch')
 if not rows:
     raise ValueError('No examples fit the configured context')
+if 'expected_included_examples' in config and len(rows) != config['expected_included_examples']:
+    raise ValueError('Context filtering changed the frozen training condition')
+if 'expected_excluded_examples' in config and len(audit)-len(rows) != config['expected_excluded_examples']:
+    raise ValueError('Unexpected context exclusions')
 print('Token audit:', len(rows), 'included;', len(audit)-len(rows), 'excluded;',
       'max tokens', max(r['total_tokens'] for r in audit), flush=True)
 
@@ -84,9 +88,20 @@ args = TrainingArguments(output_dir=str(output / 'checkpoints'),
     dataloader_num_workers=0, remove_unused_columns=False, optim='adamw_torch',
     label_names=['labels'])
 trainer = Trainer(model=model, args=args, train_dataset=rows, data_collator=collate)
+exposure = dict(forwards=0, examples=0, input_tokens=0, target_tokens=0)
+def count_training_forward(module, positional, keywords):
+    if not module.training or 'labels' not in keywords: return
+    exposure['forwards'] += 1
+    exposure['examples'] += int(keywords['input_ids'].shape[0])
+    exposure['input_tokens'] += int(keywords['attention_mask'].sum())
+    exposure['target_tokens'] += int((keywords['labels'] != -100).sum())
+exposure_hook = model.register_forward_pre_hook(count_training_forward, with_kwargs=True)
 torch.cuda.reset_peak_memory_stats()
 started = time.monotonic()
 result = trainer.train()
+exposure_hook.remove()
+if 'expected_training_exposure' in config and exposure != config['expected_training_exposure']:
+    raise RuntimeError('Measured training exposure differs from the frozen condition')
 if not math.isfinite(result.metrics['train_loss']):
     raise RuntimeError('Nonfinite training loss')
 if not all(torch.isfinite(param).all() for param in model.parameters() if param.requires_grad):
@@ -101,6 +116,7 @@ report = {'role': config['role'], 'config': config, 'dataset_sha256': dataset_ha
     'manifest': manifest, 'included_examples': len(rows), 'excluded_examples': len(audit)-len(rows),
     'included_problems': len({r['id'] for r in audit if r['included']}),
     'trainable_parameters': trainable, 'total_parameters': total,
+    'training_exposure': exposure,
     'metrics': result.metrics, 'seconds': time.monotonic()-started,
     'peak_allocated_bytes': torch.cuda.max_memory_allocated(),
     'gpu': torch.cuda.get_device_name(), 'torch': torch.__version__,
