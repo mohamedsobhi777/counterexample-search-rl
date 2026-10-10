@@ -16,7 +16,7 @@ Can execution-guided training improve counterexample discovery on unseen human p
 
 ## Layout
 
-`paper/` contains the LaTeX manuscript and bibliography. `docs/` contains the protocol, decisions, and experiment history. Implementation will be added after the data and evaluation pilot are specified; no training package is implemented yet.
+`paper/` contains the LaTeX manuscript and bibliography. `docs/` contains the protocol, decisions, and experiment history. `src/` implements the isolated judge and pilot specifications; `scripts/` contains data auditing, conventional testing, GPU inference, judging, and W&B reporting. Model training is not implemented yet.
 
 ## Scope
 
@@ -32,6 +32,6 @@ No public license has been selected yet. Dataset and model licenses will be chec
 
 See [pilot protocol](docs/pilot-protocol.md) for reproducible setup and commands, [data audit](docs/data-audit.md) for measured data availability, and [related-work matrix](docs/related-work-matrix.md) for known overlap.
 
-The Python package provides a Docker-isolated C++ compiler/runner and independent validators/oracles for three development tasks. It is not yet the full research benchmark. Training and model inference are not implemented.
+The Python package provides a Docker-isolated C++ compiler/runner and independent validators/oracles for three development tasks. It is not yet the full research benchmark. A pinned Qwen3-4B inference pilot has run on Colab; model training is not implemented yet.
 
 Experiment tracking: https://wandb.ai/mohamedsobhi777/counterexample-search-rl

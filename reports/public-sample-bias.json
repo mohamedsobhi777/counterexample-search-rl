@@ -1,0 +1,22 @@
+{
+  "groups": {
+    "fails_public": {
+      "boundary_then_random_at_1": 7,
+      "boundary_then_random_at_24": 18,
+      "eligible": 18,
+      "model_at_1": 15,
+      "random_at_1": 9,
+      "random_at_24": 17
+    },
+    "passes_public": {
+      "boundary_then_random_at_1": 4,
+      "boundary_then_random_at_24": 10,
+      "eligible": 11,
+      "model_at_1": 0,
+      "random_at_1": 4,
+      "random_at_24": 8
+    }
+  },
+  "interpretation": "Post-hoc diagnostic on the same three development tasks. Do not treat as a held-out result. Main-study eligibility should require passing all valid public examples before sampling bugs.",
+  "role": "posthoc_development_diagnostic"
+}

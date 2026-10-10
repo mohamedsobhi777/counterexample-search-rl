@@ -1,0 +1,52 @@
+{
+  "candidate_statuses": {
+    "compile_error": 1,
+    "verified_wrong_answer": 29
+  },
+  "methods": {
+    "boundary_then_random": {
+      "eligible": 29,
+      "executions": 127,
+      "found": 28,
+      "macro_success": 0.9666666666666667,
+      "problem_success_rates": {
+        "1043_A. Elections": 1.0,
+        "1060_A. Phone Numbers": 0.9,
+        "339_A. Helpful Maths": 1.0
+      }
+    },
+    "random": {
+      "eligible": 29,
+      "executions": 182,
+      "found": 25,
+      "macro_success": 0.8666666666666667,
+      "problem_success_rates": {
+        "1043_A. Elections": 0.7,
+        "1060_A. Phone Numbers": 0.9,
+        "339_A. Helpful Maths": 1.0
+      }
+    }
+  },
+  "oracle_audit": [
+    {
+      "excluded": {
+        "invalid_input": 23
+      },
+      "problem": "1060_A. Phone Numbers",
+      "verified_tests": 156
+    },
+    {
+      "excluded": {
+        "invalid_input": 30
+      },
+      "problem": "1043_A. Elections",
+      "verified_tests": 113
+    },
+    {
+      "excluded": {},
+      "problem": "339_A. Helpful Maths",
+      "verified_tests": 113
+    }
+  ],
+  "role": "development_only"
+}

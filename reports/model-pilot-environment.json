@@ -1,0 +1,9 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.1",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "gpu_memory_bytes": 42405855232,
+  "dtype": "torch.bfloat16"
+}

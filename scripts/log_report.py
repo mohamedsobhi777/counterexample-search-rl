@@ -21,7 +21,14 @@ report=json.loads(args.report.read_text())
 with wandb.init(entity='mohamedsobhi777',project=args.project,name=args.name,
                 job_type='development-audit',config={'provenance':git_state(),'report':str(args.report)},
                 settings=wandb.Settings(save_code=False)) as run:
-    metrics={k:v for k,v in report.items() if isinstance(v,(int,float)) and not isinstance(v,bool)}
+    def flatten(value, prefix=''):
+        metrics={}
+        for key,item in value.items():
+            name=f'{prefix}/{key}' if prefix else key
+            if isinstance(item,dict): metrics.update(flatten(item,name))
+            elif isinstance(item,(int,float)) and not isinstance(item,bool): metrics[name]=item
+        return metrics
+    metrics=flatten(report)
     run.log(metrics)
     run.summary.update({'role':'development_only','report_file':args.report.name})
     artifact=wandb.Artifact(args.name,type='research-report',metadata={'role':'development_only'})

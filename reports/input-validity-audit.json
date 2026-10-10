@@ -1,0 +1,97 @@
+[
+  {
+    "examples": [],
+    "invalid": 0,
+    "problem": "1060_A. Phone Numbers",
+    "test_category": "public_tests",
+    "total": 3
+  },
+  {
+    "examples": [],
+    "invalid": 0,
+    "problem": "1060_A. Phone Numbers",
+    "test_category": "private_tests",
+    "total": 95
+  },
+  {
+    "examples": [
+      {
+        "index": 0,
+        "input_preview": "51\n1732111733638718702525811518175029394157760329139501\n",
+        "reason": "Invalid phone input"
+      },
+      {
+        "index": 3,
+        "input_preview": "42\n1251996236006506309908626867460855811743437\n",
+        "reason": "Invalid phone input"
+      },
+      {
+        "index": 8,
+        "input_preview": "91\n14936165072891114728916862658660934186358455115509481550778215813586122858153579186424029047\n",
+        "reason": "Invalid phone input"
+      }
+    ],
+    "invalid": 23,
+    "problem": "1060_A. Phone Numbers",
+    "test_category": "generated_tests",
+    "total": 81
+  },
+  {
+    "examples": [],
+    "invalid": 0,
+    "problem": "1043_A. Elections",
+    "test_category": "public_tests",
+    "total": 2
+  },
+  {
+    "examples": [],
+    "invalid": 0,
+    "problem": "1043_A. Elections",
+    "test_category": "private_tests",
+    "total": 45
+  },
+  {
+    "examples": [
+      {
+        "index": 0,
+        "input_preview": "3\n1 0 6\n",
+        "reason": "Invalid election input"
+      },
+      {
+        "index": 3,
+        "input_preview": "100\n100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 10",
+        "reason": "Invalid election input"
+      },
+      {
+        "index": 12,
+        "input_preview": "100\n75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75 75",
+        "reason": "Invalid election input"
+      }
+    ],
+    "invalid": 30,
+    "problem": "1043_A. Elections",
+    "test_category": "generated_tests",
+    "total": 96
+  },
+  {
+    "examples": [],
+    "invalid": 0,
+    "problem": "339_A. Helpful Maths",
+    "test_category": "public_tests",
+    "total": 3
+  },
+  {
+    "examples": [],
+    "invalid": 0,
+    "problem": "339_A. Helpful Maths",
+    "test_category": "private_tests",
+    "total": 18
+  },
+  {
+    "examples": [],
+    "invalid": 0,
+    "problem": "339_A. Helpful Maths",
+    "test_category": "generated_tests",
+    "total": 92
+  }
+]

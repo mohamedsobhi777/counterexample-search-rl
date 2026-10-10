@@ -1,5 +1,23 @@
 # Experiment log
 
-No experiments have run yet.
+Development audits and conventional baselines have run; no model training has run.
 
 For each run record: timestamp, hypothesis, Git commit, data manifest and hashes, model revision, configuration, random seed, hardware, dependency versions, token/execution budgets, cost, metrics, artifact paths, failures, and interpretation. Separate exploratory validation runs from final test evaluation. Never substitute expected results for measurements.
+
+## 2026-10-10: conventional pilot v1
+
+Code commit: `0f5bd3b`; full configuration and image ID are in `reports/pilot-v1-metadata.json`. Thirty distinct C++ candidates across three development-only tasks were selected before filtering. One failed compilation; 29 had a valid wrong-answer witness. Random@24 found 25/29 with 182 executions; boundary-then-random@24 found 28/29 with 127 executions. Problem-macro success was 0.8667 and 0.9667, respectively. The tasks are too easy and too few for a main research benchmark; these outcomes validate pipeline operation only.
+
+Independent validators rejected 53 of 435 supplied tests. All 382 retained tests agreed with the independent oracles, and one accepted C++ solution per task passed the cross-check. Audit categories and examples are recorded separately. No RL advantage is claimed.
+
+## 2026-10-10: Qwen3-4B inference pilot v1
+
+Inference/judging scripts are tracked at `2969d0a`. Ran the pinned checkpoint on a Colab A100 40 GB in bfloat16, with Transformers 4.57.1 and non-thinking decoding. All 30 sampled candidates received one suggestion; analysis excludes the same one compilation failure as the conventional pilot. On 29 eligible sources, 15 suggestions exposed a verified wrong answer; all parsed and passed input validation. Random first-attempt success was 13/29; boundary first-attempt success was 11/29. These are matched input attempts, not matched compute. Eligible generations totaled 475 output tokens and 24.78 seconds of synchronized generation time, excluding model load and session setup.
+
+The Colab CLI timed out waiting for the load reply after the kernel printed model-ready metadata. An independent status/kernel check confirmed the model remained loaded; the existing session was reused. Predictions and environment metadata were downloaded and the session was stopped. No training occurred. Full results remain a development smoke test, not a general effectiveness claim.
+
+### Public-example bias diagnostic
+
+Post-hoc examination of witness order shows 18/29 eligible programs already fail a valid public example; 11 pass all public examples. Qwen3-4B succeeds on 0/11 of the latter. Aggregate model success therefore does not demonstrate additional edge-case discovery. The diagnostic is reproducible with `scripts/audit_public_sample_bias.py`; the main-study eligibility rule must require passing public examples before candidate sampling. This is a development-driven protocol refinement, not a held-out finding.
+
+The sample-passing split was subsequently confirmed by recompiling all 29 eligible programs and directly re-executing every public example; the split remained 18 failing / 11 passing. The confirmation records are attached to the W&B diagnostic artifact.

@@ -1,0 +1,38 @@
+{
+  "baseline_first_attempt": {
+    "boundary_then_random": {
+      "eligible": 29,
+      "found": 11
+    },
+    "random": {
+      "eligible": 29,
+      "found": 13
+    }
+  },
+  "by_problem": {
+    "1043_A. Elections": {
+      "eligible": 10,
+      "found": 5
+    },
+    "1060_A. Phone Numbers": {
+      "eligible": 10,
+      "found": 5
+    },
+    "339_A. Helpful Maths": {
+      "eligible": 9,
+      "found": 5
+    }
+  },
+  "eligible": 29,
+  "found": 15,
+  "generated_tokens": 475,
+  "generation_seconds": 24.78310714400027,
+  "git": {
+    "commit": "2969d0a751c138f9fc36e24d4c465185ec27b67a",
+    "dirty": true
+  },
+  "invalid_format": 0,
+  "invalid_input": 0,
+  "predictions_sha256": "508db832f3706287630694e87a10506793bcc225d3a635bf9e51a6e0fe714e62",
+  "role": "development_only"
+}

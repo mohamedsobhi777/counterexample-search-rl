@@ -1,0 +1,23 @@
+{
+  "arguments": {
+    "budget": 24,
+    "candidates": 10,
+    "output": "outputs/pilot-v1"
+  },
+  "config": {
+    "dataset": "deepmind/code_contests",
+    "revision": "802411c3010cb00d1b05bad57ca77365a3c699d6",
+    "seed": 20261010,
+    "shard": "data/train-00000-of-00039-e991a271dbfa9925.parquet",
+    "split_role": "development_only",
+    "wandb_entity": "mohamedsobhi777"
+  },
+  "docker_image": "sha256:03de6875116843ba70709a72851196dbd6b712c3fdecc8fa9f9c8b17aa792679",
+  "finished_unix": 1791639751.9780922,
+  "git": {
+    "commit": "0f5bd3bb9f18f22e6d73e255a9c48c168b63ac8a",
+    "dirty": false
+  },
+  "shard_sha256": "950bfdefde1f274edf93963e7e23c93ab16034de344aa7b7c32d14145e8d5232",
+  "started_unix": 1791639363.2299116
+}
