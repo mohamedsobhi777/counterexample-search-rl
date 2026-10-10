@@ -1,0 +1,104 @@
+{
+  "active": 90,
+  "by_problem": {
+    "1030_E": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1053_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1107_D": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1129_A2": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1195_D2": {
+      "eligible": 6,
+      "found": 2
+    },
+    "1227_A": {
+      "eligible": 6,
+      "found": 2
+    },
+    "1334_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "167_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "331_E2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "379_A": {
+      "eligible": 6,
+      "found": 5
+    },
+    "39_H": {
+      "eligible": 6,
+      "found": 0
+    },
+    "425_D": {
+      "eligible": 6,
+      "found": 3
+    },
+    "544_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "662_C": {
+      "eligible": 6,
+      "found": 1
+    },
+    "709_E": {
+      "eligible": 6,
+      "found": 1
+    },
+    "820_A": {
+      "eligible": 6,
+      "found": 3
+    },
+    "915_A": {
+      "eligible": 4,
+      "found": 0
+    },
+    "938_B": {
+      "eligible": 6,
+      "found": 0
+    },
+    "990_E": {
+      "eligible": 6,
+      "found": 2
+    }
+  },
+  "eligible": 112,
+  "executions": {
+    "candidate_runs": 183,
+    "checker_runs": 365,
+    "reference_runs": 366,
+    "validator_runs": 204
+  },
+  "found": 22,
+  "generated_tokens": 8370,
+  "generation_seconds": 818.3944877529975,
+  "judgments_sha256": "dbda6e6e0d158be22d8df08133fdd3237e2057248ec7c81645452c79624708eb",
+  "note": "Cumulative development evaluation, conditional on construction and stability screening. Oracle failures earn no discovery credit. Independent semantic and repeat audits remain required for positive findings.",
+  "prompt_tokens": 249536,
+  "role": "validation_episode_progress",
+  "round_manifest_sha256": "04a3207fca057b884c1d6a02967abed45752485190f741c79913d5e334db1add",
+  "rounds_completed": 2,
+  "status_counts": {
+    "accepted": 160,
+    "candidate_runtime_error": 1,
+    "invalid_input": 21,
+    "invalid_json": 1,
+    "wrong_answer": 22
+  }
+}

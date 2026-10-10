@@ -6,6 +6,7 @@ general validator correctness and must not be used as benchmark-wide oracles.
 import argparse
 import itertools
 import json
+import math
 from pathlib import Path
 from cexsearch.provenance import sha256_file, write_json
 from cexsearch.sandbox import Sandbox
@@ -280,7 +281,58 @@ def garden(test):
     return [str(min(possible))]
 
 
-ORACLES = {'915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
+def toy_train(test):
+    lines = test.splitlines(); n, m = map(int, lines[0].split())
+    assert 2 <= n <= 5000 and 1 <= m <= 20000 and len(lines) == m+1
+    waiting = {}
+    for line in lines[1:]:
+        a, b = map(int, line.split())
+        assert 1 <= a <= n and 1 <= b <= n and a != b
+        waiting.setdefault(a-1, []).append(b-1)
+    # Exhaust all loading orders and literally move the train one station per
+    # second. Skipping a load cannot help: capacity is infinite, deliveries are
+    # free, and the path/speed are fixed. This bounded simulator uses no contest
+    # formula or reference implementation.
+    assert n <= 60 and m <= 12
+    permutations = math.prod(math.factorial(len(v)) for v in waiting.values())
+    assert n*n*(m+1)*permutations <= 1_000_000
+    origins = sorted(waiting)
+    schedules = list(itertools.product(*(sorted(set(itertools.permutations(waiting[a]))) for a in origins)))
+    answers = []
+    for start in range(n):
+        best = n*(m+1)
+        for orders in schedules:
+            queues = dict(zip(origins, orders)); loaded = {a:0 for a in origins}
+            aboard = []; delivered = 0
+            for time in range(best+1):
+                station = (start+time) % n
+                delivered += aboard.count(station)
+                aboard = [b for b in aboard if b != station]
+                if delivered == m:
+                    best = time
+                    break
+                if station in queues and loaded[station] < len(queues[station]):
+                    aboard.append(queues[station][loaded[station]])
+                    loaded[station] += 1
+        answers.append(str(best))
+    return answers
+
+
+def prizes(test):
+    values = list(map(int, test.split())); n = values[0]; positions = values[1:]
+    assert 1 <= n <= 100000 and len(positions) == n
+    assert all(2 <= x <= 999999 for x in positions)
+    assert all(a < b for a,b in zip(positions, positions[1:]))
+    assert n <= 18  # Enumerate every assignment to the two endpoint runners.
+    best = 1000000
+    for mask in range(1 << n):
+        left = max((x-1 for i,x in enumerate(positions) if mask & (1 << i)), default=0)
+        right = max((1000000-x for i,x in enumerate(positions) if not mask & (1 << i)), default=0)
+        best = min(best, max(left,right))
+    return [str(best)]
+
+
+ORACLES = {'938_B': prizes, '1129_A2': toy_train, '915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
            '662_C': table_flips,
            '1053_C': boxes, '1107_D': compression, '1227_A': segments,
            '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares,

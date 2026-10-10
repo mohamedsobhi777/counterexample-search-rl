@@ -1,0 +1,464 @@
+{
+  "audit_script_sha256": "29d17b142265ae1fa1dc350181c92f32a9308dee57e13784f9ba72a17fc78aa8",
+  "findings": [
+    {
+      "constraints_checked": true,
+      "id": "1129_A2",
+      "independent_expected_tokens": [
+        "76",
+        "75",
+        "74",
+        "73",
+        "72",
+        "71",
+        "70",
+        "69",
+        "68",
+        "67",
+        "66",
+        "65",
+        "64",
+        "63",
+        "62",
+        "61",
+        "68",
+        "67",
+        "66",
+        "65",
+        "64",
+        "63",
+        "62",
+        "61",
+        "60",
+        "59",
+        "58",
+        "70",
+        "69",
+        "83",
+        "82",
+        "81",
+        "80",
+        "79",
+        "78",
+        "91",
+        "90",
+        "89",
+        "88",
+        "87",
+        "86",
+        "85",
+        "84",
+        "83",
+        "82",
+        "81",
+        "80",
+        "79",
+        "78",
+        "77"
+      ],
+      "input": "50 10\n47 18\n29 13\n40 20\n27 48\n35 27\n44 26\n16 35\n33 41\n25 31\n11 20\n",
+      "judged_file_sha256": "1dd5e03e14ee7855429632d4b355b63868fd15f2347239dadc342db8d7aa1149",
+      "pool_file_sha256": "d26995cbee24b0a9c74f779c80173200d0a333388cce36359c55cb86d5d59651",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "76 75 74 73 72 71 70 69 68 67 66 65 64 63 62 61 68 67 66 65 64 63 62 61 60 59 58 70 69 68 67 66 65 64 63 62 61 60 59 58 57 56 55 54 53 52 51 50 49 48 \n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "b04f65a9eea830ed9ae8b227657ebc521df78744d199279703ee2d7e53a52dc1"
+    },
+    {
+      "constraints_checked": true,
+      "id": "662_C",
+      "independent_expected_tokens": [
+        "0"
+      ],
+      "input": "2 2\n01\n10\n",
+      "judged_file_sha256": "fd9a9ada1a84722a00dfc909d5e34f3d9c1974ce0ebe6d5e85aa0cdbe30b37c3",
+      "pool_file_sha256": "e9d9c3374c1cc28e4ada7cdd684aa71328b37cc8dba961da141af40a6ee88be8",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "1\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "6c5dccb695e4c905fc2328c0030a2ac1f0cd4ac8c8f45d56e7e8952d577661d5"
+    },
+    {
+      "constraints_checked": true,
+      "id": "990_E",
+      "independent_expected_tokens": [
+        "272"
+      ],
+      "input": "100 2 6\n5 95\n2 6 8 11 14 17\n",
+      "judged_file_sha256": "bc49b79f51eedcb76cae237689a8db6bbf2e9954b6bfb20c7521b2ce612b4989",
+      "pool_file_sha256": "c68f97836a98621336e288b6f444b82c7caf49826c186566ecb87d69e340c7ae",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "275",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "661d50c6bcd2d54d0476fcaa9ed56a3e57d28a95e14fdf67338e25a0354cef80"
+    }
+  ],
+  "judged": "outputs/episodes-sft-repaired-independent-v1/audit-input-round-001",
+  "note": "Post-hoc diagnostic on selected tasks; bounded independent oracles and 20 repeated executions. Not a benchmark-wide efficacy claim or proof of determinism.",
+  "role": "targeted_model_findings_audit",
+  "tasks_requested": [
+    "1129_A2",
+    "662_C",
+    "990_E"
+  ]
+}

@@ -4,6 +4,23 @@ import pytest
 oracles = runpy.run_path('scripts/audit_first_sft_findings.py')
 
 
+def test_toy_train_literal_simulation_and_loading_order():
+    assert oracles['toy_train']('5 7\n2 4\n5 1\n2 3\n3 4\n4 1\n5 3\n3 5\n') == ['10','9','10','10','9']
+    assert oracles['toy_train']('2 3\n1 2\n1 2\n1 2\n') == ['5','6']
+    # Loading the farther destination first beats loading the nearer one first.
+    assert oracles['toy_train']('3 2\n1 2\n1 3\n') == ['4','6','5']
+    with pytest.raises(AssertionError): oracles['toy_train']('2 1\n1 1\n')
+
+
+def test_prize_assignments_examples_midpoint_and_constraints():
+    assert oracles['prizes']('3\n2 3 9\n') == ['8']
+    assert oracles['prizes']('2\n2 999995\n') == ['5']
+    assert oracles['prizes']('1\n500000\n') == ['499999']
+    assert oracles['prizes']('1\n500001\n') == ['499999']
+    with pytest.raises(AssertionError): oracles['prizes']('2\n3 2\n')
+    with pytest.raises(AssertionError): oracles['prizes']('1\n1000000\n')
+
+
 def test_garden_examples_order_and_solvability():
     assert oracles['garden']('3 6\n2 3 5\n') == ['2']
     assert oracles['garden']('6 7\n1 2 3 4 5 6\n') == ['7']
