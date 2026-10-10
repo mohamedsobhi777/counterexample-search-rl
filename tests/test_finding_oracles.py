@@ -111,3 +111,11 @@ def test_lamp_endpoint_dp_matches_exhaustive_placement_for_every_small_blockage(
             blocked = {i for i in range(n) if mask & (1 << i)}
             text = f'{n} {len(blocked)} {n}\n'+ ' '.join(map(str, sorted(blocked)))+'\n'+' '.join(map(str, costs))+'\n'
             assert oracles['lamps_dynamic'](n, blocked, costs) == oracles['lamps'](text)
+
+
+def test_wizard_game_powers_sample_and_terminal_states():
+    assert oracles['wizard_game']('4\n10 21\n31 10\n0 1\n10 30\n') == ['First','Second','Second','First']
+    assert oracles['wizard_game']('4\n2 7\n7 2\n0 0\n1 100\n') == ['First','First','Second','First']
+    # Subtracting arbitrary multiples would incorrectly make (10,31) winning.
+    with pytest.raises(AssertionError): oracles['wizard_game']('1\n-1 2\n')
+    with pytest.raises(AssertionError): oracles['wizard_game']('2\n1 2\n')

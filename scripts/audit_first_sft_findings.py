@@ -335,7 +335,30 @@ def prizes(test):
     return [str(best)]
 
 
-ORACLES = {'938_B': prizes, '1129_A2': toy_train, '915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
+def wizard_game(test):
+    # Enumerate actual legal moves; the first spell subtracts a**k, not a*k.
+    # Primary statement: https://codeforces.com/problemset/problem/167/C
+    from functools import lru_cache
+    values = list(map(int, test.split())); t = values[0]
+    assert 1 <= t <= 10000 and len(values) == 1+2*t
+    pairs = list(zip(values[1::2], values[2::2]))
+    assert all(0 <= a <= 10**18 and 0 <= b <= 10**18 for a,b in pairs)
+    assert t <= 100 and all(max(a,b) <= 100 for a,b in pairs)
+    @lru_cache(None)
+    def wins(a,b):
+        a,b = sorted((a,b))
+        if a == 0: return False
+        moves = {(a,b % a)}
+        power = a
+        while power <= b:
+            moves.add((a,b-power))
+            if a == 1: break
+            power *= a
+        return any(not wins(*sorted(move)) for move in moves)
+    return ['First' if wins(*sorted(pair)) else 'Second' for pair in pairs]
+
+
+ORACLES = {'167_C': wizard_game, '938_B': prizes, '1129_A2': toy_train, '915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
            '662_C': table_flips,
            '1053_C': boxes, '1107_D': compression, '1227_A': segments,
            '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares,
