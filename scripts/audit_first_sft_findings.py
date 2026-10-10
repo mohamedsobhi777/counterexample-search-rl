@@ -403,7 +403,7 @@ def wizard_game(test):
     return ['First' if wins(*sorted(pair)) else 'Second' for pair in pairs]
 
 
-def remembering_zero_cost(test):
+def remembering_certificates(test):
     # Direct certificate: already-distinguishable strings require no edits.
     # With nonnegative costs, an achievable cost zero is globally optimal.
     lines = test.splitlines(); n,m = map(int,lines[0].split())
@@ -431,7 +431,7 @@ def remembering_zero_cost(test):
     raise AssertionError('Outside independently certified string cases')
 
 
-ORACLES = {'544_E': remembering_zero_cost, '167_C': wizard_game, '938_B': prizes, '1129_A2': toy_train, '915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
+ORACLES = {'544_E': remembering_certificates, '167_C': wizard_game, '938_B': prizes, '1129_A2': toy_train, '915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
            '662_C': table_flips,
            '1053_C': boxes, '1107_D': compression, '1227_A': segments,
            '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares,
