@@ -119,3 +119,14 @@ def test_wizard_game_powers_sample_and_terminal_states():
     # Subtracting arbitrary multiples would incorrectly make (10,31) winning.
     with pytest.raises(AssertionError): oracles['wizard_game']('1\n-1 2\n')
     with pytest.raises(AssertionError): oracles['wizard_game']('2\n1 2\n')
+
+
+def test_bit_weight_dp_matches_explicit_arrangements_exhaustively():
+    import itertools
+    for n in range(1,5):
+        for counts in itertools.product(range(1,4),repeat=n):
+            values=[(1 << c)-1 for c in counts]
+            test=str(n)+'\n'+' '.join(map(str,values))+'\n'
+            assert [str(oracles['bit_count_dp'](counts))] == oracles['bit_rearrangements'](test)
+    assert oracles['bit_count_dp']([60,60,60]) == 3
+    assert oracles['bit_rearrangements']('5\n1 1000000000000000000 1 1000000000000000000 1\n') == ['2']

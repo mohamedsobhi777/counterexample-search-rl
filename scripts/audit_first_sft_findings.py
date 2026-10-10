@@ -223,6 +223,23 @@ def lamps_dynamic(n, blocked, costs):
     return [str(-1 if best is None else best)]
 
 
+def bit_count_dp(counts):
+    # Any two bit vectors with the same weight differ only by a column
+    # permutation. Adding a row of c set bits with overlap j changes XOR
+    # weight x to x+c-2*j. All overlaps 0..min(x,c) are realizable: leading
+    # zero positions are unbounded in the statement. Keep every reachable
+    # weight, rather than using the contest solution's parity/max formula.
+    assert 1 <= len(counts) <= 12 and all(1 <= c <= 60 for c in counts)
+    answer = 0
+    for start in range(len(counts)):
+        reachable = {0}
+        for count in counts[start:]:
+            reachable = {weight+count-2*overlap for weight in reachable
+                         for overlap in range(min(weight,count)+1)}
+            answer += 0 in reachable
+    return answer
+
+
 def bit_rearrangements(test):
     values = list(map(int, test.split())); n = values[0]; a = values[1:]
     assert 1 <= n <= 300_000 and len(a) == n and all(1 <= x <= 10**18 for x in a)
@@ -230,7 +247,9 @@ def bit_rearrangements(test):
     # the positive number of set bits is invariant. No enumeration is needed.
     if n == 1: return ['0']
     counts = [x.bit_count() for x in a]
-    assert n <= 8 and sum(counts) <= 12  # Exhaustive bounded audit.
+    if n > 8 or sum(counts) > 12:
+        return [str(bit_count_dp(counts))]
+    # Explicit bit-mask enumeration for the original tiny-input audit.
     answer = 0
     for start in range(n):
         for end in range(start+1, n+1):
