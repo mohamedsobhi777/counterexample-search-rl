@@ -1,0 +1,17 @@
+{
+  "epochs": 3,
+  "expected_dataset_sha256": "e9866ce96a09bf7dc09ffd6996508f9d2e54defe135e951382d06880033bc21b",
+  "expected_manifest_sha256": "b0c8d74f140f710b524942050d342cc5c91878e815b9b390a24753d707befdca",
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0001,
+  "lora_alpha": 32,
+  "lora_rank": 16,
+  "max_length": 8192,
+  "max_steps": -1,
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "role": "supervised_baseline_repaired_development",
+  "save_strategy": "epoch",
+  "seed": 20261010,
+  "selection_rule": "Final three-epoch checkpoint, using the unchanged initial SFT hyperparameters. This development revision jointly changes training-source stability, statement repairs, and the public-pass prompt; it is not an isolated ablation of those changes."
+}

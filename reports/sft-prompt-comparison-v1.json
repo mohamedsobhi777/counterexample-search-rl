@@ -1,0 +1,217 @@
+{
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261010,
+  "budget_note": "Same maximum decoding caps, not equal realized token expenditure. Findings require separate input-constraint and repeated-execution audits. No final-test estimate.",
+  "by_problem": {
+    "1030_E": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "1053_C": {
+      "control_found": 1,
+      "difference": -0.16666666666666666,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "1107_D": {
+      "control_found": 1,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 1
+    },
+    "1129_A2": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "1195_D2": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "1227_A": {
+      "control_found": 1,
+      "difference": -0.16666666666666666,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "1334_D": {
+      "control_found": 1,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 1
+    },
+    "167_C": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "331_E2": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "379_A": {
+      "control_found": 2,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 2
+    },
+    "39_H": {
+      "control_found": 1,
+      "difference": 0.16666666666666666,
+      "eligible": 6,
+      "treatment_found": 2
+    },
+    "425_D": {
+      "control_found": 1,
+      "difference": 0.16666666666666666,
+      "eligible": 6,
+      "treatment_found": 2
+    },
+    "544_E": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "662_C": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "709_E": {
+      "control_found": 1,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 1
+    },
+    "820_A": {
+      "control_found": 1,
+      "difference": 0.16666666666666666,
+      "eligible": 6,
+      "treatment_found": 2
+    },
+    "915_A": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 4,
+      "treatment_found": 0
+    },
+    "938_B": {
+      "control_found": 0,
+      "difference": 0.0,
+      "eligible": 6,
+      "treatment_found": 0
+    },
+    "990_E": {
+      "control_found": 1,
+      "difference": 0.16666666666666666,
+      "eligible": 6,
+      "treatment_found": 2
+    }
+  },
+  "control": "outputs/validation-sft-human-v1/judged",
+  "control_metrics": {
+    "adapter_sha256": "986801ed52b471f2a9e484bcce610dbb09ffa13b6709b4ba88f6e84adf479909",
+    "eligible": 112,
+    "found": 11,
+    "generated_tokens": 9878,
+    "generation_seconds": 1001.4250007810001,
+    "prompt_variant": "original",
+    "public_input_token_matches": 2
+  },
+  "input_files_sha256": {
+    "outputs/validation-sft-human-v1/judged/1030_E.json": "81838c841eea4c1935bb3f7576b6a5993d106ae976bf2a698a15dbbff87b6a77",
+    "outputs/validation-sft-human-v1/judged/1053_C.json": "9befd835652e7d70632ab3b99d5f4afa4e929e16e9012c4943260b1b96e573eb",
+    "outputs/validation-sft-human-v1/judged/1107_D.json": "586d563275cb1a018c9986f765f20921abf23fbae5db0a0c6bdf229fae88ff80",
+    "outputs/validation-sft-human-v1/judged/1129_A2.json": "c8fd8d9b416c19f3786570d21291ea9b3a91544670e1098a564509a5a9983cfa",
+    "outputs/validation-sft-human-v1/judged/1195_D2.json": "ccfc37cc2b2fecaf0917aa485669e91ccc957323bf19200751aae112bca6c907",
+    "outputs/validation-sft-human-v1/judged/1227_A.json": "743e76688f819e4212a9ae6cff85b8fce65c9b21acea1264861f4b99b937609e",
+    "outputs/validation-sft-human-v1/judged/1334_D.json": "1b3ceecdd7adfebfc770ab8e7227770b98a73e6c19950c9d52edb966de18b2af",
+    "outputs/validation-sft-human-v1/judged/167_C.json": "4ccddd51e1204c306f099682b60826b908cc07653a4c0511cd49331c036e2b15",
+    "outputs/validation-sft-human-v1/judged/331_E2.json": "3c9466ff2580d3ffafcd639b9e26a649a598ecfccdc9790349e4167c974c9db0",
+    "outputs/validation-sft-human-v1/judged/379_A.json": "2f26bccd514dce54083566bc9191fb60c3a05231760f4cf092b87711569173ac",
+    "outputs/validation-sft-human-v1/judged/39_H.json": "df43f8c0855c09bafb1fd7c3eb2f5ad525fe1c66866b1dfc6eee817b19cc7141",
+    "outputs/validation-sft-human-v1/judged/425_D.json": "6030079b3f685816ca49ddabc22e72739dfb7296f52c5487bb8c4af2d1751595",
+    "outputs/validation-sft-human-v1/judged/544_E.json": "90f6d099e4c5e2862f27bf29b693935e30d06d94a10c5bce0c26f9d47ac85441",
+    "outputs/validation-sft-human-v1/judged/662_C.json": "99109e28aac64f68db36d7cc1f019c8e7a0534fb76264b8b063afdc42616ad88",
+    "outputs/validation-sft-human-v1/judged/709_E.json": "c9d9737d03d1c7712e29722ed1474545b8094f17b1436857df9808ab66e54ee4",
+    "outputs/validation-sft-human-v1/judged/820_A.json": "d292d8f98b56ebf533af26157b1867c04aeef3f879165fd371060d4bf2dd43c6",
+    "outputs/validation-sft-human-v1/judged/915_A.json": "a739dec7da61be3d55d5cda4b84d0e10109b65df31c0b303185b45520cf7b7f9",
+    "outputs/validation-sft-human-v1/judged/938_B.json": "c008c479740afe2db1b709adadb5799ec56c2d8a174910bc29d407c04f151b30",
+    "outputs/validation-sft-human-v1/judged/990_E.json": "869b5a7968ea69c927bc435d5db671fd7e80a0ad4b4928234df3a481b22b3161",
+    "outputs/validation-sft-human-v1/judged/summary.json": "97a147a7caecc4b2b68b390d375fc030a2daa8891116457783b4c1c4532e633f",
+    "outputs/validation-sft-human-v1/result/complete.json": "c7916e2aa426bdca9f6e02f9cb33ee4fd348bf7565f8b477cfd55c960df51ad8",
+    "outputs/validation-sft-human-v1/result/metadata.json": "48a38671431041d8012a519ab5cef2608b83a2e629e699c69a12ccc5a7d5fcd2",
+    "outputs/validation-sft-publicpass-v1/judged/1030_E.json": "fe50c243aaff78c37cae8f5197fefc7b2afca10e2a210253587d9f8911bac68d",
+    "outputs/validation-sft-publicpass-v1/judged/1053_C.json": "b9410c2457811ed6a552041d30c48e124cd1464ab78a321014b9605cfc271da1",
+    "outputs/validation-sft-publicpass-v1/judged/1107_D.json": "c16b6f40ffd0836d465a4b2f23b474be531ef1e821860bec31af418c318ad4b6",
+    "outputs/validation-sft-publicpass-v1/judged/1129_A2.json": "c4042fc520475e9b2a37e4145f8801a5d25279778141500c5655510dc84fc0f0",
+    "outputs/validation-sft-publicpass-v1/judged/1195_D2.json": "90fe4d5e78ec59154b69f8f80ed62f49700a38392a29920b68e733daead1e459",
+    "outputs/validation-sft-publicpass-v1/judged/1227_A.json": "a9a4ba9c5db1a7551c59178a3a777b4044e62eecfc9a0eb64f7c5657e0df5006",
+    "outputs/validation-sft-publicpass-v1/judged/1334_D.json": "c3ca7b4e6311825a4e956b68e128a4a240192cba60e714b57df809c2496e469f",
+    "outputs/validation-sft-publicpass-v1/judged/167_C.json": "4c3188a272086c93716ffc620c3dbd1549ee222d7d534eff26fec0c9bdcc20aa",
+    "outputs/validation-sft-publicpass-v1/judged/331_E2.json": "1a8d598c890541e35333ae15175c895978237a4afa4063b42dbd716cf1651ba6",
+    "outputs/validation-sft-publicpass-v1/judged/379_A.json": "c27f518e89f8a5b5266663d4639842ed5cdfff81bccda3ac4be0de9c295020d9",
+    "outputs/validation-sft-publicpass-v1/judged/39_H.json": "5264f19ff5a8f6289a0f456346f64228080bfd67c3eeb2169dc4c145e0dbdbc9",
+    "outputs/validation-sft-publicpass-v1/judged/425_D.json": "99f1a035d822e4a17443cc1e1337635af4cdb832eee77def34d013bdea393b0f",
+    "outputs/validation-sft-publicpass-v1/judged/544_E.json": "e4bed4c9517f18ed437dd85e5822a28eb609b0c36ad1bccb71b1cadd94f1b8ee",
+    "outputs/validation-sft-publicpass-v1/judged/662_C.json": "651f3b8e000d755547cb411ad951ea1fa2ad9efca0dc174c78a5501b1e021a38",
+    "outputs/validation-sft-publicpass-v1/judged/709_E.json": "65ebe4544609acedba614e1fd779ed8851887e793000daa9c6811ab5bedea162",
+    "outputs/validation-sft-publicpass-v1/judged/820_A.json": "3d71633eb5b9746448b9a9caa256392baa4ac5fd81c3c2fab7d580f93fc4fa8b",
+    "outputs/validation-sft-publicpass-v1/judged/915_A.json": "ce4c1ba254d8c68c573920774ad6861a21a2f800e244383b932fb82520c791ed",
+    "outputs/validation-sft-publicpass-v1/judged/938_B.json": "59d77f0ab9fd094e2f7470cfd7d088a44419437877e4444fa37a6c0638db2aec",
+    "outputs/validation-sft-publicpass-v1/judged/990_E.json": "e94dc76eabe3bc905d15a88699b53db9099ebbd7b8d44dd557bcb3fe81c15a2c",
+    "outputs/validation-sft-publicpass-v1/judged/summary.json": "42ca8064577f55dfb0e90984700317f46f1ffd917147d88ee731ae50adc73e0e",
+    "outputs/validation-sft-publicpass-v1/result/complete.json": "3d1f0f6c76636d4fbb81718949e322cbad3522f8a2b5b7113193af9f8017c1f2",
+    "outputs/validation-sft-publicpass-v1/result/metadata.json": "b640c309746f94f0f0c6647825c43683401ae592e61cef060720630543a089b3",
+    "outputs/validation-stability-v1/1030_E.json": "fec3dd8451b269934578ff939d705d5cd7131b202906381059c75d071d313b9b",
+    "outputs/validation-stability-v1/1053_C.json": "b57a817e340eb42f4f9ee82f1abcd5b6962acdac18a21244b3d3eb265e5455b0",
+    "outputs/validation-stability-v1/1107_D.json": "b5654930146c872fd3dc01c7fab67c0b563ddad0322d4f7fc884abda594367da",
+    "outputs/validation-stability-v1/1129_A2.json": "a7dd912fb59083a15c894e564f78222efe66378c9ff5022093c08f4e650b5c9c",
+    "outputs/validation-stability-v1/1195_D2.json": "63b1f76cebb28343f2cbbbfa18caff1fddc39abda08c8bb47e0c06d98b4998e1",
+    "outputs/validation-stability-v1/1227_A.json": "397c27577268f86f1895373bb4fe62745422951dc8eb57a706965f5fecd871af",
+    "outputs/validation-stability-v1/1334_D.json": "16c61a6215869cc229e13c26f5448f0d67ef45c1e8fc8cbb5edb450b9992f812",
+    "outputs/validation-stability-v1/167_C.json": "626976f9b7b6f7cf9834ee8674a425efe4d6471dc69a419826fdfe0b17b3d031",
+    "outputs/validation-stability-v1/331_E2.json": "a86046e94f52689182ffb8e2becd7d34fa528c258daef443e8171ff84d9f6856",
+    "outputs/validation-stability-v1/379_A.json": "0c0cd6e570ac11edf900d30f3d2562f06a70095f946e35a0fe3b1916d86fb449",
+    "outputs/validation-stability-v1/39_H.json": "e6b28ddc48e1e3e493173ea1976182b9ca3cc7a64d76881496cb3648f44688bb",
+    "outputs/validation-stability-v1/425_D.json": "7f69f466bbea1aadcb157391c3946b67673d1ffe99bdb56d32b067f3b771e742",
+    "outputs/validation-stability-v1/544_E.json": "3cd4e21fd3d355f7f39eb24c65df6c71b9c713e2b6b3c8a0193e02c0490fb207",
+    "outputs/validation-stability-v1/662_C.json": "d98b3a76b9cd382b15479681776a1975e6f61f1b33d54d4022cd632f5e2d8ffa",
+    "outputs/validation-stability-v1/709_E.json": "5bfe4095834f4aba6d9b102fa3e018134943964fdf3da6f64ca583d1c111f1ee",
+    "outputs/validation-stability-v1/820_A.json": "6dd1c4c1b092045faae16232eb2bda98eae925df7339468d9d40bcef52d46a40",
+    "outputs/validation-stability-v1/915_A.json": "3aee8a025d3817f237743d1f39377b83bb65cfc120084a4106b7687dd225d885",
+    "outputs/validation-stability-v1/938_B.json": "100bc5333ef5470f9bc59fde36949ee65cb4fb572c28b8868fa7080334d29ffd",
+    "outputs/validation-stability-v1/990_E.json": "49b017bfa1a18b87b9d7b7a74b88b6325503c156514532289c872d0a39316860",
+    "outputs/validation-stability-v1/metadata.json": "28cd41ac51eaa35e4587e91b360e39d8d11845ffb62f6d200fc8301e9b1e546f",
+    "outputs/validation-stability-v1/summary.json": "11ec42f57b3745c27b9e4f7b50150c6ed4b3bd5a7cf25d08c42fa1d505a353f4"
+  },
+  "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+  "percentile_95_interval": [
+    -0.02631578947368421,
+    0.061403508771929814
+  ],
+  "problem_mean_difference": 0.017543859649122806,
+  "problems": 19,
+  "prompt_change": true,
+  "role": "validation_paired_comparison",
+  "treatment": "outputs/validation-sft-publicpass-v1/judged",
+  "treatment_metrics": {
+    "adapter_sha256": "986801ed52b471f2a9e484bcce610dbb09ffa13b6709b4ba88f6e84adf479909",
+    "eligible": 112,
+    "found": 13,
+    "generated_tokens": 7042,
+    "generation_seconds": 722.0089908230002,
+    "prompt_variant": "public_pass",
+    "public_input_token_matches": 4
+  }
+}

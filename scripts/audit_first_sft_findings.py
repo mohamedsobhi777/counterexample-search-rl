@@ -186,7 +186,9 @@ def lamps(test):
     blocked = list(map(int, lines[1].split())); costs = list(map(int, lines[2].split()))
     assert 1 <= k <= n <= 10**6 and 0 <= m <= n and len(blocked) == m and len(costs) == k
     assert all(0 <= x < n for x in blocked) and all(x < y for x, y in zip(blocked, blocked[1:]))
-    assert all(1 <= c <= 10**6 for c in costs) and n <= 14
+    assert all(1 <= c <= 10**6 for c in costs) and n <= 500 and k <= 100
+    if n > 14:
+        return lamps_dynamic(n, set(blocked), costs)
     allowed = [x for x in range(n) if x not in blocked]; best = None
     for power, cost in enumerate(costs, 1):
         for mask in range(1, 1 << len(allowed)):
@@ -198,6 +200,24 @@ def lamps(test):
             if covered >= n:
                 value = cost*count
                 best = value if best is None else min(best, value)
+    return [str(-1 if best is None else best)]
+
+
+def lamps_dynamic(n, blocked, costs):
+    # Exact shortest-path DP over contiguous coverage endpoints. Explore every
+    # usable next placement, independently of any greedy contestant algorithm.
+    best = None
+    for power, cost in enumerate(costs, 1):
+        dp = [n+1]*(n+1); dp[0] = 0
+        for covered in range(n):
+            if dp[covered] == n+1: continue
+            for position in range(covered+1):
+                if position in blocked: continue
+                end = min(n, position+power)
+                if end > covered: dp[end] = min(dp[end], dp[covered]+1)
+        if dp[n] <= n:
+            value = dp[n]*cost
+            best = value if best is None else min(best, value)
     return [str(-1 if best is None else best)]
 
 

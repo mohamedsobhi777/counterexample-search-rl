@@ -43,3 +43,12 @@ def test_lamps_exhaustive_subsets_and_blocked_origin():
     assert oracles['lamps']('4 3 4\n1 2 3\n1 10 100 1000\n') == ['1000']
     assert oracles['lamps']('5 1 5\n0\n3 3 3 3 3\n') == ['-1']
     assert oracles['lamps']('7 4 3\n2 4 5 6\n3 14 15\n') == ['-1']
+
+
+def test_lamp_endpoint_dp_matches_exhaustive_placement_for_every_small_blockage():
+    for n in range(1, 7):
+        costs = list(range(n, 0, -1))
+        for mask in range(1 << n):
+            blocked = {i for i in range(n) if mask & (1 << i)}
+            text = f'{n} {len(blocked)} {n}\n'+ ' '.join(map(str, sorted(blocked)))+'\n'+' '.join(map(str, costs))+'\n'
+            assert oracles['lamps_dynamic'](n, blocked, costs) == oracles['lamps'](text)

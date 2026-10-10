@@ -25,6 +25,13 @@ dataset_path = root / 'train.jsonl'
 dataset_hash = hashlib.sha256(dataset_path.read_bytes()).hexdigest()
 if dataset_hash != manifest['dataset_sha256']:
     raise ValueError('Training dataset hash mismatch')
+if config.get('expected_dataset_sha256', dataset_hash) != dataset_hash:
+    raise ValueError('Recipe refers to a different training dataset')
+manifest_hash = hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest()
+if config.get('expected_manifest_sha256', manifest_hash) != manifest_hash:
+    raise ValueError('Recipe refers to a different export manifest')
+if manifest['role'] != 'supervised_training_export':
+    raise ValueError('Not a supervised training export')
 output = root / 'result'
 output.mkdir(exist_ok=False)
 set_seed(config['seed'])
@@ -49,6 +56,8 @@ for line in dataset_path.read_text().splitlines():
         rows.append({'input_ids': full, 'attention_mask': [1]*len(full),
                      'labels': [-100]*len(prefix)+full[len(prefix):]})
 (output / 'token-audit.json').write_text(json.dumps(audit, indent=2))
+if len(audit) != manifest['examples']:
+    raise ValueError('Manifest example count mismatch')
 if not rows:
     raise ValueError('No examples fit the configured context')
 print('Token audit:', len(rows), 'included;', len(audit)-len(rows), 'excluded;',
@@ -100,4 +109,9 @@ report = {'role': config['role'], 'config': config, 'dataset_sha256': dataset_ha
     'limitations': ['This report contains training metrics only; independent validation is required for any learned-improvement claim.']}
 (output / 'report.json').write_text(json.dumps(report, indent=2))
 (output / 'training-log.json').write_text(json.dumps(trainer.state.log_history, indent=2))
+(output / 'complete.json').write_text(json.dumps({
+    'adapter_sha256': hashlib.sha256((output/'adapter'/'adapter_model.safetensors').read_bytes()).hexdigest(),
+    'report_sha256': hashlib.sha256((output/'report.json').read_bytes()).hexdigest(),
+    'history_sha256': hashlib.sha256((output/'training-log.json').read_bytes()).hexdigest(),
+    'optimizer_steps': trainer.state.global_step, 'epoch': trainer.state.epoch}, indent=2))
 print(json.dumps({key: report[key] for key in ['role', 'included_examples', 'metrics', 'seconds', 'peak_allocated_bytes']}), flush=True)
