@@ -1,0 +1,15 @@
+{
+  "adapter_sha256": "986801ed52b471f2a9e484bcce610dbb09ffa13b6709b4ba88f6e84adf479909",
+  "examples": 114,
+  "format_counts": {
+    "invalid_json": 3,
+    "parsed": 111
+  },
+  "generated_tokens": 9906,
+  "generation_seconds": 1004.25645493,
+  "note": "Response-format and public-copying diagnostics only. Independent complete judging and stronger controls are still required.",
+  "predictions_sha256": "9724ad1552c5cf6b8b536532fd2e937262c0daf89e0ad26b8de7dd4b4a7a5c64",
+  "public_input_token_matches": 2,
+  "role": "validation_response_audit",
+  "truncated": 3
+}
