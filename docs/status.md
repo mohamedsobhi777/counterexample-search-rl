@@ -56,3 +56,11 @@ The repaired validation pool is complete: `outputs/verified-validation-v2` conta
 The untrained Qwen3-4B one-attempt baseline generated all 114 responses. Completion and prediction hashes were independently verified after the CLI reply timeout. Files and session history are downloaded to `outputs/validation-base-v1`, and Colab session `icips-validation-base` is stopped. Local judging is running in `outputs/validation-base-v1/judged`; only its completed `summary.json` establishes the result.
 
 The three-epoch human-source SFT recipe is fixed in `configs/sft-human-baseline-v1.json` before inspecting model validation outcomes. It is not running yet: finish the remaining training construction and export only training records first. Final-test execution, model-generated sources, RL, and the comprehensive study remain outstanding.
+
+## Active jobs after full-pool completion
+
+- Human construction is complete: 441 retained examples on 75 of 78 training tasks. See `reports/human-training-pool-v1.json`; 209_B, 5_A, and 830_A are excluded for the recorded reasons.
+- Full SFT is running on Colab `icips-sft-human-v1` with `configs/sft-human-baseline-v1.json`: 439 examples across 75 problems, three epochs / 330 optimizer steps. Token exclusions: one 1497_D example (8,565 tokens) and one 316_B2 example (10,109 tokens). Local token audit: `outputs/sft-human-v1/token-audit.json`. Download the final result/adapter and log with `--history-file` before stopping the session.
+- Corrected base judging is running at `outputs/validation-base-v1/judged-v2`. The first judging run (`judged`) is superseded: it omitted construction's final-newline normalization and rejected public examples for formatting. The corrected judge applies the same final-whitespace rule; original predictions are unchanged. Do not publish the first run's invalid-input count.
+- Expanded mutation verification is running at `outputs/verified-mutations-rest-v1` (2 workers; frozen generator argument bank). Another 2,975 proposals cover the 63 newly verified parent problems.
+- The one-attempt non-thinking baseline repeats public examples across all 114 predictions; stronger eligibility-aware, reasoning, and multi-turn untrained controls remain necessary before claiming training gains.
