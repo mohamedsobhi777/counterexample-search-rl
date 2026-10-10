@@ -1,0 +1,10 @@
+{
+  "role": "validation_episode_protocol",
+  "max_attempts": 4,
+  "max_generated_tokens": 8192,
+  "per_attempt_tokens": 2048,
+  "max_context_tokens": 16384,
+  "seed": 20261010,
+  "feedback_output_byte_cap": 2048,
+  "note": "Repaired public-pass-aware prompts; compare independent samples and sequential feedback with identical maximum token/attempt caps. Stop on verified success, exhausted budgets, context limit, or infrastructure failure. Preserve denominators and report actual tokens, prompt tokens, executions, and all failure statuses. No final-test execution."
+}

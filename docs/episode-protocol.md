@@ -1,0 +1,9 @@
+# Execution-feedback development protocol
+
+Use the same repaired statements and public-pass-aware initial prompt for independent sampling and sequential feedback. Each candidate has at most four attempts, 2,048 generated tokens per attempt and 8,192 total generated tokens. The context cap is 16,384 tokens; do not silently truncate history. Record context exhaustion explicitly. These limits are a development protocol, not the final token-efficiency benchmark; larger single-response caps remain necessary for long inputs.
+
+Independent sampling receives the original prompt on each attempt. Sequential feedback receives the prior assistant responses and allowlisted outcomes of evaluating those responses. Include bounded expected/candidate output only when it comes from the model's own valid test. Never include stored construction witnesses, reference source code, or unrelated private tests. Output clipping is explicit and measured in bytes.
+
+Only normal-exit wrong answers verified by the fixed validator, two references, and checker earn reward one. Invalid inputs, malformed responses, accepted outputs, and candidate crashes/timeouts earn zero. Oracle/infrastructure failures stop the episode, remain separately counted in evaluation, and are excluded from future policy-gradient updates. Context exhaustion with no generated action is not a policy-training example. Episodes stop at first success; costs include unsuccessful attempts.
+
+Round artifacts must link each prediction to the exact requested conversation, candidate, attempt, model checkpoint, and generation settings. Judge locally in the existing isolated execution environment. Colab receives only inference requests. The same episode/reward code will be used for training-only RL rollouts once the validation control runs are operational; the present implementation is not an RL training result.
