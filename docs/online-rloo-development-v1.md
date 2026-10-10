@@ -33,3 +33,9 @@ Required implementation checks include causal token alignment, advantage signs, 
 ## Evaluation and remaining scope
 
 Select each branch's endpoint after the 32 scheduled rounds, including any documented no-update rounds; do not pick the best intermediate validation checkpoint. Evaluate the unchanged initialization and both endpoints on the same frozen 112-program development cohort under first-attempt and four-attempt feedback/independent protocols. Audit all positive findings, report realized inference/training/judge costs and paired whole-problem intervals. Training reward curves alone do not establish transfer. Final-test execution, broader benchmarks, regularization and multi-turn training controls, repeated seeds, reproducibility and demo/release work remain outstanding.
+
+## State-restoration implementation check
+
+`src/cexsearch/optimizer_resume.py` now binds the ordered trainable parameter signature, optimizer file and adapter hashes, branch, protocol, parent round and actual AdamW step count before loading. It rejects differing hyperparameters, incomplete/malformed/nonfinite moments and parameter-order changes. This is necessary because PyTorch's optimizer loader does not use parameter names to determine the mapping; see [the 2.11 API documentation](https://docs.pytorch.org/docs/2.11/generated/torch.optim.Optimizer.load_state_dict.html).
+
+`reports/online-adamw-resume-check-v1.json` records an actual Torch 2.11.0+cu130 CPU float64 test: resumed weights and moments exactly equal uninterrupted updates, a reset-optimizer negative control differs, a skipped-round receipt preserves the step count, and twelve invalid cases fail before mutating a fresh optimizer. Two local metadata tests pass. This check uses tiny parameters and does not establish end-to-end Qwen/LoRA or GPU resume equivalence. The helper is not yet integrated into the extended trainer, and no new RL update has run.

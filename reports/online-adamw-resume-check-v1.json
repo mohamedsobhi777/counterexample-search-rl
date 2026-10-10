@@ -1,0 +1,26 @@
+{
+  "role": "online_adamw_resume_numerical_check",
+  "torch": "2.11.0+cu130",
+  "device": "cpu",
+  "exact_resumed_weights": true,
+  "exact_resumed_moments": true,
+  "skipped_round_preserves_step_count": true,
+  "reset_optimizer_negative_control_differs": true,
+  "rejected_cases": [
+    "wrong_branch",
+    "wrong_adapter",
+    "wrong_round",
+    "wrong_protocol",
+    "wrong_file_hash",
+    "reordered_named_parameters",
+    "changed_learning_rate",
+    "wrong_step_counter",
+    "nonfinite_moment",
+    "negative_second_moment",
+    "wrong_moment_shape",
+    "missing_parameter_state"
+  ],
+  "helper_sha256": "f232682e66d8f73f159d5c7d82fb122be174109db2cc28bd2fb76ed7cb20107b",
+  "check_script_sha256": "95c195b0b9dd6d1fbda0505bdf9800edc0afda9926f16df0b0a6ff2f9bf21029",
+  "limitation": "Tiny CPU float64 AdamW test, not an end-to-end Qwen/LoRA or GPU training result."
+}
