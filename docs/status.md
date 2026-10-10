@@ -64,3 +64,11 @@ The three-epoch human-source SFT recipe is fixed in `configs/sft-human-baseline-
 - Corrected base judging is running at `outputs/validation-base-v1/judged-v2`. The first judging run (`judged`) is superseded: it omitted construction's final-newline normalization and rejected public examples for formatting. The corrected judge applies the same final-whitespace rule; original predictions are unchanged. Do not publish the first run's invalid-input count.
 - Expanded mutation verification is running at `outputs/verified-mutations-rest-v1` (2 workers; frozen generator argument bank). Another 2,975 proposals cover the 63 newly verified parent problems.
 - The one-attempt non-thinking baseline repeats public examples across all 114 predictions; stronger eligibility-aware, reasoning, and multi-turn untrained controls remain necessary before claiming training gains.
+
+## Stability audit discovered during baseline validation
+
+Corrected one-attempt judging observed one wrong answer among 114 predictions, but every prediction matches a public example by tokens. The sole failure (915_A source `3dc1496213b49787b94948532b481f880e0969ababde29761e1ca68565e52e4f`) reads an uninitialized variable. On 20 identical runs it produced the expected output 9 times, so this is not discovery beyond public examples. See `reports/validation-base-diagnostic-v1.json` and `reports/validation-stability-915A.json`; do not present 1/114 as a clean benchmark success rate.
+
+Full repeated-execution audits are running in `outputs/validation-stability-v1` and `outputs/training-stability-v1` (5 repetitions of each public input, 3 of each stored witness). Initial 441/114 pool counts precede this stability screen. The current three-epoch SFT run remains an initial-pool development experiment. Preserve it and compare on audited validation records; do not silently relabel its training data as stability-filtered.
+
+Before training on synthetic/model-generated sources, check new source hashes against all held-out source hashes, not only the original two cross-partition duplicates. Apply stability screening to all source conditions consistently.

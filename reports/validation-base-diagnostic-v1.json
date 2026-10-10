@@ -1,0 +1,136 @@
+{
+  "beyond_public_counterexamples": 0,
+  "eligible_initial_pool": 114,
+  "generated_tokens": 3293,
+  "generation_seconds": 167.6425170890002,
+  "interpretation": "Every prediction matches a public example after tokenization. The sole observed wrong answer comes from a candidate reading an uninitialized variable and is not discovery beyond public examples. Candidate stability screening is in progress.",
+  "judge_implementation_commit": "ef3c02f",
+  "judging": {
+    "by_problem": {
+      "1030_E": {
+        "eligible": 6,
+        "found": 0
+      },
+      "1053_C": {
+        "eligible": 6,
+        "found": 0
+      },
+      "1107_D": {
+        "eligible": 6,
+        "found": 0
+      },
+      "1129_A2": {
+        "eligible": 6,
+        "found": 0
+      },
+      "1195_D2": {
+        "eligible": 6,
+        "found": 0
+      },
+      "1227_A": {
+        "eligible": 6,
+        "found": 0
+      },
+      "1334_D": {
+        "eligible": 6,
+        "found": 0
+      },
+      "167_C": {
+        "eligible": 6,
+        "found": 0
+      },
+      "331_E2": {
+        "eligible": 6,
+        "found": 0
+      },
+      "379_A": {
+        "eligible": 6,
+        "found": 0
+      },
+      "39_H": {
+        "eligible": 6,
+        "found": 0
+      },
+      "425_D": {
+        "eligible": 6,
+        "found": 0
+      },
+      "544_E": {
+        "eligible": 6,
+        "found": 0
+      },
+      "662_C": {
+        "eligible": 6,
+        "found": 0
+      },
+      "709_E": {
+        "eligible": 6,
+        "found": 0
+      },
+      "820_A": {
+        "eligible": 6,
+        "found": 0
+      },
+      "915_A": {
+        "eligible": 6,
+        "found": 1
+      },
+      "938_B": {
+        "eligible": 6,
+        "found": 0
+      },
+      "990_E": {
+        "eligible": 6,
+        "found": 0
+      }
+    },
+    "denominator_policy": "All eligible programs remain in the denominator; infrastructure or unresolved reference failures get no success credit and are separately counted. This is a conservative discovery estimate, not proof of correctness.",
+    "eligible": 114,
+    "executions": {
+      "candidate_runs": 114,
+      "checker_runs": 228,
+      "reference_runs": 228,
+      "validator_runs": 114
+    },
+    "final_whitespace_normalized": 114,
+    "found": 1,
+    "generated_tokens": 3293,
+    "generation_seconds": 167.6425170890002,
+    "git": {
+      "commit": "a29c8a8beae82a7531adc70038dcc33d632f09a3",
+      "dirty": true
+    },
+    "input_normalization": "Strip final whitespace and append one newline, matching pool construction; preserve all internal formatting.",
+    "note": "One-attempt validation result; no final-test estimate.",
+    "pool_summary_sha256": "19ace77b8f854188bae9b9cc72d1d95d6a58c5b6d4f973d2190a71f64d5c6310",
+    "predictions_sha256": "336de870f1cdba8c6e97309fdba07b2e6edd65497c5ffca3ab20bf515414802e",
+    "problem_mean_discovery": 0.008771929824561403,
+    "public_input_token_matches": 114,
+    "role": "validation_model_evaluation",
+    "status_counts": {
+      "accepted": 113,
+      "wrong_answer": 1
+    }
+  },
+  "limitations": [
+    "Weak one-attempt non-thinking baseline only. Stronger untrained controls remain required.",
+    "Validation diagnostic, not final benchmark performance."
+  ],
+  "normalization_repair": "The first judging run rejected missing final newlines; the second applies the same final-whitespace normalization as construction. Predictions were not regenerated.",
+  "observed_wrong_answers": 1,
+  "public_input_token_matches": 114,
+  "reported_git_snapshot_phase": "The nested judging git snapshot was taken at the end of the run; the judging implementation did not change during execution.",
+  "role": "validation_baseline_diagnostic",
+  "stability_probe": {
+    "baseline_interpretation": "A wrong answer on a repeated public example is not discovery beyond public examples.",
+    "expected": "2\n",
+    "expected_output_count": 9,
+    "finding": "The candidate reads ans before initialization. This repeat audit tests whether identical public input yields varying results.",
+    "id": "915_A",
+    "initial_validation_status": "Passed supplied public examples once during construction.",
+    "input": "3 6\n2 3 5\n",
+    "repeats": 20,
+    "role": "candidate_stability_audit",
+    "source_sha256": "3dc1496213b49787b94948532b481f880e0969ababde29761e1ca68565e52e4f"
+  }
+}
