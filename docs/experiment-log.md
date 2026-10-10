@@ -25,3 +25,9 @@ The sample-passing split was subsequently confirmed by recompiling all 29 eligib
 ## 2026-10-10: repaired SFT completed; episode controls started
 
 Verified and downloaded the final adapter, report, and 330-step training history. The run used 438 examples, three epochs, and the fixed recipe in `configs/sft-human-repaired-v1.json`; aggregate measurements and completion hashes are in `reports/sft-human-repaired-v1.json`. Training loss is not a validation result. The validation episode pipeline is implemented and its nine focused tests pass, including a real Docker two-attempt feedback integration. Started untrained feedback round zero on 112 screened candidates; no discovery result is available yet.
+
+## 2026-10-10: first episode round and cost reporting
+
+The untrained repaired-prompt episode run completed 112 predictions and independent local judging: five wrong answers, 105 accepted outputs, two invalid inputs. All five positives passed bounded independent oracles and 20 repeat wrong-answer executions each. There are 107 next-round conversations, containing only feedback on their own submitted inputs. This is attempt one, before any execution feedback has been received; it does not measure a feedback advantage. Repaired-SFT first-round predictions are secured and judging is active; untrained independent-sampling first-round inference is active.
+
+Terminal episode comparison reporting now enforces one changed factor and matched provenance, and reports discovery after each attempt and at conservative generated-token caps. Ten focused metric/comparison tests passed. The protocol and reporting limitations are synchronized to Overleaf.
