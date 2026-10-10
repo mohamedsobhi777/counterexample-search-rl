@@ -14,11 +14,13 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--round', type=Path, required=True)
 p.add_argument('--result', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
+p.add_argument('--prefix', action='store_true', help='Verify an incomplete saved prefix only; never marks inference complete')
 args = p.parse_args()
 if args.output.exists(): raise ValueError('Refusing to overwrite verification')
 episodes, manifest = load_round(args.round)
 metadata = json.loads((args.result/'metadata.json').read_text())
-complete = json.loads((args.result/'complete.json').read_text())
+complete = (dict(predictions_sha256=sha256_file(args.result/'predictions.jsonl')) if args.prefix
+            else json.loads((args.result/'complete.json').read_text()))
 for name,key in [('runner.py','runner_sha256'),('reasoning.py','boundary_helper_sha256'),('config.json','reasoning_protocol_sha256')]:
     if sha256_file(args.round/name) != manifest[key] or metadata[key] != manifest[key]:
         raise ValueError('Frozen reasoning inputs changed: '+name)
@@ -40,7 +42,12 @@ if complete['predictions_sha256'] != sha256_file(args.result/'predictions.jsonl'
     raise ValueError('Prediction file changed')
 rows = [json.loads(line) for line in (args.result/'predictions.jsonl').read_text().splitlines()]
 requests = {(e.problem_id,e.source_sha256):e.request() for e in episodes}
-if len(rows) != complete['examples'] or len(rows) != len(requests): raise ValueError('Incomplete predictions')
+if args.prefix:
+    if not 0 < len(rows) < len(requests): raise ValueError('Expected a nonempty incomplete prefix')
+    if [(r['id'],r['source_sha256']) for r in rows] != list(requests)[:len(rows)]:
+        raise ValueError('Saved outputs are not an exact request prefix')
+elif len(rows) != complete['examples'] or len(rows) != len(requests):
+    raise ValueError('Incomplete predictions')
 tokenizer = AutoTokenizer.from_pretrained(params['model'], revision=params['revision'], token=False)
 boundary_id = tokenizer.convert_tokens_to_ids('</think>')
 if tokenizer.encode('</think>', add_special_tokens=False) != [boundary_id] or metadata['end_think_id'] != boundary_id:
@@ -73,7 +80,8 @@ for row in rows:
         raise ValueError('Invalid generated-token count or status')
     elif row['truncated'] != (len(row['generated_ids']) == request['max_new_tokens']):
         raise ValueError('Generation cap accounting differs')
-report = dict(role='reasoning_inference_verification', examples=len(rows),
+report = dict(role='reasoning_prefix_verification' if args.prefix else 'reasoning_inference_verification',
+    complete=not args.prefix, expected_examples=len(requests), examples=len(rows),
     predictions_sha256=complete['predictions_sha256'], round_manifest_sha256=sha256_file(args.round/'manifest.json'),
     verification_script_sha256=sha256_file(Path(__file__)), all_token_boundaries_and_answers_match=True,
     missing_boundaries=sum(r['answer_start'] is None for r in rows if r['status']=='generated'),

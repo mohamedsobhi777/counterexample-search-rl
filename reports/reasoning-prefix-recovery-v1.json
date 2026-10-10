@@ -1,0 +1,22 @@
+{
+  "all_token_boundaries_and_answers_match": true,
+  "answer_tokens": 12,
+  "capped_outputs": 4,
+  "complete": false,
+  "empty_final_answers": 4,
+  "examples": 5,
+  "expected_examples": 112,
+  "generated_tokens": 36523,
+  "generation_seconds": 1798.1629952759986,
+  "missing_boundaries": 4,
+  "note": "Inference integrity only. Local program judging and independent positive-finding audits remain required. All reasoning and final-answer tokens are charged.",
+  "predictions_sha256": "142d2b1d091deef4f12d5bd894ee4c9985739b4232f0287905e755a8b337f2cc",
+  "prompt_tokens": 6020,
+  "reasoning_tokens_including_boundary": 36511,
+  "role": "reasoning_prefix_verification",
+  "round_manifest_sha256": "3225d2113a38994dbec60abc1f11e4768e357865315e0f182c016b32a07865c3",
+  "status_counts": {
+    "generated": 5
+  },
+  "verification_script_sha256": "6529047c8b6c0f36356d39483854e0f6609e466ec18868ffc8db8dfd4dfa48b5"
+}
