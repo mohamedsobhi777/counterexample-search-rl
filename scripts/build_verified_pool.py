@@ -1,0 +1,152 @@
+"""Build witness-verified, sample-passing human bug records on the training split.
+
+All external programs (including validators/generators) execute in isolated containers.
+Reports include every attempted task and exclusion. No test-partition execution.
+"""
+import argparse,collections,concurrent.futures,contextlib,dataclasses,json,random,shlex,time,subprocess
+from pathlib import Path
+from cexsearch.checking import check_outputs
+from cexsearch.provenance import git_state,sha256_file,sha256_text,write_json
+from cexsearch.sandbox import Sandbox
+
+parser=argparse.ArgumentParser()
+parser.add_argument('--problem-limit',type=int,default=12)
+parser.add_argument('--scan-candidates',type=int,default=40)
+parser.add_argument('--max-bugs',type=int,default=6)
+parser.add_argument('--workers',type=int,default=3)
+parser.add_argument('--output',default='outputs/verified-pool-v1')
+args=parser.parse_args()
+output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
+manifest=json.loads(Path('configs/problem-splits-v1.json').read_text())
+selected=sorted([r for r in manifest if r['split']=='train'],key=lambda r:r['id'])[:args.problem_limit]
+header_path=Path('data/dependencies/testlib/testlib.h')
+ccconfig=json.loads(Path('configs/ccplus.json').read_text())
+if sha256_file(header_path)!=ccconfig['testlib_sha256']:raise RuntimeError('Testlib hash mismatch')
+header=header_path.read_text()
+write_json(output/'metadata.json',{'git':git_state(),'config':vars(args),'selected_ids':[r['id'] for r in selected],
+ 'testlib_sha256':sha256_file(header_path),'docker_image':subprocess.check_output(['docker','image','inspect','cexsearch-runner:pilot','--format','{{.Id}}'],text=True).strip(),'start_unix':time.time(),'split':'train'})
+
+
+def cpp(s):return 'c++' in s['language'].lower() or s['language'].lower()=='cpp'
+
+def unique_sources(sources):
+ seen=set()
+ for source in sources:
+  h=sha256_text(source['code'])
+  if cpp(source) and h not in seen:seen.add(h);yield h,source['code']
+
+def build(meta):
+ path=Path('data/pool')/(meta['id']+'.json')
+ if sha256_file(path)!=meta['record_sha256']:raise RuntimeError('Problem record hash mismatch')
+ r=json.loads(path.read_text());id=r['id']
+ if r['split']!='train':raise RuntimeError('Refusing held-out problem')
+ report={'id':id,'status':'in_progress','counts':collections.Counter(),'bugs':[],'split':'train'}
+ def finish(status):
+  report['status']=status;report['counts']=dict(report['counts']);write_json(output/(id+'.json'),report)
+  return report
+ with contextlib.ExitStack() as stack:
+  def program(code,kind):
+   box=stack.enter_context(Sandbox(headers={'testlib.h':header}))
+   compilation=box.compile(code)
+   if compilation.status!='compiled':report['counts'][kind+'_compile_failure']+=1;return None
+   return box
+  validator=program(r['validator'],'validator');checker=program(r['checker'],'checker');generator=program(r['generator'],'generator')
+  if not all([validator,checker,generator]):return finish('component_compile_failure')
+  # Canonicalize final whitespace only. Preserve internal formatting.
+  public=[x.rstrip()+'\n' for x in r['original_public_tests']['input']]
+  expected_public=r['original_public_tests']['output']
+  if not public:return finish('no_public_examples')
+  public_valid=validator.run_many(public)
+  if any(v.status!='ok' for v in public_valid):return finish('public_validator_rejection')
+  probes=validator.run_many(['',public[0]+'INVALID_TRAILING_TOKEN\n'])
+  if any(v.status=='ok' for v in probes):return finish('validator_negative_probe_accepted')
+  if any(v.status!='runtime_error' or v.returncode not in [1,3] for v in probes):return finish('validator_negative_probe_failure')
+  # Choose at least two distinct accepted sources; exact label conflicts quarantined.
+  correct=list(unique_sources(r['correct_submissions']));incorrect=list(unique_sources(r['incorrect_submissions']))
+  conflict={h for h,_ in correct}&{h for h,_ in incorrect};report['counts']['conflicting_sources']=len(conflict)
+  refs=[]
+  for h,code in correct[:10]:
+   if h in conflict:continue
+   box=program(code,'reference')
+   if box is None:continue
+   vals=box.run_many(public)
+   if any(v.status!='ok' for v in vals):continue
+   if any(x!='accepted' for x in check_outputs(checker,public,[v.stdout for v in vals],expected_public)):continue
+   refs.append((h,box))
+   if len(refs)==2:break
+  if len(refs)<2:return finish('insufficient_references')
+  report['reference_hashes']=[h for h,_ in refs]
+  commands=[]
+  for line in r['generator_cmd'].splitlines():
+   if not line.strip():continue
+   parts=shlex.split(line)
+   if not parts or parts[0] not in ['./gen','gen'] or any(x in [';','|','||','&&','>','<','&'] for x in parts):
+    report['counts']['unsupported_generator_command']+=1;continue
+   commands.append(parts[1:])
+  # This initial construction pass uses up to eight published generator settings.
+  random.Random(20261010).shuffle(commands);commands=commands[:8]
+  generated=generator.run_many(['']*len(commands),args=commands,output_limit=262144)
+  inputs=[x.stdout for x in generated if x.status=='ok' and len(x.stdout)<=8192]
+  # Existing training-only hidden tests provide additional witness candidates.
+  extras=r['original_private_tests']['input']+r['original_generated_tests']['input']
+  extras=[x.rstrip()+'\n' for x in extras if len(x)<=8192]
+  random.Random(20261010).shuffle(extras);inputs+=extras[:24]
+  inputs=list(dict.fromkeys(inputs))[:32]
+  if not inputs:return finish('no_candidate_inputs')
+  vals=validator.run_many(inputs)
+  report['counts']['invalid_candidate_inputs']=sum(x.status!='ok' for x in vals)
+  inputs=[t for t,v in zip(inputs,vals) if v.status=='ok']
+  if not inputs:return finish('no_valid_inputs')
+  answers=[ref.run_many(inputs) for _,ref in refs]
+  keep=[]
+  for i in range(len(inputs)):
+   if any(a[i].status!='ok' for a in answers):report['counts']['reference_execution_failure']+=1
+   else:keep.append(i)
+  agreed=check_outputs(checker,[inputs[i] for i in keep],[answers[1][i].stdout for i in keep],[answers[0][i].stdout for i in keep])
+  if any(x!='accepted' for x in agreed):return finish('reference_disagreement')
+  tests=[inputs[i] for i in keep];expected=[answers[0][i].stdout for i in keep]
+  if not tests:return finish('no_reference_outputs')
+  report['counts']['verified_inputs']=len(tests)
+  random.Random(20261010).shuffle(incorrect)
+  retained=[]
+  for h,code in incorrect[:args.scan_candidates]:
+   report['counts']['candidates_considered']+=1
+   if h in conflict:continue
+   # Candidate sandboxes have shorter lifetimes than the reference pool.
+   with Sandbox() as box:
+    if box.compile(code).status!='compiled':report['counts']['candidate_compile_failure']+=1;continue
+    vals=box.run_many(public)
+    if any(v.status!='ok' for v in vals):report['counts']['public_execution_failure']+=1;continue
+    if any(x!='accepted' for x in check_outputs(checker,public,[v.stdout for v in vals],expected_public)):
+     report['counts']['public_wrong_answer']+=1;continue
+    report['counts']['sample_passing_candidates']+=1
+    vals=box.run_many(tests)
+    runnable=[i for i,v in enumerate(vals) if v.status=='ok']
+    verdicts=check_outputs(checker,[tests[i] for i in runnable],[vals[i].stdout for i in runnable],[expected[i] for i in runnable])
+    if 'checker_failure' in verdicts:return finish('candidate_checker_failure')
+    witnesses=[i for i,v in zip(runnable,verdicts) if v=='wrong_answer']
+    if not witnesses:report['counts']['no_wrong_answer_witness']+=1;continue
+    i=min(witnesses,key=lambda i:len(tests[i]))
+    record={'id':id,'source_sha256':h,'source':code,'source_kind':'human','statement':r['description'],
+      'input':tests[i],'expected':expected[i],'actual':vals[i].stdout,'split':'train',
+      'validator_sha256':meta['validator_sha256'],'reference_hashes':report['reference_hashes']}
+    retained.append(record);report['bugs'].append({'source_sha256':h,'witness_bytes':len(tests[i].encode())})
+    if len(retained)>=args.max_bugs:break
+  write_json(output/(id+'-records.json'),retained)
+  return finish('verified' if retained else 'no_retained_bugs')
+
+with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
+ futures={executor.submit(build,r):r['id'] for r in selected}
+ reports=[]
+ for future in concurrent.futures.as_completed(futures):
+  id=futures[future]
+  try:report=future.result()
+  except Exception as e:
+   report={'id':id,'status':'infrastructure_failure','error':str(e),'bugs':[],'counts':{}}
+   write_json(output/(id+'.json'),report)
+  reports.append(report);print(id,report['status'],len(report['bugs']),flush=True)
+summary={'role':'training_pool_construction','problems_attempted':len(reports),
+ 'status_counts':dict(collections.Counter(r['status'] for r in reports)),
+ 'retained_human_bugs':sum(len(r['bugs']) for r in reports),
+ 'counts':dict(sum((collections.Counter(r['counts']) for r in reports),collections.Counter()))}
+write_json(output/'summary.json',summary);print(json.dumps(summary,indent=2))

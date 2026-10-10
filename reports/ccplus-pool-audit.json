@@ -1,0 +1,28 @@
+{
+  "dataset": "ByteDance-Seed/Code-Contests-Plus",
+  "eligible_metadata_problems": 121,
+  "exclusions": {
+    "pilot_problem": 3,
+    "unsupported_checker": 65
+  },
+  "matched_original_training_problems": 189,
+  "note": "Static eligibility only. Validators, references, and candidate labels are not yet certified. Test-partition records have not been executed.",
+  "revision": "96c850540fade31d384a25766461e0da6b08f5fc",
+  "shards": {
+    "part-00000-of-00010.parquet": "ee0a59797d61bcf1edcfe54d7e4d2b56015fbd8255b6a93469d528546800e018",
+    "part-00001-of-00010.parquet": "8d41eb3d36fea7fdd65376a0ad4fd86fc89adbda6167d0859239f6fc50a89a90",
+    "part-00002-of-00010.parquet": "81f5556f88f611edb94f1fb8251c4a7a7d0cbe70e20eda202b9dd6acdc558714",
+    "part-00003-of-00010.parquet": "c89eea3e62fce4c2ed1dcc4376ebc4e77f60f5a2836f6a1b41c9898d7fdb9ec2",
+    "part-00004-of-00010.parquet": "e36fa48e6d94ba0193be5a516a7c5e3e45aeacbf6d2f6841ab1e61e743ecff0f",
+    "part-00005-of-00010.parquet": "264019b306b5ad706a8ed33090dd6d48cc530788262b34b64955bc3a5a740ed0",
+    "part-00006-of-00010.parquet": "2d1c42f698bf29dab4148e724669ab41dc2fca08ae9a00158d8f008148241782",
+    "part-00007-of-00010.parquet": "f3e6083b93d88559667abe75dc03d63b1a5e37ff725cc2317d314be4cac2acb6",
+    "part-00008-of-00010.parquet": "d9f9d9161394b09ddb49b18956c2dad0d9a46e5710a1921789353efa58dc5b4e",
+    "part-00009-of-00010.parquet": "8c34beeb847c001aed14d40683f4f039a49a3df74e1c40bf3c02042c33af5155"
+  },
+  "split_counts": {
+    "test": 23,
+    "train": 78,
+    "validation": 20
+  }
+}
