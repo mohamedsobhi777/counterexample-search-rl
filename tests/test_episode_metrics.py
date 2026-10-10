@@ -51,3 +51,19 @@ def test_unmatched_comparisons_fail(change):
     if change == 'two_factors': mb['adapter_sha256'] = 'another'
     if change == 'coverage': b.pop()
     with pytest.raises(ValueError): compare_episodes(a, b, ma, mb, token_caps=[30], draws=100)
+
+
+def test_explicit_prefix_requires_coverage_and_counts_only_that_prefix():
+    a, b, ma, mb = pair()
+    report = compare_episodes(a, b, ma, mb, token_caps=[30], draws=100, attempt_limit=1)
+    assert report['final']['control_found'] == 0
+    assert report['final']['treatment_found'] == 1
+    assert report['control_costs']['generated_tokens'] == 15
+    assert report['treatment_costs']['generated_tokens'] == 20
+    a[1].events.pop()
+    assert compare_episodes(a, b, ma, mb, token_caps=[30], draws=100, attempt_limit=1)['attempt_limit'] == 1
+    with pytest.raises(ValueError, match='Unfinished'):
+        compare_episodes(a, b, ma, mb, token_caps=[30], draws=100, attempt_limit=2)
+    a[1].events.pop()
+    with pytest.raises(ValueError, match='Unfinished'):
+        compare_episodes(a, b, ma, mb, token_caps=[30], draws=100, attempt_limit=1)
