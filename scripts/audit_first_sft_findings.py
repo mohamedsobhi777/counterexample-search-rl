@@ -1,4 +1,4 @@
-"""Independent small-input oracles and repeat checks for selected SFT findings.
+"""Independent small-input oracles and repeat checks for selected model findings.
 
 These bounded oracles implement the statement directly. They do not establish
 general validator correctness and must not be used as benchmark-wide oracles.
@@ -208,9 +208,10 @@ ORACLES = {'1053_C': boxes, '1107_D': compression, '1227_A': segments,
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tasks', nargs='+', choices=sorted(ORACLES), default=['1053_C', '1107_D'])
+    parser.add_argument('--judged', type=Path, default=Path('outputs/validation-sft-human-v1/judged'))
     parser.add_argument('--output', type=Path, default=Path('reports/sft-first-findings-audit-v1.json'))
     args = parser.parse_args()
-    root = Path('outputs/validation-sft-human-v1/judged')
+    root = args.judged
     result = []
     for problem_id in args.tasks:
         oracle = ORACLES[problem_id]
@@ -233,7 +234,7 @@ if __name__ == '__main__':
                 'judged_file_sha256': sha256_file(path), 'pool_file_sha256': sha256_file(pool_path)})
     out = args.output
     if out.exists(): raise ValueError('Refusing to overwrite audit')
-    write_json(out, {'role': 'targeted_sft_findings_audit', 'findings': result,
+    write_json(out, {'role': 'targeted_model_findings_audit', 'judged': str(root), 'findings': result,
         'tasks_requested': args.tasks, 'audit_script_sha256': sha256_file(Path(__file__)),
         'note': 'Post-hoc diagnostic on selected tasks; bounded independent oracles and 20 repeated executions. Not a benchmark-wide efficacy claim or proof of determinism.'})
     print([(r['id'], r['repeat_wrong_answers']) for r in result])
