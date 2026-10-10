@@ -15,9 +15,15 @@ parser.add_argument('--scan-candidates',type=int,default=40)
 parser.add_argument('--max-bugs',type=int,default=6)
 parser.add_argument('--workers',type=int,default=3)
 parser.add_argument('--output',default='outputs/verified-pool-v1')
+parser.add_argument('--source-kind',choices=['human','synthetic_mutation','model_generated'],default='human')
+parser.add_argument('--source-proposals',type=Path)
 args=parser.parse_args()
+if (args.source_kind=='human') != (args.source_proposals is None):parser.error('Nonhuman sources require --source-proposals; human sources forbid it')
 output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
 manifest=json.loads(Path('configs/problem-splits-v1.json').read_text())
+quarantine_path=Path('reports/pool-overlap-audit.json')
+if not quarantine_path.exists():raise RuntimeError('Run the cross-split source audit before construction')
+quarantined=set(json.loads(quarantine_path.read_text())['cross_split_occurrences'])
 selected=sorted([r for r in manifest if r['split']=='train'],key=lambda r:r['id'])[:args.problem_limit]
 header_path=Path('data/dependencies/testlib/testlib.h')
 ccconfig=json.loads(Path('configs/ccplus.json').read_text())
@@ -63,7 +69,20 @@ def build(meta):
   if any(v.status!='runtime_error' or v.returncode not in [1,3] for v in probes):return finish('validator_negative_probe_failure')
   # Choose at least two distinct accepted sources; exact label conflicts quarantined.
   correct=list(unique_sources(r['correct_submissions']));incorrect=list(unique_sources(r['incorrect_submissions']))
-  conflict={h for h,_ in correct}&{h for h,_ in incorrect};report['counts']['conflicting_sources']=len(conflict)
+  conflict=({h for h,_ in correct}&{h for h,_ in incorrect}) | quarantined
+  report['counts']['conflicting_sources']=len(({h for h,_ in correct}|{h for h,_ in incorrect}) & conflict)
+  lineage={}
+  if args.source_proposals is not None:
+   proposal_path=args.source_proposals/(id+'.json')
+   if not proposal_path.exists():return finish('no_source_proposals')
+   proposed=json.loads(proposal_path.read_text())
+   for proposal in proposed:
+    if proposal['id']!=id or proposal['split']!='train' or proposal['source_kind']!=args.source_kind:
+     raise ValueError('Proposal provenance mismatch')
+    if sha256_text(proposal['source'])!=proposal['source_sha256']:raise ValueError('Proposal hash mismatch')
+    if proposal['parent_sha256'] not in {h for h,_ in correct}:raise ValueError('Unknown reference parent')
+    lineage[proposal['source_sha256']]=proposal
+   incorrect=[(h,p['source']) for h,p in lineage.items()]
   refs=[]
   for h,code in correct[:10]:
    if h in conflict:continue
@@ -127,9 +146,10 @@ def build(meta):
     witnesses=[i for i,v in zip(runnable,verdicts) if v=='wrong_answer']
     if not witnesses:report['counts']['no_wrong_answer_witness']+=1;continue
     i=min(witnesses,key=lambda i:len(tests[i]))
-    record={'id':id,'source_sha256':h,'source':code,'source_kind':'human','statement':r['description'],
+    record={'id':id,'source_sha256':h,'source':code,'source_kind':args.source_kind,'statement':r['description'],
       'input':tests[i],'expected':expected[i],'actual':vals[i].stdout,'split':'train',
       'validator_sha256':meta['validator_sha256'],'reference_hashes':report['reference_hashes']}
+    if h in lineage:record['lineage']={k:v for k,v in lineage[h].items() if k!='source'}
     retained.append(record);report['bugs'].append({'source_sha256':h,'witness_bytes':len(tests[i].encode())})
     if len(retained)>=args.max_bugs:break
   write_json(output/(id+'-records.json'),retained)
@@ -147,6 +167,6 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor
   reports.append(report);print(id,report['status'],len(report['bugs']),flush=True)
 summary={'role':'training_pool_construction','problems_attempted':len(reports),
  'status_counts':dict(collections.Counter(r['status'] for r in reports)),
- 'retained_human_bugs':sum(len(r['bugs']) for r in reports),
+ 'source_kind':args.source_kind,'retained_bugs':sum(len(r['bugs']) for r in reports),
  'counts':dict(sum((collections.Counter(r['counts']) for r in reports),collections.Counter()))}
 write_json(output/'summary.json',summary);print(json.dumps(summary,indent=2))
