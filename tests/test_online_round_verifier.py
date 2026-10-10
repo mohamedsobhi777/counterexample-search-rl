@@ -130,3 +130,12 @@ def test_incorrect_update_denominator_rejected(tmp_path):
     outcome=run(root,result,parent,tmp_path)
     assert outcome.returncode!=0 and 'Objective accounting differs: sequence_denominator' in outcome.stderr
     assert not (tmp_path/'verified.json').exists()
+
+
+def test_incorrect_reported_objective_rejected(tmp_path):
+    root,result,parent=updated_checkpoint(tmp_path)
+    report=json.loads((result/'report.json').read_text());report['update']['pre_update_surrogate_loss']=.2
+    write(result/'report.json',report);seal(result)
+    outcome=run(root,result,parent,tmp_path)
+    assert outcome.returncode!=0 and 'Reported objective differs from saved token probabilities' in outcome.stderr
+    assert not (tmp_path/'verified.json').exists()

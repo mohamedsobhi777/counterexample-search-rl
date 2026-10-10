@@ -89,6 +89,16 @@ for key,row in indexed.items():
     values = row['token_log_probabilities']
     if len(values) != len(expected_rows[key]['completion_ids']) or any(not math.isfinite(x) or x > 0 for x in values):
         raise ValueError('Invalid completion log probabilities')
+reconstructed_loss = None
+if signal:
+    terms = [-sum(row['token_log_probabilities'])*weights[key]/len(selected) for key,row in indexed.items()]
+    reconstructed_loss = sum(terms)
+    # The GPU sums float32 token values before weighting each sequence; the
+    # independent CPU reconstruction uses Python doubles. Bound cancellation
+    # error using the sum of absolute contributions rather than the final loss.
+    tolerance = 5e-6*max(1.,sum(abs(value) for value in terms))
+    if not math.isfinite(stats['pre_update_surrogate_loss']) or abs(reconstructed_loss-stats['pre_update_surrogate_loss']) > tolerance:
+        raise ValueError('Reported objective differs from saved token probabilities')
 parent = load_file(a.parent_adapter/'adapter_model.safetensors')
 result = load_file(a.result/'adapter/adapter_model.safetensors')
 if parent.keys() != result.keys() or len(result) != 504:
@@ -127,6 +137,6 @@ else:
 write_json(a.output, dict(role='verified_online_policy_round', report=report, optimizer_receipt=receipt,
     completion=complete, verification=dict(all_completion_hashes_match=True,
     exact_selection_and_objective_accounting=True, finite_adapter_tensors=len(result),changed_adapter_tensors=changed,
-    measured_parameter_delta_l2=math.sqrt(delta),verification_script_sha256=sha256_file(Path(__file__))),
+    measured_parameter_delta_l2=math.sqrt(delta),reconstructed_pre_update_surrogate_loss=reconstructed_loss,verification_script_sha256=sha256_file(Path(__file__))),
     note='Verifies downloaded weights, hashes, probability coverage and update accounting. Optimizer tensor mapping/moments are checked by the GPU restoration helper; this local verifier does not deserialize Torch optimizer state. No efficacy claim.'))
 print(dict(branch=request['branch'],round_index=request['round_index'],optimizer_steps=step,changed_tensors=changed))

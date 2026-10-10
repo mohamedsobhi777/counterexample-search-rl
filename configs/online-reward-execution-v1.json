@@ -1,0 +1,12 @@
+{
+  "role": "online_training_reward_execution_plan",
+  "workers": 4,
+  "scope": "Fresh online training reward batches only; existing validation runs continue with their original runner.",
+  "per_sandbox_cpu": 1,
+  "per_sandbox_memory_mib": 512,
+  "candidate_timeout_seconds": 2.5,
+  "ordering": "Independent problem workers; deterministic sorted-problem aggregation, original sample order retained for reward assignment.",
+  "failure_handling": "Existing reference/infrastructure failures exclude complete sample groups. No policy-dependent replacement or timeout relaxation.",
+  "accounting": "Preserve summed per-action times and add elapsed judge wall time and worker count; summed concurrent times are not wall time.",
+  "status": "Prepared before the first fresh reward batch; serial/parallel sandbox equivalence check pending."
+}

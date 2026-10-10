@@ -1,6 +1,7 @@
 """Assign fixed execution rewards to complete training-only policy samples."""
 import argparse
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import time
@@ -16,7 +17,10 @@ p.add_argument('--samples', type=Path, required=True)
 p.add_argument('--source-export', type=Path, required=True)
 p.add_argument('--pool', type=Path, action='append', required=True)
 p.add_argument('--output', type=Path, required=True)
+p.add_argument('--workers', type=int, default=1, help='Independent problem workers; each sandbox retains its existing limits')
 args = p.parse_args(); start_git = git_state()
+if not 1 <= args.workers <= 4: raise ValueError('Use one to four independent problem workers')
+judge_script_sha256 = sha256_file(Path(__file__))
 if args.output.exists(): raise ValueError('Refusing to overwrite a reward batch')
 if (args.samples/'invalidated.json').exists(): raise ValueError('Invalidated samples cannot receive training rewards')
 manifest = json.loads((args.rollouts/'manifest.json').read_text())
@@ -79,8 +83,8 @@ for request in requests:
 header = Path('data/dependencies/testlib/testlib.h')
 if sha256_file(header) != json.loads(Path('configs/ccplus.json').read_text())['testlib_sha256']:
     raise ValueError('Testlib changed')
-judgments = []; input_hashes = {}
-for problem_id in sorted({r['id'] for r in samples}):
+def judge_problem(problem_id):
+    judgments = []; input_hashes = {}
     raw = Path('data/pool')/(problem_id+'.json')
     if sha256_file(raw) != splits[problem_id]['record_sha256']: raise ValueError('Problem record changed')
     records = {}
@@ -109,6 +113,21 @@ for problem_id in sorted({r['id'] for r in samples}):
                 group_id=sample['group_id'], sample_index=sample['sample_index'],
                 judging_seconds=time.monotonic()-started))
     print(problem_id, 'judged', len(group_samples), flush=True)
+    return judgments, input_hashes
+
+problem_ids = sorted({r['id'] for r in samples})
+judge_started = time.monotonic()
+with ThreadPoolExecutor(max_workers=args.workers) as executor:
+    # map preserves sorted problem order even when workers finish out of order.
+    batches = list(executor.map(judge_problem, problem_ids))
+judge_wall_seconds = time.monotonic()-judge_started
+judgments = [row for batch, _ in batches for row in batch]
+input_hashes = {}
+for _, hashes in batches:
+    for name, value in hashes.items():
+        if name in input_hashes and input_hashes[name] != value:
+            raise ValueError('Construction input changed between problem workers')
+        input_hashes[name] = value
 labeled, groups = assign_group_rewards(samples, judgments)
 args.output.mkdir(parents=True)
 with (args.output/'rewards.jsonl').open('x') as stream:
@@ -116,6 +135,7 @@ with (args.output/'rewards.jsonl').open('x') as stream:
 write_json(args.output/'groups.json', groups)
 write_json(args.output/'judgments.json', judgments)
 summary = {'role': 'training_policy_rewards', 'samples': len(samples), 'groups': len(groups),
+    'execution_workers': args.workers, 'judge_wall_seconds': judge_wall_seconds,
     'group_categories': dict(Counter(g['category'] for g in groups)),
     'status_counts': dict(Counter(j['status'] for j in judgments)),
     'verified_wrong_answers': sum(j['found'] for j in judgments),
@@ -125,9 +145,10 @@ summary = {'role': 'training_policy_rewards', 'samples': len(samples), 'groups':
     'generation_seconds': sum(r['seconds'] for r in samples),
     'judging_seconds': sum(j['judging_seconds'] for j in judgments),
     'executions': dict(sum((Counter(j['executions']) for j in judgments), Counter())),
-    'note': 'Training-only reward batch, not a validation result or optimizer run. Full groups with reference/infrastructure failures are excluded. Constant-reward groups are retained and reported. Independent semantic audits remain separate.'}
+    'note': 'Training-only reward batch, not a validation result or optimizer run. Full groups with reference/infrastructure failures are excluded. Constant-reward groups are retained and reported. Independent semantic audits remain separate. Per-action judging seconds overlap when problem workers exceed one; judge_wall_seconds reports elapsed local judging.'}
 write_json(args.output/'summary.json', summary)
 write_json(args.output/'manifest.json', {'role': 'training_policy_reward_batch', 'git': start_git,
+    'execution_workers': args.workers, 'judge_script_sha256': judge_script_sha256,
     'rollout_manifest_sha256': sha256_file(args.rollouts/'manifest.json'),
     'samples_metadata_sha256': sha256_file(args.samples/'metadata.json'),
     'samples_sha256': complete['samples_sha256'], 'config': config, 'input_records_sha256': input_hashes,
