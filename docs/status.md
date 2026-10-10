@@ -81,6 +81,8 @@ The new 167_C finding exposed a lost exponent in the dataset statement (`ak` mea
 
 [Audited three-attempt SFT feedback result](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/np1ynsdo)
 
-The fourth SFT feedback inference completed all 85 requests; prediction SHA-256 `a2091d40da769e6517ba499a6a1fc02c11bbbab25ed27d8331d49ffdf07016c2` matches its completion record. Its result archive is being secured for local judging; no fourth-attempt discovery count is available yet.
+The fourth SFT feedback inference completed all 85 requests; prediction SHA-256 `a2091d40da769e6517ba499a6a1fc02c11bbbab25ed27d8331d49ffdf07016c2` matches its completion record. Its result archive is secured and hash-checked in `outputs/episodes-sft-repaired-feedback-v1/inference-003`; local judging is active toward `round-004`. No fourth-attempt discovery count is available yet.
 
 Expanded conventional-finding oracles pass 18 tests: exact reachable-XOR-weight DP agrees with explicit tiny bit arrangements; a lexicographic Hierholzer traversal agrees with exhaustive tiny Euler-walk search; literal train simulation now allows larger graphs within a three-million-operation bound, and direct digit-pair enumeration permits up to one million pairs. Several large wizard-game findings still exceed the current exhaustive oracle bound and remain unaudited. `scripts/summarize_generator_baseline.py` is prepared to verify completed trace coverage and separately account shared generator versus actual judge costs; full positive-path verification awaits completed judging.
+
+[Verified reasoning-prefix backup and recovery record](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/0y2hb4wd)
