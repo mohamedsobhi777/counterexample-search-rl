@@ -310,6 +310,7 @@ def table_flips(test):
     lines = test.splitlines(); n, m = map(int, lines[0].split()); rows = lines[1:]
     assert 1 <= n <= 20 and 1 <= m <= 100_000 and len(rows) == n
     assert all(len(row) == m and set(row) <= {'0', '1'} for row in rows)
+    if n == 1 or m == 1: return ['0']  # Flip each one-bit row/column independently.
     assert n+m <= 16 and n*m <= 64  # Enumerate every row/column flip subset.
     return [str(min(sum(int(rows[i][j]) ^ ((r >> i) & 1) ^ ((c >> j) & 1)
                         for i in range(n) for j in range(m))
@@ -411,9 +412,23 @@ def remembering_zero_cost(test):
     costs = [list(map(int,line.split())) for line in lines[1+n:]]
     assert all(len(s)==m and all('a' <= c <= 'z' for c in s) for s in strings)
     assert all(len(row)==m and all(0 <= c <= 10**6 for c in row) for row in costs)
-    assert all(any(sum(s[column]==strings[row][column] for s in strings)==1
-                   for column in range(m)) for row in range(n))
-    return ['0']
+    if all(any(sum(s[column]==strings[row][column] for s in strings)==1
+               for column in range(m)) for row in range(n)):
+        return ['0']
+    if m == 1:
+        # Each equal-letter group can retain at most one unchanged row.
+        # Keep its most expensive row; assign distinct new letters to others.
+        groups = {}
+        for word,row in zip(strings,costs): groups.setdefault(word,[]).append(row[0])
+        return [str(sum(sum(group)-max(group) for group in groups.values()))]
+    if len(set(strings)) == 1:
+        # Either every row changes somewhere (sum of row minima), or a row
+        # remains unchanged and all others must change a common column to
+        # make that remaining row unique there. Enumerate that column/row.
+        all_changed = sum(min(row) for row in costs)
+        leave_one = min(sum(row[c] for row in costs)-max(row[c] for row in costs) for c in range(m))
+        return [str(min(all_changed,leave_one))]
+    raise AssertionError('Outside independently certified string cases')
 
 
 ORACLES = {'544_E': remembering_zero_cost, '167_C': wizard_game, '938_B': prizes, '1129_A2': toy_train, '915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,

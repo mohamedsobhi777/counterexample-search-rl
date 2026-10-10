@@ -150,5 +150,12 @@ def test_large_bounded_toy_train_single_delivery():
 def test_remembering_zero_cost_certificate_and_constraints():
     assert oracles['remembering_zero_cost']('3 3\nabc\nada\nssa\n1 1 1\n1 1 1\n1 1 1\n') == ['0']
     assert oracles['remembering_zero_cost']('1 1\na\n1000000\n') == ['0']
-    with pytest.raises(AssertionError): oracles['remembering_zero_cost']('2 1\na\na\n1\n1\n')
+    assert oracles['remembering_zero_cost']('2 1\na\na\n1\n1\n') == ['1']
     with pytest.raises(AssertionError): oracles['remembering_zero_cost']('1 1\na\n-1\n')
+
+
+def test_remembering_identical_rows_and_single_column_certificates():
+    assert oracles['remembering_zero_cost']('3 3\naaa\naaa\naaa\n1 100 100\n100 1 100\n100 100 1\n') == ['3']
+    assert oracles['remembering_zero_cost']('4 1\na\na\nb\nb\n7\n3\n2\n5\n') == ['5']
+    assert oracles['remembering_zero_cost']('4 5\nabcde\nabcde\nabcde\nabcde\n1 1 1 1 1\n1 1 1 1 1\n1 1 1 1 1\n1 1 1 1 1\n') == ['3']
+    assert oracles['table_flips']('20 1\n'+'1\n'*20) == ['0']
