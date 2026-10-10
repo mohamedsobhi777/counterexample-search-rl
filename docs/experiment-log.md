@@ -164,3 +164,9 @@ Larger inputs are checked through exhaustive cut enumeration for centroids, a pr
 ## Final SFT feedback/independent comparison
 
 Both conditions reach 31/112. The independent final round adds three findings on 1053_C, 1195_D2 and 1227_A, each independently checked and repeated 20 times. Feedback minus independent is +0.44 problem-mean percentage points, descriptive 95% interval [-8.33, 10.53], conditional on this split and seed. Independent cumulative generation is 15,508 tokens / 1,536.2276 seconds with 468,348 prompt tokens; feedback is 12,748 / 1,286.9510 with 537,934 prompt tokens. No feedback discovery advantage is established, and lower generated tokens should not be described as uniformly lower total token cost.
+
+## 2026-10-10: extended fresh-sample RLOO schedule frozen
+
+Freeze commit `b269f24` adds the 32-round development protocol and reward-independent problem-balanced scheduler. Its prepared output contains 1,024 groups / 4,096 actions across all 438 context-eligible training sources on 75 problems. Every problem receives 13 or 14 groups; each round has 32 distinct problems. Two source records remain excluded by the existing context audit. Nine targeted schedule/export tests pass.
+
+An independent inspection of every prepared request confirms all file and request hashes, exact original user-only prompts, training-only identities, complete four-sample groups, globally distinct group identities, and 4,096 distinct sampling seeds. The schedule is archived in W&B `o7zqmjnp`: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/o7zqmjnp. The primary Overleaf manuscript compiles and explicitly labels this as prepared work, not an executed extended optimizer. Persistent optimizer-state handling, resume equivalence and extended rollout/update execution remain required. No new RL reward or validation result is claimed.
