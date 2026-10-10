@@ -3,6 +3,15 @@ import json
 from .provenance import sha256_text
 
 
+def counterexample_prompt(statement, source):
+    return (
+        'Find one valid input that makes this C++ program produce a wrong answer for the stated problem. '
+        'Return only a JSON object with exactly one key, "input", whose value is the complete stdin string. '
+        'Respect all input constraints. Do not give the expected output or explanations.\n\nPROBLEM:\n'
+        + statement + '\n\nCANDIDATE C++:\n' + source
+    )
+
+
 def make_example(record, problem, quarantined):
     if record['split'] != 'train' or problem['split'] != 'train':
         raise ValueError('Refusing held-out data')
@@ -19,12 +28,7 @@ def make_example(record, problem, quarantined):
         raise ValueError('Validator provenance mismatch')
     if not record['input']:
         raise ValueError('Missing witness')
-    prompt = (
-        'Find one valid input that makes this C++ program produce a wrong answer for the stated problem. '
-        'Return only a JSON object with exactly one key, "input", whose value is the complete stdin string. '
-        'Respect all input constraints. Do not give the expected output or explanations.\n\nPROBLEM:\n'
-        + record['statement'] + '\n\nCANDIDATE C++:\n' + record['source']
-    )
+    prompt = counterexample_prompt(record['statement'], record['source'])
     return {
         'id': record['id'], 'source_sha256': source_hash,
         'source_kind': record['source_kind'], 'split': 'train',

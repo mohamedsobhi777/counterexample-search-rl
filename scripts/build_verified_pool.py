@@ -7,6 +7,7 @@ Validation construction supports human sources only and preserves split labels.
 import argparse,collections,concurrent.futures,contextlib,dataclasses,json,random,shlex,time,subprocess
 from pathlib import Path
 from cexsearch.checking import check_outputs
+from cexsearch.generator_commands import parse_generator_command
 from cexsearch.provenance import git_state,sha256_file,sha256_text,write_json
 from cexsearch.sandbox import Sandbox
 
@@ -105,11 +106,10 @@ def build(meta):
   report['reference_hashes']=[h for h,_ in refs]
   commands=[]
   for line in r['generator_cmd'].splitlines():
-   if not line.strip():continue
-   parts=shlex.split(line)
-   if not parts or parts[0] not in ['./gen','gen'] or any(x in [';','|','||','&&','>','<','&'] for x in parts):
-    report['counts']['unsupported_generator_command']+=1;continue
-   commands.append(parts[1:])
+   command,status=parse_generator_command(line)
+   if status=='empty':continue
+   if status=='unsupported':report['counts']['unsupported_generator_command']+=1;continue
+   commands.append(command)
   # This initial construction pass uses up to eight published generator settings.
   random.Random(20261010).shuffle(commands);commands=commands[:8]
   generated=generator.run_many(['']*len(commands),args=commands,output_limit=262144)
