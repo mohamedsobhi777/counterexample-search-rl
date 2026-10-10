@@ -19,7 +19,7 @@ All discovery counts below use the same 112 screened candidates on 19 problems. 
 | Untrained / feedback | 4 of 4 | 18 | 11,983 | 606.9 |
 | Untrained / independent | 4 of 4 | 11 | 12,766 | 647.9 |
 | Repaired SFT / feedback | 3 of 4 | 27 | 9,613 | 968.6 |
-| Repaired SFT / independent | 2 of 4 | 22 | 8,370 | 818.4 |
+| Repaired SFT / independent | 3 of 4 | 28 | 12,878 | 1,272.8 |
 | One-step RLOO | 1 | 18 | 5,709 | 550.5 |
 | One-step successful NLL | 1 | 16 | 4,428 | 430.8 |
 | Matched human-source SFT | 1 | 10 | 2,641 | 263.5 |
@@ -45,8 +45,8 @@ RLOO completed one full-batch on-policy AdamW step at learning rate 1e-6, sequen
 
 ## Active jobs and next actions
 
-1. The reasoning VM `icips-controls-v1` is authoritatively gone: Colab pruned its stale session, and the live session list no longer contains it. Five complete saved predictions pass full token/request/configuration verification, explicitly marked incomplete in `reports/reasoning-prefix-recovery-v1.json`. Preserve 36,523 generated tokens and 1,798.163 measured seconds; four rows are capped without final boundaries. Unrecovered later computation has unknown cost. No discovery result exists. Implement the separately hashed recovery path described in `docs/reasoning-recovery-v1.md`, retaining all five rows and the original 112-request protocol, before provisioning/resuming.
-2. Owned `icips-source-study-v1` A100 has completed repaired-SFT feedback attempt four (`sft-repaired-feedback-round-003`, 85 requests). Feedback attempt three is complete and audited at 27/112; five new cases pass independent oracles and 20 repeats. Independent attempt-three inference is complete (90 predictions, SHA-256 `ddbd37b71923cadf1a39f5d2c93c4f8ee6dfbf8933bc0c503b8ec9c33fca0ff0`), archived locally in `outputs/episodes-sft-repaired-independent-v1/inference-002`, and local judging is active toward `round-003`. Finish its next-round preparation after judging. The original repaired-SFT adapter remains verified at `/content/initial-adapter`.
+1. The original reasoning VM was removed by Colab. Five saved rows pass exact token/config verification. Recovery is now launched on `icips-reasoning-recovery-v1` with the frozen amendment `configs/reasoning-recovery-v1.json`, preserving those bytes and skipping completed requests. The replacement runner checks identical GPU model, Torch, and effective generation configuration before continuing. Launch/runtime validation is being observed; no full reasoning result exists. The original five rows cost 36,523 tokens and 1,798.163 measured seconds; unrecovered later work has unknown cost. Full verification must pass `--recovery-manifest configs/reasoning-recovery-v1.json` and check all recovery artifacts before judging.
+2. Owned `icips-source-study-v1` A100 runs repaired-SFT independent attempt four (`sft-repaired-independent-round-003`, 84 requests). Both third-attempt conditions are complete and audited: feedback 27/112, independent 28/112; feedback-minus-independent problem-mean difference -0.44 points, descriptive interval [-6.14, 5.26]. Fourth feedback inference is secured and local judging runs toward `outputs/episodes-sft-repaired-feedback-v1/round-004`. Complete both fourth endpoints and audits before the final comparison.
 3. Both untrained four-attempt conditions and the matched source first-attempt comparison are finished and audited. Preserve all original prefix reports.
 4. Add explicit full-token/target-token source controls, model-generated sources, and repeated seeds. The full-human development SFT is not a matched source condition.
 5. Freeze and run extended RL with fresh on-policy samples, preserved optimizer state where applicable, and a documented successful-trajectory control. Do not reuse the one-step batch as fresh on-policy data. Complete reasoning and larger-budget controls alongside training.
@@ -86,3 +86,7 @@ The fourth SFT feedback inference completed all 85 requests; prediction SHA-256 
 Expanded conventional-finding oracles pass 18 tests: exact reachable-XOR-weight DP agrees with explicit tiny bit arrangements; a lexicographic Hierholzer traversal agrees with exhaustive tiny Euler-walk search; literal train simulation now allows larger graphs within a three-million-operation bound, and direct digit-pair enumeration permits up to one million pairs. Several large wizard-game findings still exceed the current exhaustive oracle bound and remain unaudited. `scripts/summarize_generator_baseline.py` is prepared to verify completed trace coverage and separately account shared generator versus actual judge costs; full positive-path verification awaits completed judging.
 
 [Verified reasoning-prefix backup and recovery record](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/0y2hb4wd)
+
+Recovery artifacts passed an end-to-end prefix integrity check, explicitly marked incomplete; modified saved bytes, runner, amendment, and GPU metadata were rejected. Report `reports/reasoning-recovery-artifact-check-v1.json` is an artifact test, not evidence of completed replacement-GPU inference. The full-run verifier now requires the exact frozen amendment for any resumed result.
+
+[Audited three-attempt paired SFT comparison](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/o3q99ce1)

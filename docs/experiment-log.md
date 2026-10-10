@@ -136,3 +136,10 @@ SFT feedback attempt three reaches 27/112, adding five independently checked fin
 Added bounded exact XOR-weight DP and Euler traversal checks, cross-checked against exhaustive small cases; enlarged literal train/digit-pair audit bounds. All 18 oracle tests pass. A completed-trace summarizer now checks candidate coverage, stop rules, input identity, outcome flags, and four-/32-slot arithmetic, while separating actual shared generator work from hypothetical unshared costs. Its full-run positive verification remains pending.
 
 Colab authoritatively removed the reasoning VM after earlier observation failures. The five saved complete rows pass exact prefix verification; a reversed-prefix negative check fails as required. They contain 36,523 generated tokens, four capped/answerless rows, and 1,798.163 measured seconds. No outcomes are discarded. Later unrecovered computation has unknown cost. Recovery requirements are recorded in `docs/reasoning-recovery-v1.md`; replacement execution has not started.
+
+
+## Three-attempt paired SFT comparison and recovery launch
+
+Independent SFT reaches 28/112 after three attempts; six new positives each pass bounded independent checks and 20 repeat wrong answers. Feedback remains 27/112. The paired whole-problem bootstrap gives feedback minus independent -0.44 points [-6.14, 5.26], with generated token totals 9,613/12,878 and times 968.5587/1,272.8208 seconds. No feedback advantage is established. Independent attempt four launches with 84 requests; feedback attempt four is already in local judging.
+
+The reasoning recovery amendment and runner were frozen at commit 66e8b38 before GPU launch. Real saved artifacts pass full tokenizer/prefix verification in recovery form; altered prefix bytes, runner bytes, amendment, or GPU metadata are rejected. The replacement A100 has been allocated and the original 112-request bundle transferred. Runtime equivalence checks and the next completed prediction are still being observed. Completed original actions must not be resampled; unpreserved work cost remains explicitly unknown.
