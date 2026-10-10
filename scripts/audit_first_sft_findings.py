@@ -73,13 +73,38 @@ def segments(test):
     return answers
 
 
+def lexicographic_euler_walk(n):
+    # Hierholzer traversal consumes outgoing edges in label order, and splices
+    # exhausted walks in reverse finishing order. This yields the least Euler
+    # walk from vertex 1, without using the task-specific sequence formula.
+    assert 2 <= n <= 100
+    next_neighbor = [1]*(n+1); stack = [1]; finished = []
+    while stack:
+        node = stack[-1]
+        if next_neighbor[node] == node: next_neighbor[node] += 1
+        if next_neighbor[node] > n:
+            finished.append(stack.pop())
+        else:
+            target = next_neighbor[node]; next_neighbor[node] += 1
+            stack.append(target)
+    path = finished[::-1]
+    assert len(path) == n*(n-1)+1 and path[0] == path[-1] == 1
+    assert len(set(zip(path,path[1:]))) == n*(n-1)
+    return path
+
+
 def cycles(test):
     lines = test.splitlines(); t = int(lines[0]); assert 1 <= t <= 100 and len(lines) == t+1
     answers = []; total_n = total_length = 0
     for line in lines[1:]:
         n, l, r = map(int, line.split()); total_n += n; total_length += r-l+1
         assert 2 <= n <= 100_000 and 1 <= l <= r <= n*(n-1)+1 and r-l+1 <= 100_000
-        assert n <= 4  # Exhaustive lexicographic DFS, independent of the formula.
+        assert n <= 100  # Bound complete graph materialization.
+        if n > 4:
+            path = lexicographic_euler_walk(n)
+            answers.extend(map(str,path[l-1:r]))
+            continue
+        # Exhaustive lexicographic DFS remains the tiny-graph cross-check.
         path = [1]; used = set()
         def visit():
             if len(used) == n*(n-1): return path[-1] == 1
@@ -277,7 +302,7 @@ def shuffle_digits(x, y):
 def submarine(test):
     values = list(map(int, test.split())); n = values[0]; a = values[1:]
     assert 1 <= n <= 100_000 and len(a) == n and all(1 <= x <= 10**9 for x in a)
-    assert n <= 100  # Directly enumerate every ordered pair.
+    assert n <= 1000  # At most one million directly enumerated ordered pairs.
     return [str(sum(shuffle_digits(x, y) for x in a for y in a) % 998_244_353)]
 
 
@@ -315,9 +340,9 @@ def toy_train(test):
     # second. Skipping a load cannot help: capacity is infinite, deliveries are
     # free, and the path/speed are fixed. This bounded simulator uses no contest
     # formula or reference implementation.
-    assert n <= 60 and m <= 12
+    assert n <= 1000 and m <= 12
     permutations = math.prod(math.factorial(len(v)) for v in waiting.values())
-    assert n*n*(m+1)*permutations <= 1_000_000
+    assert n*n*(m+1)*permutations <= 3_000_000
     origins = sorted(waiting)
     schedules = list(itertools.product(*(sorted(set(itertools.permutations(waiting[a]))) for a in origins)))
     answers = []

@@ -130,3 +130,18 @@ def test_bit_weight_dp_matches_explicit_arrangements_exhaustively():
             assert [str(oracles['bit_count_dp'](counts))] == oracles['bit_rearrangements'](test)
     assert oracles['bit_count_dp']([60,60,60]) == 3
     assert oracles['bit_rearrangements']('5\n1 1000000000000000000 1 1000000000000000000 1\n') == ['2']
+
+
+def test_euler_walk_matches_exhaustive_lexicographic_search():
+    for n in range(2,5):
+        length=n*(n-1)+1
+        assert list(map(str,oracles['lexicographic_euler_walk'](n))) == oracles['cycles'](f'1\n{n} 1 {length}\n')
+    path=oracles['lexicographic_euler_walk'](38)
+    assert set(zip(path,path[1:])) == {(a,b) for a in range(1,39) for b in range(1,39) if a!=b}
+    assert oracles['cycles']('1\n38 948 963\n') == list(map(str,path[947:963]))
+
+
+def test_large_bounded_toy_train_single_delivery():
+    result=oracles['toy_train']('1000 1\n324 833\n')
+    assert len(result)==1000
+    assert [result[i] for i in [0,323,324,999]] == ['832','509','1508','833']
