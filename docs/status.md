@@ -96,3 +96,5 @@ A read-only periodic backup observer runs locally with output `outputs/episodes-
 The latest audit suite passes 20 tests, including exact one-column and identical-string certificates and one-dimensional bit-table certificates. These certify only their stated cases; they are not full replacement problem oracles.
 
 [Audited four-attempt SFT feedback](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/0gnl29od)
+
+[Provisional conventional-baseline counts and complete raw artifacts](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/x2hb04j2). The earlier run `ykcyq3j2` failed artifact creation because report/config basenames collided; its logged metrics are retained, but it has no research artifact. The logger now assigns distinct names only to colliding basenames and records original paths.
