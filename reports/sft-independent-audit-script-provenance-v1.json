@@ -1,0 +1,9 @@
+{
+  "role": "audit_script_provenance",
+  "audit_report": "reports/episodes-sft-repaired-independent-round-001-findings-audit.json",
+  "audit_report_sha256": "38855db612831fd792e46fbfbec1570fef78a956fb49413cf4b0c799decabdab",
+  "auditor_sha256": "29d17b142265ae1fa1dc350181c92f32a9308dee57e13784f9ba72a17fc78aa8",
+  "exact_snapshot_recovered": true,
+  "snapshot": "outputs/audit-script-snapshots/29d17b142265ae1fa1dc350181c92f32a9308dee57e13784f9ba72a17fc78aa8.py",
+  "derivation": "Reconstructed the exact intermediate auditor by removing only the subsequently added prizes oracle and its dispatch entry. SHA-256 exactly matches the original audit report. No findings were rerun or changed."
+}

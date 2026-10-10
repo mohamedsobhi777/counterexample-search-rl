@@ -109,3 +109,9 @@ Committed the reasoning baseline protocol and implementation before preparing it
 ## 2026-10-10: third untrained feedback attempt audited
 
 The third attempt adds four discoveries (1107_D, 1227_A, 709_E, 938_B), all independently audited and repeated 20 times. Cumulative discovery is 15/112, with 9,156 generated tokens, 421,113 prompt tokens, and 460.5511 generation seconds. Ninety-seven candidates remain for attempt four. The matched independent third attempt is still being judged; no new paired feedback-effect claim follows yet. Reports and raw inference are logged to W&B run r8c1xu93.
+
+## 2026-10-10: three-attempt untrained comparison
+
+Independent sampling adds one verified 1195_D2 failure for cumulative 7/112; its new finding passes the independent oracle and 20 repeats. Cumulative independent costs are 9,624 generated tokens, 387,804 prompt tokens, and 488.5425 seconds. Feedback has 15/112 at the same attempt prefix; equal-weight problem-mean difference +7.02 percentage points, descriptive paired-bootstrap interval [1.75, 13.16]. These prefix comparisons are exploratory and correlated, not confirmatory significance tests. The fourth feedback attempt is secured locally and being judged; fourth independent inference is active.
+
+Preserved the exact intermediate auditor used for the SFT independent second-attempt findings: reconstructed bytes match the original recorded SHA-256 `29d17b142265ae1fa1dc350181c92f32a9308dee57e13784f9ba72a17fc78aa8` after removing only the subsequently added prize-assignment oracle. The immutable snapshot and derivation report are archived in W&B run h2fr1cw1. No finding was rerun or changed.
