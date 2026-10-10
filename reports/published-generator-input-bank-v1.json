@@ -1,0 +1,92 @@
+{
+  "by_problem": {
+    "1030_E": {
+      "unique_usable_outputs": 15,
+      "usable": 17
+    },
+    "1053_C": {
+      "unique_usable_outputs": 4,
+      "usable": 4
+    },
+    "1107_D": {
+      "unique_usable_outputs": 15,
+      "usable": 15
+    },
+    "1129_A2": {
+      "unique_usable_outputs": 16,
+      "usable": 19
+    },
+    "1195_D2": {
+      "unique_usable_outputs": 16,
+      "usable": 17
+    },
+    "1227_A": {
+      "unique_usable_outputs": 6,
+      "usable": 6
+    },
+    "1334_D": {
+      "unique_usable_outputs": 24,
+      "usable": 32
+    },
+    "167_C": {
+      "unique_usable_outputs": 22,
+      "usable": 22
+    },
+    "331_E2": {
+      "unique_usable_outputs": 20,
+      "usable": 20
+    },
+    "379_A": {
+      "unique_usable_outputs": 16,
+      "usable": 32
+    },
+    "39_H": {
+      "unique_usable_outputs": 9,
+      "usable": 32
+    },
+    "425_D": {
+      "unique_usable_outputs": 13,
+      "usable": 13
+    },
+    "544_E": {
+      "unique_usable_outputs": 31,
+      "usable": 32
+    },
+    "662_C": {
+      "unique_usable_outputs": 5,
+      "usable": 8
+    },
+    "709_E": {
+      "unique_usable_outputs": 19,
+      "usable": 22
+    },
+    "820_A": {
+      "unique_usable_outputs": 28,
+      "usable": 32
+    },
+    "915_A": {
+      "unique_usable_outputs": 29,
+      "usable": 32
+    },
+    "938_B": {
+      "unique_usable_outputs": 16,
+      "usable": 17
+    },
+    "990_E": {
+      "unique_usable_outputs": 28,
+      "usable": 28
+    }
+  },
+  "complete_sha256": "d022d4c5b92c110b0205bbdc225092d867ffc66d6e929a6ba5bc34fa4115a119",
+  "generator_seconds": 30.326070758048445,
+  "manifest_sha256": "e5902a8581a35c329007a28f18e4f4f58ff398031bfa706b71b5891a1d18984d",
+  "note": "Input generation only: usable means normal generator exit and byte limit, not validator acceptance or discovered bug. Duplicate, failed and oversized proposals consume slots. Generator source access and construction selection bias remain limitations.",
+  "problems": 19,
+  "proposals": 608,
+  "role": "published_generator_input_bank_summary",
+  "status_counts": {
+    "ok": 400,
+    "output_limit": 208
+  },
+  "usable_before_validation": 400
+}
