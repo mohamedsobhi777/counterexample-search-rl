@@ -1,0 +1,93 @@
+{
+  "by_problem": {
+    "1030_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1053_C": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1107_D": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1129_A2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1195_D2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1227_A": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1334_D": {
+      "eligible": 6,
+      "found": 1
+    },
+    "167_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "331_E2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "379_A": {
+      "eligible": 6,
+      "found": 2
+    },
+    "39_H": {
+      "eligible": 6,
+      "found": 1
+    },
+    "425_D": {
+      "eligible": 6,
+      "found": 1
+    },
+    "544_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "662_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "709_E": {
+      "eligible": 6,
+      "found": 1
+    },
+    "820_A": {
+      "eligible": 6,
+      "found": 1
+    },
+    "915_A": {
+      "eligible": 4,
+      "found": 0
+    },
+    "938_B": {
+      "eligible": 6,
+      "found": 0
+    },
+    "990_E": {
+      "eligible": 6,
+      "found": 1
+    }
+  },
+  "eligible": 112,
+  "excluded_by_stability": 2,
+  "found": 11,
+  "full_run_generated_tokens": 9906,
+  "generated_tokens_eligible": 9878,
+  "generation_seconds_eligible": 1001.4250007810001,
+  "initial_eligible": 114,
+  "judging_summary_sha256": "97a147a7caecc4b2b68b390d375fc030a2daa8891116457783b4c1c4532e633f",
+  "note": "Apply this identical source-based screen to every model. Repeated execution does not prove determinism or input validity. This is development validation, not final-test evaluation.",
+  "problem_mean_discovery": 0.09649122807017543,
+  "public_input_token_matches": 2,
+  "role": "validation_stability_filtered_evaluation",
+  "stability_summary_sha256": "11ec42f57b3745c27b9e4f7b50150c6ed4b3bd5a7cf25d08c42fa1d505a353f4"
+}
