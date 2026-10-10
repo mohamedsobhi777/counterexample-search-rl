@@ -25,12 +25,14 @@ Training-only RL preparation: `outputs/rl-rollouts-smoke-v1` contains 128 reques
 
 ## Next work
 
-1. Validate the repaired checkpoint against the untrained model using `outputs/validation-inference-repaired-v1`. Pass `--statement-repairs configs/statement-repairs-v1.json` and the inference manifest to judging. Keep all initial results separate.
+1. Complete the repaired-checkpoint multi-attempt feedback and independent-sampling controls. First-attempt judging and audits are complete. Preserve the fixed statements, prompts, manifests, and all initial results.
 2. Complete reasoning-enabled, independent-sampling, and iterative-feedback controls; then SFT/RL with matched successful-trajectory controls. Several training targets exceed the current 2,048-token action cap: seven human and ten mutation examples in the full screened exports. See `reports/training-action-budget-audit-v1.json`; evaluate larger caps without truncating inputs.
 3. Controlled source study: exported sets are `outputs/sft-matched-human-v1` and `outputs/sft-matched-mutation-v1`, 221 examples each. Add model-generated sources, explicit full-token/target-token budget controls, repeated seeds, and uncertainty analysis. The full-human SFT development result is not a source-transfer result.
 4. Expand the benchmark, audit remaining statement/validator semantics, freeze final evaluation decisions, evaluate final test, prepare reproducibility release and public demo. A second paper requires an independent contribution.
 
 ## Evidence links
+
+- Audited second untrained feedback attempt: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/cv7vh2qs
 
 - Audited repaired-checkpoint first-attempt comparison: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/3mguq4l3
 
