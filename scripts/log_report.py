@@ -1,5 +1,6 @@
 """Log measured JSON reports and provenance to a private W&B project."""
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import wandb
@@ -13,6 +14,13 @@ parser.add_argument('--report',type=Path,required=True)
 parser.add_argument('--artifact-file',type=Path,action='append',default=[])
 parser.add_argument('--history-file',type=Path,help='Optional Trainer log history to plot by optimizer step')
 args=parser.parse_args()
+artifact_paths=[args.report,*args.artifact_file,*([args.history_file] if args.history_file else [])]
+for path in artifact_paths:
+    if not path.is_file():raise ValueError('Missing artifact file: '+str(path))
+basename_counts=Counter(path.name for path in artifact_paths)
+artifact_files={f'{index:03d}-{path.name}' if basename_counts[path.name]>1 else path.name:path
+                for index,path in enumerate(artifact_paths)}
+if len(artifact_files)!=len(artifact_paths):raise ValueError('Artifact naming collision')
 api=wandb.Api()
 # W&B 0.30 public create_project does not expose access; use the installed
 # generated schema to explicitly establish private visibility before uploading.
@@ -42,8 +50,8 @@ with wandb.init(entity='mohamedsobhi777',project=args.project,name=args.name,
         for step,values in sorted(by_step.items()):run.log(values,step=step)
         run.summary.update({'history_records':len(history),'history_steps':len(by_step)})
     run.summary.update({'role':report.get('role','research-report'),'report_file':args.report.name})
-    artifact=wandb.Artifact(args.name,type='research-report',metadata={'role':report.get('role','research-report')})
-    for path in [args.report,*args.artifact_file,*([args.history_file] if args.history_file else [])]:
-        artifact.add_file(str(path),name=path.name)
+    artifact=wandb.Artifact(args.name,type='research-report',metadata={'role':report.get('role','research-report'),'source_paths':{name:str(path) for name,path in artifact_files.items()}})
+    for name,path in artifact_files.items():
+        artifact.add_file(str(path),name=name)
     run.log_artifact(artifact)
     print('RUN_URL='+run.url,flush=True)
