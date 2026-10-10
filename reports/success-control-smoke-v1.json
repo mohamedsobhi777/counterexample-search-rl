@@ -1,0 +1,76 @@
+{
+  "adapter_parameter_delta_l2": 0.0057134243996183375,
+  "completion": {
+    "adapter_sha256": "6c257156d283c5cf4956407335637cafb0d59a287926b96a936d439b04db8c5b",
+    "optimizer_sha256": "2b0740dd7108c6557f5a4306fba8a9ea4614d96da5d3a5e74c70efef3caf2e22",
+    "optimizer_steps": 1,
+    "pre_update_log_probabilities_sha256": "ff5d96f3b4fac69b7562906fc35994258fb6107af9d0d2b4527750609d99fc69",
+    "report_sha256": "e5fc6f4e1229e381a771cee9afc56cefd9af1af53e2277fff663a9b3cd2a89fd"
+  },
+  "config": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "dropout_during_update": false,
+    "epsilon": 1e-08,
+    "initial_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "kl_beta": 0.0,
+    "learning_rate": 1e-06,
+    "max_grad_norm": 1.0,
+    "note": "One sequence-summed completion NLL update averaged over all eligible successful trajectories from the same rollout batch. Same initial adapter, optimizer, learning rate and step count as the RLOO smoke check. Equal rollout compute and updates, not equal optimizer tokens. No per-sequence length normalization. Fresh evaluation remains required.",
+    "objective": "successful_sequence_nll",
+    "optimizer": "AdamW",
+    "optimizer_steps": 1,
+    "reward_standardization": false,
+    "role": "successful_trajectory_single_update_protocol",
+    "seed": 20261011,
+    "sequence_length_normalization": false,
+    "weight_decay": 0.0
+  },
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "gradient_norm_before_clipping": 30.231914520263672,
+  "gradient_sequences": 39,
+  "initial_adapter_config_sha256": "10aec82edeb43b3758191f73ae7d7624a1594fde30672506e0dd92ff5c19deaa",
+  "initial_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+  "local_verification": {
+    "adapter_parameter_delta_l2": 0.0057134244610178115,
+    "all_completion_hashes_match": true,
+    "changed_adapter_tensors": 504,
+    "finite_adapter_tensors": 504,
+    "finite_nonpositive_log_probabilities": true,
+    "independently_reconstructed_loss": 35.69336572198166,
+    "pre_update_log_probability_coverage": 39,
+    "reference_compared_tokens": 1645,
+    "reference_logp_max_abs_difference": 0.0,
+    "reference_logps_sha256": "549dd34ed533b464c12d2fda486da4278bbf18026feea30fec272a3dfa9f563b",
+    "reference_logps_within_1e_4": true,
+    "verification_script_sha256": "6471e17f677d51b8719e0eef271d726b6e16f61b7f0f331b59d4b76b455ceda3"
+  },
+  "note": "One training-only update under the recorded objective. Matched starting weights, rollout batch and step count do not imply matched optimizer tokens. Fresh evaluation is required; no validation improvement is established.",
+  "optimizer_steps": 1,
+  "packages": {
+    "accelerate": "1.10.1",
+    "peft": "0.17.1",
+    "transformers": "4.57.1"
+  },
+  "peak_allocated_bytes": 10093492224,
+  "pre_update_surrogate_loss": 35.69336622580886,
+  "request_manifest_sha256": "b7f979d89f8ad2a3715f47d0548443db536486fe3dc6793e9db90f9e71d19d5a",
+  "role": "successful_trajectory_single_update_result",
+  "seconds": 34.23995559900004,
+  "selection": {
+    "eligible_completion_tokens": 7895,
+    "eligible_sequences": 128,
+    "group_categories": {
+      "all_one": 2,
+      "all_zero": 10,
+      "mixed": 20
+    },
+    "groups": 32,
+    "successful_completion_tokens": 1645,
+    "successful_sequences": 39
+  },
+  "sequence_denominator": 39,
+  "torch": "2.11.0+cu130"
+}
