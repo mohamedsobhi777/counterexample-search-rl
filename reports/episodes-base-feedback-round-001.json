@@ -1,0 +1,102 @@
+{
+  "active": 101,
+  "by_problem": {
+    "1030_E": {
+      "eligible": 6,
+      "found": 2
+    },
+    "1053_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1107_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1129_A2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1195_D2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1227_A": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1334_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "167_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "331_E2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "379_A": {
+      "eligible": 6,
+      "found": 3
+    },
+    "39_H": {
+      "eligible": 6,
+      "found": 3
+    },
+    "425_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "544_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "662_C": {
+      "eligible": 6,
+      "found": 1
+    },
+    "709_E": {
+      "eligible": 6,
+      "found": 1
+    },
+    "820_A": {
+      "eligible": 6,
+      "found": 1
+    },
+    "915_A": {
+      "eligible": 4,
+      "found": 0
+    },
+    "938_B": {
+      "eligible": 6,
+      "found": 0
+    },
+    "990_E": {
+      "eligible": 6,
+      "found": 0
+    }
+  },
+  "eligible": 112,
+  "executions": {
+    "candidate_runs": 209,
+    "checker_runs": 418,
+    "reference_runs": 418,
+    "validator_runs": 219
+  },
+  "found": 11,
+  "generated_tokens": 6286,
+  "generation_seconds": 317.83838172499964,
+  "note": "Cumulative development evaluation, conditional on construction and stability screening. Oracle failures earn no discovery credit. Independent semantic and repeat audits remain required for positive findings.",
+  "prompt_tokens": 273703,
+  "role": "validation_episode_progress",
+  "rounds_completed": 2,
+  "status_counts": {
+    "accepted": 198,
+    "invalid_input": 10,
+    "wrong_answer": 11
+  },
+  "round_manifest_sha256": "70f72db08b17e653882fac564ba114726a1535495222e9a87e402c9d64b13a08",
+  "judgments_sha256": "70cc31d6e3c65bf5af0ac6f5e03068dd35b38132a473e4c0df0bb214683a3095"
+}

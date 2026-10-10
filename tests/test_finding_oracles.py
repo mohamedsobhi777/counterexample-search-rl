@@ -23,6 +23,15 @@ def test_digit_shuffle_order_lengths_and_modulus():
     with pytest.raises(AssertionError): oracles['submarine']('1\n1000000001\n')
 
 
+def test_exhaustive_table_flips():
+    assert oracles['table_flips']('3 4\n0110\n1010\n0111\n') == ['2']
+    assert oracles['table_flips']('3 4\n0100\n1111\n0000\n') == ['1']
+    assert oracles['table_flips']('2 2\n00\n01\n') == ['1']
+    assert oracles['table_flips']('2 2\n01\n10\n') == ['0']
+    assert oracles['table_flips']('1 4\n1011\n') == ['0']
+    with pytest.raises(AssertionError): oracles['table_flips']('1 3\n012\n')
+
+
 def test_compression_checks_bits_within_each_hex_digit():
     assert oracles['compression']('4\n1\n1\n1\n1\n') == ['1']
     assert oracles['compression']('4\nF\nF\nF\nF\n') == ['4']

@@ -1,0 +1,19 @@
+{
+  "role": "policy_sampling_configuration_diagnostic",
+  "before": {
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "after": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "repetition_penalty": 1.0,
+    "do_sample": true
+  },
+  "cause": "Default-valued GenerationConfig fields inherit model defaults unless use_model_defaults=False.",
+  "quarantined_run": "smoke-v1"
+}

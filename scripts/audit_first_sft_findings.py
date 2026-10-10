@@ -258,7 +258,18 @@ def submarine(test):
     return [str(sum(shuffle_digits(x, y) for x in a for y in a) % 998_244_353)]
 
 
+def table_flips(test):
+    lines = test.splitlines(); n, m = map(int, lines[0].split()); rows = lines[1:]
+    assert 1 <= n <= 20 and 1 <= m <= 100_000 and len(rows) == n
+    assert all(len(row) == m and set(row) <= {'0', '1'} for row in rows)
+    assert n+m <= 16 and n*m <= 64  # Enumerate every row/column flip subset.
+    return [str(min(sum(int(rows[i][j]) ^ ((r >> i) & 1) ^ ((c >> j) & 1)
+                        for i in range(n) for j in range(m))
+                    for r in range(1 << n) for c in range(1 << m)))]
+
+
 ORACLES = {'1030_E': bit_rearrangements, '1195_D2': submarine,
+           '662_C': table_flips,
            '1053_C': boxes, '1107_D': compression, '1227_A': segments,
            '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares,
            '709_E': centroids, '820_A': reading, '990_E': lamps}
