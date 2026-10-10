@@ -14,6 +14,7 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--round', type=Path, required=True)
 p.add_argument('--result', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
+p.add_argument('--recovery-manifest', type=Path, help='Required frozen amendment for resumed inference')
 p.add_argument('--prefix', action='store_true', help='Verify an incomplete saved prefix only; never marks inference complete')
 args = p.parse_args()
 if args.output.exists(): raise ValueError('Refusing to overwrite verification')
@@ -41,6 +42,12 @@ if effective['do_sample'] is not True or effective['repetition_penalty'] != 1. o
 if complete['predictions_sha256'] != sha256_file(args.result/'predictions.jsonl'):
     raise ValueError('Prediction file changed')
 rows = [json.loads(line) for line in (args.result/'predictions.jsonl').read_text().splitlines()]
+if ('recovery' in metadata) != (args.recovery_manifest is not None):
+    raise ValueError('Resumed inference requires its explicit frozen amendment')
+recovery = None
+if args.recovery_manifest:
+    from cexsearch.reasoning_recovery import verify_recovery
+    recovery = verify_recovery(args.result,metadata,rows,args.recovery_manifest,sha256_file(args.round/'manifest.json'))
 requests = {(e.problem_id,e.source_sha256):e.request() for e in episodes}
 if args.prefix:
     if not 0 < len(rows) < len(requests): raise ValueError('Expected a nonempty incomplete prefix')
@@ -81,7 +88,7 @@ for row in rows:
     elif row['truncated'] != (len(row['generated_ids']) == request['max_new_tokens']):
         raise ValueError('Generation cap accounting differs')
 report = dict(role='reasoning_prefix_verification' if args.prefix else 'reasoning_inference_verification',
-    complete=not args.prefix, expected_examples=len(requests), examples=len(rows),
+    complete=not args.prefix, expected_examples=len(requests), examples=len(rows), recovery=recovery,
     predictions_sha256=complete['predictions_sha256'], round_manifest_sha256=sha256_file(args.round/'manifest.json'),
     verification_script_sha256=sha256_file(Path(__file__)), all_token_boundaries_and_answers_match=True,
     missing_boundaries=sum(r['answer_start'] is None for r in rows if r['status']=='generated'),

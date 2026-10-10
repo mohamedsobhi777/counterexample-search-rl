@@ -1,0 +1,14 @@
+{
+  "original_metadata_sha256": "485ee39cc104c60920490b355d1f7ff099e80c01d7840306404d5782d8be2b59",
+  "original_runner_sha256": "356c6131b21b277104728f26e117bcf366f7f59c2309d1c91b6434d8aef4ef1a",
+  "policy": "Preserve exact prefix bytes, skip five completed requests, keep all original request settings; require equal GPU model, Torch and effective generation config.",
+  "prefix_examples": 5,
+  "prefix_sha256": "142d2b1d091deef4f12d5bd894ee4c9985739b4232f0287905e755a8b337f2cc",
+  "prefix_verification_sha256": "13686e6d361e3cc44b41e83d9dbfad0a8dff718320c0c7341a66c43edd45ae0e",
+  "previous_session": "icips-controls-v1",
+  "recovery_runner_sha256": "2d9f5d17091de8ab91b8098efa007d66dacbad9f803950d8f2d264f91dc302cd",
+  "replacement_session": "icips-reasoning-recovery-v1",
+  "role": "reasoning_recovery_amendment",
+  "round_manifest_sha256": "3225d2113a38994dbec60abc1f11e4768e357865315e0f182c016b32a07865c3",
+  "unpreserved_computation_cost": "unknown"
+}

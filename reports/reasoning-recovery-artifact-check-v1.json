@@ -1,0 +1,32 @@
+{
+  "all_token_boundaries_and_answers_match": true,
+  "answer_tokens": 12,
+  "capped_outputs": 4,
+  "complete": false,
+  "empty_final_answers": 4,
+  "examples": 5,
+  "expected_examples": 112,
+  "generated_tokens": 36523,
+  "generation_seconds": 1798.1629952759986,
+  "missing_boundaries": 4,
+  "note": "Inference integrity only. Local program judging and independent positive-finding audits remain required. All reasoning and final-answer tokens are charged.",
+  "predictions_sha256": "142d2b1d091deef4f12d5bd894ee4c9985739b4232f0287905e755a8b337f2cc",
+  "prompt_tokens": 6020,
+  "reasoning_tokens_including_boundary": 36511,
+  "recovery": {
+    "amendment_sha256": "f9d89cd33401553a03f7e67d2e605bd3bd18f20ffc0cbfef92b14fc1e1cfc0e1",
+    "executable_runner_sha256": "2d9f5d17091de8ab91b8098efa007d66dacbad9f803950d8f2d264f91dc302cd",
+    "original_metadata_sha256": "485ee39cc104c60920490b355d1f7ff099e80c01d7840306404d5782d8be2b59",
+    "prefix_examples": 5,
+    "prefix_sha256": "142d2b1d091deef4f12d5bd894ee4c9985739b4232f0287905e755a8b337f2cc",
+    "previous_session": "icips-controls-v1",
+    "replacement_session": "icips-reasoning-recovery-v1",
+    "unrecovered_work_cost": "unknown"
+  },
+  "role": "reasoning_prefix_verification",
+  "round_manifest_sha256": "3225d2113a38994dbec60abc1f11e4768e357865315e0f182c016b32a07865c3",
+  "status_counts": {
+    "generated": 5
+  },
+  "verification_script_sha256": "9fee58977b9a6ae4f9604f4c9c4a4e6e993e9cede20043bebb00d704703996b1"
+}
