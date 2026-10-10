@@ -1,0 +1,17 @@
+{
+  "all_on_reachable": false,
+  "construction_status": "Already excluded for reference disagreement in the initial validation pass. This probe independently establishes a missing semantic check; it does not identify the exact disagreement input.",
+  "finding": "Validator accepts an input violating the explicit guarantee that all lamps can be made simultaneously on. The sole subset flips both lamps; neither possible parity yields 11.",
+  "input": "2 1\n01\n2\n1 2\n",
+  "other_static_issue": "Validator adds total subset size <=300000 although the supplied statement only implies <=2n; this is code inspection, not an executed boundary probe.",
+  "problem": "1291_E",
+  "reachable_lamp_states": [
+    "01",
+    "10"
+  ],
+  "role": "validator_semantics_audit",
+  "split": "validation",
+  "validator_returncode": 0,
+  "validator_sha256": "c9256c5650afdf25eed71dd60aa671c0475418412e9e12656e6eba347a785a3f",
+  "validator_status": "ok"
+}

@@ -7,6 +7,7 @@ from pathlib import Path
 from cexsearch.judge import VerifiedJudge
 from cexsearch.provenance import git_state, sha256_file, sha256_text, write_json
 from cexsearch.response import parse_input
+from cexsearch.training_data import counterexample_prompt
 
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--pool', type=Path, required=True)
@@ -56,6 +57,8 @@ for problem_id in sorted({key[0] for key in records}):
         for key in keys:
             prediction = predictions[key]
             record = records[key]
+            if prediction['prompt_sha256'] != sha256_text(counterexample_prompt(record['statement'], record['source'])):
+                raise ValueError('Inference prompt mismatch')
             start = time.monotonic()
             if prediction.get('status') == 'context_limit':
                 judged = {'found': False, 'status': 'context_limit', 'executions': {}}
