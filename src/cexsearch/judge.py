@@ -33,8 +33,15 @@ class VerifiedJudge:
         self.stack.close()
 
     def evaluate(self, source, test):
-        counts = dict(validator_runs=1, reference_runs=0, candidate_runs=0, checker_runs=0)
-        result = {'found': False, 'executions': counts}
+        raw = test
+        # Match construction's published public/private-input normalization.
+        test = test.rstrip() + '\n'
+        counts = dict(validator_runs=0, reference_runs=0, candidate_runs=0, checker_runs=0)
+        result = {'found': False, 'executions': counts, 'final_whitespace_normalized': raw != test}
+        if len(test.encode()) > 8192:
+            result['status'] = 'input_size_limit'
+            return result
+        counts['validator_runs'] = 1
         valid = self.validator.run(test)
         if valid.status != 'ok':
             result['status'] = ('invalid_input' if valid.status == 'runtime_error'

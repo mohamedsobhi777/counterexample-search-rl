@@ -13,8 +13,9 @@ def test_judge_requires_valid_input_and_reference_agreement():
     problem = {'validator': validator, 'checker': checker,
                'correct_submissions': [{'code': first}, {'code': second}]}
     with VerifiedJudge(problem, [sha256_text(first), sha256_text(second)], '') as judge:
-        failure = judge.evaluate(wrong, '3\n')
+        failure = judge.evaluate(wrong, '3')
         assert failure['found'] and failure['status'] == 'wrong_answer'
+        assert failure['final_whitespace_normalized'] and failure['input'] == '3\n'
         assert failure['executions']['candidate_runs'] == 1
         accepted = judge.evaluate(first, '3\n')
         assert not accepted['found'] and accepted['status'] == 'accepted'
