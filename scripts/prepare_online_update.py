@@ -90,7 +90,8 @@ files = {'protocol.json': protocol_path, 'schedule-manifest.json': args.schedule
     'reward-manifest.json': args.rewards/'manifest.json', 'reward-complete.json': args.rewards/'complete.json',
     'rewards.jsonl': args.rewards/'rewards.jsonl', 'groups.json': args.rewards/'groups.json',
     'trainer.py': Path('scripts/colab/train_online_round.py'),
-    'numerical-check.json': Path('reports/online-sequence-update-resume-check-v1.json')}
+    'numerical-check.json': Path('reports/online-sequence-update-resume-check-v1.json'),
+    'qwen-resume-check.json': Path('reports/qwen-online-resume-check-v1.json')}
 for name in ['sequence_update', 'policy_gradient', 'optimizer_resume', 'update_selection', 'success_control']:
     files[name+'.py'] = Path('src/cexsearch')/(name+'.py')
 if parent_receipt: files['parent-receipt.json'] = parent_receipt
@@ -106,4 +107,4 @@ write_json(args.output/'request.json', dict(role='online_policy_update_request',
     files_sha256={name: sha256_file(args.output/name) for name in files}, selection=selection,
     preparer_sha256=sha256_file(Path(__file__))))
 print(dict(branch=args.branch, round_index=index, selection=selection,
-           note='Prepared update only; full Qwen/LoRA integration verification remains required before extended execution.'))
+           note='Prepared update only; a complete scheduled training update has not yet been established by packaging alone.'))

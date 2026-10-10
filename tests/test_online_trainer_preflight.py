@@ -50,6 +50,7 @@ def bundle(tmp_path, branch='rloo', sampling_hash=None):
         (root/(name+'.py')).write_bytes((REPO/'src/cexsearch'/(name+'.py')).read_bytes())
     (root/'trainer.py').write_bytes((REPO/'scripts/colab/train_online_round.py').read_bytes())
     (root/'numerical-check.json').write_bytes((REPO/'reports/online-sequence-update-resume-check-v1.json').read_bytes())
+    (root/'qwen-resume-check.json').write_bytes((REPO/'reports/qwen-online-resume-check-v1.json').read_bytes())
     write(root/'request.json', dict(role='online_policy_update_request', branch=branch, round_index=1,
         protocol_sha256=digest(root/'protocol.json'), adapter_path=str(adapter), parent_adapter_sha256=parent,
         parent_adapter_config_sha256=digest(adapter/'adapter_config.json'),

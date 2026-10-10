@@ -23,7 +23,7 @@ for name, expected in request['files_sha256'].items():
 required = {'protocol.json', 'schedule-manifest.json', 'rollout-manifest.json',
     'requests.json', 'reward-manifest.json', 'reward-complete.json', 'rewards.jsonl',
     'groups.json', 'sequence_update.py', 'policy_gradient.py', 'optimizer_resume.py',
-    'update_selection.py', 'success_control.py', 'trainer.py', 'numerical-check.json'}
+    'update_selection.py', 'success_control.py', 'trainer.py', 'numerical-check.json', 'qwen-resume-check.json'}
 if not required <= request['files_sha256'].keys():
     raise ValueError('Unbound required update input')
 protocol = read(root/'protocol.json'); protocol_hash = digest(root/'protocol.json')
@@ -85,6 +85,17 @@ for field in ['independent_full_logits_update_exact', 'eos_and_prompt_alignment_
     'resumed_sequence_updates_exact', 'matched_success_denominator_includes_all_one_groups']:
     if check[field] is not True:
         raise ValueError('Failed numerical check: '+field)
+qwen_check = read(root/'qwen-resume-check.json')
+if qwen_check['role'] != 'qwen_lora_online_resume_integration_check' or qwen_check['initial_adapter_sha256'] != protocol['initial_adapter_sha256']:
+    raise ValueError('Missing full-model resume integration check')
+for name, expected in qwen_check['source_sha256'].items():
+    if digest(root/name) != expected:
+        raise ValueError('Full-model check helper changed: '+name)
+for field in ['saved_adapter_reload_exact','skipped_round_weights_and_moments_exact',
+    'restored_moments_exact','resumed_weights_exact','resumed_moments_exact',
+    'resumed_preupdate_log_probabilities_exact']:
+    if qwen_check[field] is not True:
+        raise ValueError('Failed full-model integration check: '+field)
 sys.path.insert(0, str(root))
 from update_selection import select_update_data
 from success_control import select_success_control

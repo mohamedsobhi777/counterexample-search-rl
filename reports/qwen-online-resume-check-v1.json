@@ -1,0 +1,56 @@
+{
+  "role": "qwen_lora_online_resume_integration_check",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.11.0+cu130",
+  "initial_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+  "saved_adapter_reload_exact": true,
+  "skipped_round_weights_and_moments_exact": true,
+  "restored_moments_exact": true,
+  "resumed_weights_exact": true,
+  "resumed_moments_exact": true,
+  "resumed_preupdate_log_probabilities_exact": true,
+  "first_update": {
+    "optimizer_steps": 1,
+    "sequence_denominator": 4,
+    "forwarded_sequences": 4,
+    "gradient_sequences": 4,
+    "forward_input_tokens": 72,
+    "forward_completion_tokens": 8,
+    "gradient_completion_tokens": 8,
+    "pre_update_surrogate_loss": -0.19850754737854004,
+    "gradient_norm_before_clipping": 54.73444747924805,
+    "status": "updated"
+  },
+  "second_update": {
+    "optimizer_steps": 1,
+    "sequence_denominator": 4,
+    "forwarded_sequences": 4,
+    "gradient_sequences": 4,
+    "forward_input_tokens": 72,
+    "forward_completion_tokens": 8,
+    "gradient_completion_tokens": 8,
+    "pre_update_surrogate_loss": -0.41878122091293335,
+    "gradient_norm_before_clipping": 43.7905158996582,
+    "status": "updated"
+  },
+  "resumed_update": {
+    "optimizer_steps": 1,
+    "sequence_denominator": 4,
+    "forwarded_sequences": 4,
+    "gradient_sequences": 4,
+    "forward_input_tokens": 72,
+    "forward_completion_tokens": 8,
+    "gradient_completion_tokens": 8,
+    "pre_update_surrogate_loss": -0.41878122091293335,
+    "gradient_norm_before_clipping": 43.7905158996582,
+    "status": "updated"
+  },
+  "maximum_parameter_absolute_difference": 0.0,
+  "source_sha256": {
+    "sequence_update.py": "794e2b630f82a7fea96257e57e4d5d9bac1af1bad4b78f09ef47cc59453f3234",
+    "policy_gradient.py": "ed99edf32447cdc679834c6d06fe3219fcd69a38e0315bef54307e737badd364",
+    "optimizer_resume.py": "f232682e66d8f73f159d5c7d82fb122be174109db2cc28bd2fb76ed7cb20107b"
+  },
+  "check_script_sha256": "b65c9617602a2f4c29ea5fae53887fe90068af947d31f83ab879a992e72a4341",
+  "limitation": "Synthetic short sequences on the actual Qwen/LoRA stack. Not a scheduled research update, reward batch, efficacy result or end-to-end trainer packaging test."
+}
