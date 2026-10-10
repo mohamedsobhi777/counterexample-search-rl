@@ -18,7 +18,7 @@ All discovery counts below use the same 112 screened candidates on 19 problems. 
 |---|---:|---:|---:|---:|
 | Untrained / feedback | 4 of 4 | 18 | 11,983 | 606.9 |
 | Untrained / independent | 4 of 4 | 11 | 12,766 | 647.9 |
-| Repaired SFT / feedback | 2 of 4 | 22 | 6,509 | 652.5 |
+| Repaired SFT / feedback | 3 of 4 | 27 | 9,613 | 968.6 |
 | Repaired SFT / independent | 2 of 4 | 22 | 8,370 | 818.4 |
 | One-step RLOO | 1 | 18 | 5,709 | 550.5 |
 | One-step successful NLL | 1 | 16 | 4,428 | 430.8 |
@@ -45,8 +45,8 @@ RLOO completed one full-batch on-policy AdamW step at learning rate 1e-6, sequen
 
 ## Active jobs and next actions
 
-1. Owned `icips-controls-v1` A100 runs the untrained reasoning baseline in `/content/icips-reasoning/base-thinking-round-000`. It uses the same user prompts/candidates/seed, documented thinking sampling settings, and one 8,192-token action. It is a different inference strategy, not an isolated thinking ablation. Preserve raw token IDs/output and charge every token. Run `scripts/verify_reasoning_predictions.py` on the completed download before judging. Seven boundary tests, eight existing comparison tests, and a pinned-tokenizer check pass. The CLI observation connection was lost, but subsequent saved-file observations advanced from three to four completed predictions and read-only GPU inspection showed activity. Preserve the same running job; do not restart from a client disconnect. No discovery result is available.
-2. Owned `icips-source-study-v1` A100 now runs repaired-SFT independent attempt three (`sft-repaired-independent-round-002`, 90 requests). Feedback attempt three completed inference and its hash-checked archive is secured in `outputs/episodes-sft-repaired-feedback-v1/inference-002`; local judging is active toward `round-003`. The original repaired-SFT adapter is verified at `/content/initial-adapter`. Complete both fourth attempts and their audits after these results.
+1. Owned `icips-controls-v1` A100 runs the untrained reasoning baseline in `/content/icips-reasoning/base-thinking-round-000`. It uses the same user prompts/candidates/seed, documented thinking sampling settings, and one 8,192-token action. It is a different inference strategy, not an isolated thinking ablation. Preserve raw token IDs/output and charge every token. Run `scripts/verify_reasoning_predictions.py` on the completed download before judging. Seven boundary tests, eight existing comparison tests, and a pinned-tokenizer check pass. The CLI observation connection was lost, but subsequent saved-file observations advanced from three to five completed predictions and read-only GPU inspection showed activity. Preserve the same running job; do not restart from a client disconnect. No discovery result is available.
+2. Owned `icips-source-study-v1` A100 runs repaired-SFT feedback attempt four (`sft-repaired-feedback-round-003`, 85 requests). Feedback attempt three is complete and audited at 27/112; five new cases pass independent oracles and 20 repeats. Independent attempt-three inference is complete (90 predictions, SHA-256 `ddbd37b71923cadf1a39f5d2c93c4f8ee6dfbf8933bc0c503b8ec9c33fca0ff0`), archived locally in `outputs/episodes-sft-repaired-independent-v1/inference-002`, and local judging is active toward `round-003`. Finish its next-round preparation after judging. The original repaired-SFT adapter remains verified at `/content/initial-adapter`.
 3. Both untrained four-attempt conditions and the matched source first-attempt comparison are finished and audited. Preserve all original prefix reports.
 4. Add explicit full-token/target-token source controls, model-generated sources, and repeated seeds. The full-human development SFT is not a matched source condition.
 5. Freeze and run extended RL with fresh on-policy samples, preserved optimizer state where applicable, and a documented successful-trajectory control. Do not reuse the one-step batch as fresh on-policy data. Complete reasoning and larger-budget controls alongside training.
@@ -70,3 +70,13 @@ RLOO completed one full-batch on-policy AdamW step at learning rate 1e-6, sequen
 Use `env -u PYTHONPATH uv run pytest` for relevant tests and `uv run --extra tokenization` for tokenizer-only work. Follow `docs/workflow.md` for Overleaf drift checks. Raw data, checkpoints, and outputs remain ignored. Preserve unrelated local/Colab jobs. A Colab observation timeout is not job failure: inspect the same session's completion files and hashes before any retry. The exact intermediate auditor for SFT independent attempt two is archived by its matching SHA-256 in `outputs/audit-script-snapshots`; see `reports/sft-independent-audit-script-provenance-v1.json`.
 
 Exact intermediate-auditor snapshot: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/h2fr1cw1
+
+## Conventional generator baseline and statement audit
+
+`configs/published-generator-validation-v1.json` freezes 32 fresh-seed proposal slots per problem (four-slot prefix included) before execution. All 19 instrumented generators compiled. Of 608 proposals, 400 are normal-exit outputs within 8,192 bytes and 208 hit the output cap. This is not a validity or discovery result. Generated inputs, full execution records, hashes and source copies are secured in `outputs/published-generator-validation-v1`; summary `reports/published-generator-input-bank-v1.json`. Generation took 30.3261 process seconds, shared across candidates. Same-seed reproducibility, different-seed variation, and validator acceptance pass the sandbox smoke; three scheduling tests pass. Input bank evidence: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/dszkyy3l.
+
+Conventional judging is active in `outputs/published-generator-judged-v1` with three local workers and the unchanged `VerifiedJudge`, stopping each candidate on success or infrastructure/reference failure. The baseline gets published generator source/settings, and cohort construction partly used those generators. Do not present it as equal-information random testing or hide invalid/oversized slots. No final-test execution occurs.
+
+The new 167_C finding exposed a lost exponent in the dataset statement (`ak` means `a^k`, verified at https://codeforces.com/problemset/problem/167/C). The bounded independent oracle explicitly enumerates legal power-subtraction and modulo moves and passes the public sample, zero states, symmetric inputs, and invalid-input checks. All 15 finding-oracle tests pass. Existing prompt/config hashes remain frozen; record this ambiguity as a limitation and plan a separately versioned statement repair before subsequent studies.
+
+[Audited three-attempt SFT feedback result](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/np1ynsdo)
