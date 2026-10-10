@@ -103,9 +103,12 @@ class Episode:
         if not isinstance(seconds, (float, int)) or not math.isfinite(seconds) or seconds < 0:
             raise ValueError('Invalid generation duration')
         if not isinstance(prediction['response'], str): raise ValueError('Prediction response must be text')
+        if type(prediction['prompt_tokens']) is not int or prediction['prompt_tokens'] < 0:
+            raise ValueError('Invalid prompt-token accounting')
         feedback = feedback_from_judgment(judgment)
         event = {'attempt': request['attempt'], 'request_sha256': request['request_sha256'],
             'response': prediction['response'], 'generated_tokens': tokens, 'seconds': seconds,
+            'prompt_tokens': prediction['prompt_tokens'],
             'status': judgment['status'], 'found': judgment['found'], 'feedback': feedback,
             'reward': int(judgment['found']),
             'usable_for_policy_update': tokens > 0 and judgment['status'] not in INFRASTRUCTURE | {'context_limit'},

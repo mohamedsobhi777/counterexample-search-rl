@@ -6,7 +6,7 @@ from cexsearch.episodes import Episode, feedback_from_judgment
 def prediction(episode, tokens=8):
     request = episode.request()
     return {key: request[key] for key in ['id', 'source_sha256', 'attempt', 'request_sha256']} | {
-        'generated_tokens': tokens, 'seconds': .1, 'response': '{"input":"1\\n"}'}
+        'generated_tokens': tokens, 'prompt_tokens': 17, 'seconds': .1, 'response': '{"input":"1\\n"}'}
 
 
 def judgment(status='accepted'):

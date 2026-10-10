@@ -18,7 +18,7 @@ def test_actual_feedback_then_counterexample_terminates_episode():
         for attempt, value in enumerate([1, 3]):
             request = episode.request()
             prediction = {k: request[k] for k in ['id', 'source_sha256', 'attempt', 'request_sha256']}
-            prediction.update(response=json.dumps({'input': str(value)}), generated_tokens=8, seconds=.1, status='generated')
+            prediction.update(response=json.dumps({'input': str(value)}), generated_tokens=8, prompt_tokens=12, seconds=.1, status='generated')
             outcome = judge_prediction(judge, source, prediction)
             episode.record(prediction, outcome)
             assert episode.events[-1]['reward'] == attempt
