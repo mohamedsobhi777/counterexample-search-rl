@@ -28,6 +28,14 @@ Updated 2026-10-10. The overall research goal remains active; neither paper is c
 6. Run the separate controlled source-transfer study. Keep it a distinct paper only if it yields a standalone contribution.
 7. Complete comprehensive evaluation, uncertainty estimates, reproducibility artifacts, and the demo. Update GitHub and Overleaf from evidence at each milestone.
 
+## Running construction jobs
+
+- `outputs/verified-mutations-v2`: 12-task mutation verification, up to 80 candidates/task, 3 workers.
+- `outputs/verified-pool-rest-v1`: remaining 66 training tasks (offset 12), up to 40 candidates/task, 2 workers.
+- Neither job executes validation/test programs. Only a completed `summary.json` establishes completion. Do not count partial outputs as final results.
+- Completed human audit: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/4dw0ousm
+- Metadata pool audit: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/newy54pe
+
 ## Operational notes
 
 Use `env -u PYTHONPATH uv run pytest -q` because the workstation exports unrelated ROS plugins. Use the Colab operator skill for GPU jobs. W&B credentials are already in the user's credential store; never copy them into repositories or logs. Use `docs/workflow.md` to reconcile Overleaf before edits. Raw data, downloaded models, and experiment outputs remain gitignored.
