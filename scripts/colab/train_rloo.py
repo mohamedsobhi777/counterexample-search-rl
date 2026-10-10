@@ -1,4 +1,4 @@
-"""One frozen on-policy RLOO update; never reuse this batch for further steps."""
+"""One frozen RLOO or matched-success NLL update from the same initial adapter."""
 import hashlib
 import importlib.metadata
 import json
@@ -14,7 +14,8 @@ root = Path('/content/icips-rloo')
 def digest(path): return hashlib.sha256(path.read_bytes()).hexdigest()
 manifest = json.loads((root/'manifest.json').read_text())
 run = json.loads((root/'run.json').read_text())
-if manifest['role'] != 'rloo_update_request': raise ValueError('Wrong optimizer artifact role')
+control = manifest['role'] == 'successful_trajectory_update_request'
+if manifest['role'] not in ('rloo_update_request', 'successful_trajectory_update_request'): raise ValueError('Wrong optimizer artifact role')
 for name, expected in manifest['files_sha256'].items():
     if Path(name).name != name or digest(root/name) != expected:
         raise ValueError('Optimizer input changed: '+name)
@@ -24,7 +25,8 @@ reward_complete = json.loads((root/'reward-complete.json').read_text())
 if reward_manifest['role'] != 'training_policy_reward_batch' or reward_complete['manifest_sha256'] != digest(root/'reward-manifest.json'):
     raise ValueError('Incomplete training rewards')
 policy = reward_manifest['config']
-if config['role'] != 'rloo_single_update_smoke_protocol' or config['objective'] != 'sequence_reinforce_leave_one_out':
+expected_protocol = ('successful_trajectory_single_update_protocol', 'successful_sequence_nll') if control else ('rloo_single_update_smoke_protocol', 'sequence_reinforce_leave_one_out')
+if (config['role'], config['objective']) != expected_protocol:
     raise ValueError('Unsupported policy objective')
 if config['optimizer_steps'] != 1 or config['optimizer'] != 'AdamW' or config['weight_decay'] != 0:
     raise ValueError('Only one on-policy AdamW step with zero decay is supported')
@@ -60,17 +62,23 @@ for group in groups.values():
     if any((r['id'], r['source_sha256'], r['prompt_ids']) !=
            (group[0]['id'], group[0]['source_sha256'], group[0]['prompt_ids']) for r in group):
         raise ValueError('Optimizer group mixes contexts')
-    for row, advantage in zip(group, leave_one_out_advantages([r['reward'] for r in group])):
-        row['advantage'] = advantage
+    if not control:
+        for row, advantage in zip(group, leave_one_out_advantages([r['reward'] for r in group])):
+            row['advantage'] = advantage
+if control:
+    from success_control import select_success_control
+    positives = [json.loads(line) for line in (root/'matched-successes.jsonl').read_text().splitlines()]
+    rows = select_success_control(rows, positives)
+    if len(rows) != selection['successful_sequences']: raise ValueError('Success count differs')
 if Path(run['output_name']).name != run['output_name']: raise ValueError('Unsafe output name')
 output = root/run['output_name']; output.mkdir(exist_ok=False)
 if not any(row['advantage'] for row in rows):
-    report = {'role': 'rloo_smoke_no_update', 'optimizer_steps': 0,
-        'reason': 'No eligible reward variation', 'selection': selection, 'config': config,
+    report = {'role': 'success_control_no_update' if control else 'rloo_smoke_no_update', 'optimizer_steps': 0,
+        'reason': 'No eligible successful trajectories' if control else 'No eligible reward variation', 'selection': selection, 'config': config,
         'request_manifest_sha256': digest(root/'manifest.json')}
     (output/'report.json').write_text(json.dumps(report, indent=2))
     (output/'complete.json').write_text(json.dumps({'optimizer_steps': 0, 'report_sha256': digest(output/'report.json')}))
-    print('No reward variation: no optimizer step performed.', flush=True)
+    print('No nonzero objective weights: no optimizer step performed.', flush=True)
     sys.exit(0)
 subprocess.run([sys.executable, '-m', 'pip', 'install', '--quiet',
     'transformers==4.57.1', 'accelerate==1.10.1', 'peft==0.17.1'], check=True)
@@ -135,7 +143,7 @@ delta_squared = sum(float((p.detach().float().cpu()-before[name]).square().sum()
 if not math.isfinite(delta_squared) or delta_squared <= 0: raise RuntimeError('Adapter did not change')
 model.save_pretrained(output/'adapter'); tokenizer.save_pretrained(output/'adapter')
 torch.save(optimizer.state_dict(), output/'optimizer.pt')
-report = {'role': 'rloo_single_update_smoke_result', 'optimizer_steps': 1, 'config': config,
+report = {'role': 'successful_trajectory_single_update_result' if control else 'rloo_single_update_smoke_result', 'optimizer_steps': 1, 'config': config,
     'request_manifest_sha256': digest(root/'manifest.json'), 'initial_adapter_sha256': initial_hash,
     'initial_adapter_config_sha256': manifest['initial_adapter_config_sha256'],
     'selection': selection, 'gradient_sequences': gradient_sequences, 'sequence_denominator': len(rows),
@@ -143,7 +151,7 @@ report = {'role': 'rloo_single_update_smoke_result', 'optimizer_steps': 1, 'conf
     'adapter_parameter_delta_l2': math.sqrt(delta_squared), 'seconds': time.monotonic()-started,
     'peak_allocated_bytes': torch.cuda.max_memory_allocated(), 'gpu': torch.cuda.get_device_name(),
     'torch': torch.__version__, 'packages': {k: importlib.metadata.version(k) for k in ['transformers', 'peft', 'accelerate']},
-    'note': 'One training-only on-policy RLOO update. No validation improvement is established; matched successful-trajectory SFT and fresh evaluation remain required.'}
+    'note': 'One training-only update under the recorded objective. Matched starting weights, rollout batch and step count do not imply matched optimizer tokens. Fresh evaluation is required; no validation improvement is established.'}
 (output/'report.json').write_text(json.dumps(report, indent=2))
 (output/'complete.json').write_text(json.dumps({'optimizer_steps': 1,
     'adapter_sha256': digest(output/'adapter/adapter_model.safetensors'),
