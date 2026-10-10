@@ -21,11 +21,13 @@ parser.add_argument('--workers',type=int,default=3)
 parser.add_argument('--output',default='outputs/verified-pool-v1')
 parser.add_argument('--source-kind',choices=['human','synthetic_mutation','model_generated'],default='human')
 parser.add_argument('--source-proposals',type=Path)
+parser.add_argument('--generator-commands-manifest',type=Path)
 args=parser.parse_args()
 if args.problem_offset<0 or min(args.problem_limit,args.scan_candidates,args.max_bugs,args.workers)<1:
  parser.error('Offset must be nonnegative and all budgets must be positive')
 if (args.source_kind=='human') != (args.source_proposals is None):parser.error('Nonhuman sources require --source-proposals; human sources forbid it')
 if args.split!='train' and args.source_kind!='human':parser.error('Validation construction only supports human sources')
+if args.generator_commands_manifest and args.split!='train':parser.error('Frozen command manifests currently support training only')
 output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
 manifest=json.loads(Path('configs/problem-splits-v1.json').read_text())
 quarantine_path=Path('reports/pool-overlap-audit.json')
@@ -37,8 +39,10 @@ header_path=Path('data/dependencies/testlib/testlib.h')
 ccconfig=json.loads(Path('configs/ccplus.json').read_text())
 if sha256_file(header_path)!=ccconfig['testlib_sha256']:raise RuntimeError('Testlib hash mismatch')
 header=header_path.read_text()
+command_bank=json.loads(args.generator_commands_manifest.read_text())['problems'] if args.generator_commands_manifest else None
 run_config={key:str(value) if isinstance(value,Path) else value for key,value in vars(args).items()}
 write_json(output/'metadata.json',{'git':git_state(),'config':run_config,'selected_ids':[r['id'] for r in selected],
+ 'generator_commands_sha256':sha256_file(args.generator_commands_manifest) if args.generator_commands_manifest else None,
  'testlib_sha256':sha256_file(header_path),'docker_image':subprocess.check_output(['docker','image','inspect','cexsearch-runner:pilot','--format','{{.Id}}'],text=True).strip(),'start_unix':time.time(),'split':args.split})
 
 
@@ -110,6 +114,12 @@ def build(meta):
    if status=='empty':continue
    if status=='unsupported':report['counts']['unsupported_generator_command']+=1;continue
    commands.append(command)
+  if command_bank is not None:
+   entry=command_bank[id]
+   if entry['record_sha256']!=meta['record_sha256']:raise ValueError('Frozen command record hash mismatch')
+   if any(not isinstance(cmd,list) or any(not isinstance(arg,str) for arg in cmd) for cmd in entry['commands']):
+    raise ValueError('Frozen command arguments must be lists of strings')
+   commands=[list(command) for command in entry['commands']]
   # This initial construction pass uses up to eight published generator settings.
   random.Random(20261010).shuffle(commands);commands=commands[:8]
   generated=generator.run_many(['']*len(commands),args=commands,output_limit=262144)
