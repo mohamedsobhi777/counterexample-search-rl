@@ -226,6 +226,9 @@ def lamps_dynamic(n, blocked, costs):
 def bit_rearrangements(test):
     values = list(map(int, test.split())); n = values[0]; a = values[1:]
     assert 1 <= n <= 300_000 and len(a) == n and all(1 <= x <= 10**18 for x in a)
+    # A single positive integer cannot become zero by permuting its bits:
+    # the positive number of set bits is invariant. No enumeration is needed.
+    if n == 1: return ['0']
     counts = [x.bit_count() for x in a]
     assert n <= 8 and sum(counts) <= 12  # Exhaustive bounded audit.
     answer = 0

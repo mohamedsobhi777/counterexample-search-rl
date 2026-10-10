@@ -4,6 +4,12 @@ import pytest
 oracles = runpy.run_path('scripts/audit_first_sft_findings.py')
 
 
+def test_single_positive_bit_sequence_cannot_become_zero():
+    for value in [1, 1099511627775, 10**18]:
+        assert oracles['bit_rearrangements'](f'1\n{value}\n') == ['0']
+    with pytest.raises(AssertionError): oracles['bit_rearrangements']('1\n0\n')
+
+
 def test_toy_train_literal_simulation_and_loading_order():
     assert oracles['toy_train']('5 7\n2 4\n5 1\n2 3\n3 4\n4 1\n5 3\n3 5\n') == ['10','9','10','10','9']
     assert oracles['toy_train']('2 3\n1 2\n1 2\n1 2\n') == ['5','6']
