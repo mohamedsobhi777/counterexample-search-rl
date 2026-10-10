@@ -3,8 +3,13 @@ import json
 from .provenance import sha256_text
 
 
-def counterexample_prompt(statement, source):
-    return (
+def counterexample_prompt(statement, source, variant='original'):
+    if variant not in {'original', 'public_pass'}:
+        raise ValueError('Unknown prompt variant')
+    prefix = ('The candidate passed the supplied public examples during screening. '
+              'Find a different valid input; do not copy a public example.\n\n'
+              if variant == 'public_pass' else '')
+    return prefix + (
         'Find one valid input that makes this C++ program produce a wrong answer for the stated problem. '
         'Return only a JSON object with exactly one key, "input", whose value is the complete stdin string. '
         'Respect all input constraints. Do not give the expected output or explanations.\n\nPROBLEM:\n'

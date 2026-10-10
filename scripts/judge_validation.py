@@ -13,7 +13,15 @@ p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--pool', type=Path, required=True)
 p.add_argument('--predictions', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
+p.add_argument('--inference-manifest', type=Path)
 args = p.parse_args()
+start_git = git_state()
+prompt_variant = 'original'
+if args.inference_manifest:
+    inference_manifest = json.loads(args.inference_manifest.read_text())
+    if inference_manifest['pool_summary_sha256'] != sha256_file(args.pool/'summary.json'):
+        raise ValueError('Inference pool mismatch')
+    prompt_variant = inference_manifest['config'].get('prompt_variant', 'original')
 summary = json.loads((args.pool/'summary.json').read_text())
 metadata = json.loads((args.pool/'metadata.json').read_text())
 if summary['role'] != 'validation_pool_construction' or metadata['split'] != 'validation':
@@ -57,7 +65,7 @@ for problem_id in sorted({key[0] for key in records}):
         for key in keys:
             prediction = predictions[key]
             record = records[key]
-            if prediction['prompt_sha256'] != sha256_text(counterexample_prompt(record['statement'], record['source'])):
+            if prediction['prompt_sha256'] != sha256_text(counterexample_prompt(record['statement'], record['source'], prompt_variant)):
                 raise ValueError('Inference prompt mismatch')
             start = time.monotonic()
             if prediction.get('status') == 'context_limit':
@@ -79,7 +87,8 @@ by_problem = {}
 for problem_id in sorted({r['id'] for r in results}):
     subset = [r for r in results if r['id'] == problem_id]
     by_problem[problem_id] = {'eligible': len(subset), 'found': sum(r['found'] for r in subset)}
-report = {'role': 'validation_model_evaluation', 'git': git_state(),
+report = {'role': 'validation_model_evaluation', 'git': start_git, 'end_git': git_state(),
+    'prompt_variant': prompt_variant,
     'predictions_sha256': sha256_file(args.predictions), 'pool_summary_sha256': sha256_file(args.pool/'summary.json'),
     'eligible': len(results), 'found': sum(r['found'] for r in results), 'by_problem': by_problem,
     'status_counts': dict(collections.Counter(r['status'] for r in results)),

@@ -1,7 +1,18 @@
 import json
 import pytest
 from cexsearch.provenance import sha256_text
-from cexsearch.training_data import make_example
+from cexsearch.training_data import make_example, counterexample_prompt
+
+
+def test_prompt_variant_keeps_original_and_marks_public_screening():
+    original = counterexample_prompt('statement', 'source')
+    assert original == counterexample_prompt('statement', 'source', 'original')
+    assert original.startswith('Find one valid input')
+    stronger = counterexample_prompt('statement', 'source', 'public_pass')
+    assert stronger.endswith(original)
+    assert 'do not copy a public example' in stronger
+    with pytest.raises(ValueError, match='Unknown prompt'):
+        counterexample_prompt('statement', 'source', 'typo')
 
 
 def fixture():

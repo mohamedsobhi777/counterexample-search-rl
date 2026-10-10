@@ -8,8 +8,10 @@ from cexsearch.training_data import counterexample_prompt
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument('--pool', type=Path, required=True)
 p.add_argument('--output', type=Path, required=True)
+p.add_argument('--prompt-variant', choices=['original', 'public_pass'], default='original')
 args = p.parse_args()
 config = json.loads(Path('configs/validation-v1.json').read_text())
+config['prompt_variant'] = args.prompt_variant
 manifest_path = Path('configs/problem-splits-v1.json')
 if sha256_file(manifest_path) != config['split_manifest_sha256']:
     raise ValueError('Validation split changed')
@@ -39,7 +41,7 @@ for problem in sorted(expected):
             raise ValueError('Duplicate candidate')
         seen.add(key)
         items.append({'id': problem, 'source_sha256': r['source_sha256'], 'split': 'validation',
-                      'prompt': counterexample_prompt(r['statement'], r['source'])})
+                      'prompt': counterexample_prompt(r['statement'], r['source'], args.prompt_variant)})
 if len(items) != summary['retained_bugs']:
     raise ValueError('Retained count mismatch')
 args.output.mkdir(parents=True, exist_ok=False)

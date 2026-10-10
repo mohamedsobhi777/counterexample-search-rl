@@ -10,6 +10,7 @@ from cexsearch.checking import check_outputs
 from cexsearch.generator_commands import parse_generator_command
 from cexsearch.provenance import git_state,sha256_file,sha256_text,write_json
 from cexsearch.sandbox import Sandbox
+from cexsearch.overlap import heldout_source_hashes,hash_set_digest
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--problem-limit',type=int,default=12)
@@ -33,6 +34,8 @@ manifest=json.loads(Path('configs/problem-splits-v1.json').read_text())
 quarantine_path=Path('reports/pool-overlap-audit.json')
 if not quarantine_path.exists():raise RuntimeError('Run the cross-split source audit before construction')
 quarantined=set(json.loads(quarantine_path.read_text())['cross_split_occurrences'])
+heldout_hashes=heldout_source_hashes(manifest) if args.split=='train' else set()
+quarantined.update(heldout_hashes)
 selected=sorted([r for r in manifest if r['split']==args.split],key=lambda r:r['id'])[args.problem_offset:args.problem_offset+args.problem_limit]
 if not selected:raise ValueError('No problems selected')
 header_path=Path('data/dependencies/testlib/testlib.h')
@@ -43,6 +46,7 @@ command_bank=json.loads(args.generator_commands_manifest.read_text())['problems'
 run_config={key:str(value) if isinstance(value,Path) else value for key,value in vars(args).items()}
 write_json(output/'metadata.json',{'git':git_state(),'config':run_config,'selected_ids':[r['id'] for r in selected],
  'generator_commands_sha256':sha256_file(args.generator_commands_manifest) if args.generator_commands_manifest else None,
+ 'heldout_source_hashes_digest':hash_set_digest(heldout_hashes) if args.split=='train' else None,
  'testlib_sha256':sha256_file(header_path),'docker_image':subprocess.check_output(['docker','image','inspect','cexsearch-runner:pilot','--format','{{.Id}}'],text=True).strip(),'start_unix':time.time(),'split':args.split})
 
 

@@ -30,14 +30,20 @@ tokenizer = AutoTokenizer.from_pretrained(params['model'], revision=params['revi
 model = AutoModelForCausalLM.from_pretrained(params['model'], revision=params['revision'],
     torch_dtype=torch.bfloat16, device_map='auto', attn_implementation='sdpa', token=False)
 adapter = Path(run_config.get('adapter_path', str(root/'adapter')))
-if adapter.exists():
+if run_config.get('base_only') and 'adapter_path' in run_config:
+    raise ValueError('Conflicting base-only and adapter settings')
+if 'adapter_path' in run_config and not adapter.exists():
+    raise ValueError('Requested adapter is missing')
+use_adapter = not run_config.get('base_only', False) and adapter.exists()
+if use_adapter:
     from peft import PeftModel
     model = PeftModel.from_pretrained(model, str(adapter))
 model.eval()
 metadata = {'role': 'validation_inference', 'model': params['model'], 'revision': params['revision'],
     'parameters': params, 'gpu': torch.cuda.get_device_name(), 'torch': torch.__version__,
-    'inference_sha256': manifest['inference_sha256'], 'adapter': adapter.exists(),
-    'adapter_sha256': hashlib.sha256((adapter/'adapter_model.safetensors').read_bytes()).hexdigest() if adapter.exists() else None}
+    'inference_sha256': manifest['inference_sha256'], 'adapter': use_adapter,
+    'prompt_variant': manifest['config'].get('prompt_variant', 'original'),
+    'adapter_sha256': hashlib.sha256((adapter/'adapter_model.safetensors').read_bytes()).hexdigest() if use_adapter else None}
 (output/'metadata.json').write_text(json.dumps(metadata, indent=2))
 with (output/'predictions.jsonl').open('x') as stream:
     for index, item in enumerate(items):

@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from cexsearch.provenance import git_state, sha256_file, write_json
 from cexsearch.training_data import make_example
+from cexsearch.overlap import heldout_source_hashes, hash_set_digest
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--pool', type=Path, action='append', required=True)
@@ -18,6 +19,8 @@ manifest_path = Path('configs/problem-splits-v1.json')
 quarantine_path = Path('reports/pool-overlap-audit.json')
 manifest = {r['id']: r for r in json.loads(manifest_path.read_text())}
 quarantined = set(json.loads(quarantine_path.read_text())['cross_split_occurrences'])
+heldout_hashes = heldout_source_hashes(manifest.values())
+quarantined.update(heldout_hashes)
 examples = []; seen = set(); files = {}
 for pool in args.pool:
     summary = json.loads((pool / 'summary.json').read_text())
@@ -71,6 +74,8 @@ write_json(args.output / 'manifest.json', {
     'source_counts': dict(collections.Counter(r['source_kind'] for r in examples)),
     'split_manifest_sha256': sha256_file(manifest_path),
     'quarantine_sha256': sha256_file(quarantine_path),
+    'heldout_source_hashes_digest': hash_set_digest(heldout_hashes),
+    'heldout_source_hashes_count': len(heldout_hashes),
     'dataset_sha256': sha256_file(dataset), 'input_files_sha256': files, 'matched_selection': selection_info,
     'note': 'Training witnesses are assistant targets only; no held-out data. Token lengths must be audited before training. No truncation applied.',
 })
