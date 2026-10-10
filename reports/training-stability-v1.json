@@ -1,0 +1,22 @@
+{
+  "audit_errors": {},
+  "flagged": [
+    {
+      "id": "1361_E",
+      "source_sha256": "e93b0436e676a43212702d6e0c6f8f84e2ecdfefa8d4592abcc7aefacd60abb1",
+      "status": "eligibility_changed"
+    }
+  ],
+  "note": "Repeated executions are an empirical stability screen, not proof of determinism. Original pool records are preserved unchanged.",
+  "problems_attempted": 75,
+  "programs_audited": 441,
+  "programs_expected": 441,
+  "public_repeat_failures": 0,
+  "role": "source_stability_audit",
+  "status_counts": {
+    "consistent_under_repeats": 440,
+    "eligibility_changed": 1
+  },
+  "variable_witness_outputs": 6,
+  "witness_repeat_failures": 1
+}
