@@ -1,0 +1,13 @@
+{
+  "role": "unchanged_checkpoint_judgment_replay",
+  "examples": 112,
+  "identical_except_execution_timing": 112,
+  "found": 19,
+  "excluded_timing_fields": [
+    "seconds",
+    "judging_seconds"
+  ],
+  "original_judgments_sha256": "5415b891336aa25c0697bcf5d3a201472ca7f340e8ea5739be3547f6b55160d6",
+  "replay_judgments_sha256": "7051ccaa3fe206e5711f96755e0f32666747a99ff24f644e1a17e49b4fc10772",
+  "note": "Post-hoc complete replay. All judgment fields match after recursively excluding only the listed timing fields. The original positive-finding audits are preserved; this is an additional one-pass execution reproduction, not a new independent oracle audit."
+}
