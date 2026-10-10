@@ -180,3 +180,9 @@ Downloaded report hashes match both committed sources. Resumed weights and momen
 ## 2026-10-10: first fresh online rollout inputs bound to initialization
 
 `prepare_initial_online_rollout.py` binds round zero's 128 scheduled training requests to the original repaired SFT adapter, checks the schedule and training-export hashes, and verifies that each conversation contains only the original user prompt. A real negative check rejects a token-cap adapter before creating output. The new export and report are archived at https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/8jqmfhsd. No sampling or policy update has run; the extended trainer still requires integration. The preexisting eight-part initial-adapter archive was also rechecked locally against every part hash and its concatenated archive hash; it has not been uploaded to the current VM.
+
+## 2026-10-10: sequence-update numerical integration verified
+
+Commit `d39ebc3` implements one-batch sequence updates and no-signal skipping. The committed diagnostic ran in a separate one-thread CPU process with CUDA hidden on the token-control VM while validation inference continued. Downloaded report hashes match all three helpers and the check script. An independent full-logits loss gives exactly identical updated weights and AdamW moments; completion/EOS alignment, all-group RL denominator, and all successful outputs in the NLL denominator pass. Empty and no-signal batches call no optimizer step and preserve weights and moments. A save/skip/resume sequence matches uninterrupted updates exactly. Duplicate, held-out, excluded, nonfinite-weight and empty-completion inputs are rejected before stepping. Full Qwen/LoRA trainer integration remains outstanding.
+
+Verified report and source artifacts: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/kh21y7n2.

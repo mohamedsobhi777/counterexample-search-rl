@@ -1,0 +1,51 @@
+{
+  "role": "sequence_update_resume_numerical_check",
+  "torch": "2.11.0+cu130",
+  "device": "cpu",
+  "independent_full_logits_update_exact": true,
+  "eos_and_prompt_alignment_checked": true,
+  "zero_advantage_groups_retained_in_denominator": true,
+  "no_signal_preserves_weights_and_moments": true,
+  "no_signal_does_not_call_optimizer": true,
+  "empty_batch_does_not_call_optimizer": true,
+  "resumed_sequence_updates_exact": true,
+  "matched_success_denominator_includes_all_one_groups": true,
+  "rejected_cases": [
+    "duplicate",
+    "held_out",
+    "excluded",
+    "nonfinite_weight",
+    "empty_completion"
+  ],
+  "rloo_stats": {
+    "optimizer_steps": 1,
+    "sequence_denominator": 8,
+    "forwarded_sequences": 8,
+    "gradient_sequences": 4,
+    "forward_input_tokens": 32,
+    "forward_completion_tokens": 16,
+    "gradient_completion_tokens": 8,
+    "pre_update_surrogate_loss": -0.010920628905296326,
+    "gradient_norm_before_clipping": 0.3891408145427704,
+    "status": "updated"
+  },
+  "success_control_stats": {
+    "optimizer_steps": 1,
+    "sequence_denominator": 5,
+    "forwarded_sequences": 5,
+    "gradient_sequences": 5,
+    "forward_input_tokens": 20,
+    "forward_completion_tokens": 10,
+    "gradient_completion_tokens": 10,
+    "pre_update_surrogate_loss": 4.292673587799072,
+    "gradient_norm_before_clipping": 1.427151083946228,
+    "status": "updated"
+  },
+  "source_sha256": {
+    "sequence_update.py": "794e2b630f82a7fea96257e57e4d5d9bac1af1bad4b78f09ef47cc59453f3234",
+    "optimizer_resume.py": "f232682e66d8f73f159d5c7d82fb122be174109db2cc28bd2fb76ed7cb20107b",
+    "policy_gradient.py": "ed99edf32447cdc679834c6d06fe3219fcd69a38e0315bef54307e737badd364"
+  },
+  "check_script_sha256": "344a9c597beee041f62fb4ae30911c6cdd432c1ae87aee8ab971e588648dd610",
+  "limitation": "Tiny CPU causal-LM numerical integration check; not an end-to-end Qwen/LoRA or GPU run."
+}
