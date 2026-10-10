@@ -33,3 +33,34 @@ int main(){
     with Sandbox() as s:
         assert s.compile(source).status=='compiled'
         assert s.run('').stdout=='0 0'
+
+@pytest.mark.docker
+def test_batch_isolation_and_arguments():
+    source=r'''
+#include <iostream>
+#include <fstream>
+int main(int argc,char**argv){
+ std::ifstream old("state");std::cout<<bool(old)<<":"<<argv[1]<<":";
+ int n;std::cin>>n;std::cout<<n+1;std::ofstream f("state");f<<"hello";
+}
+'''
+    with Sandbox() as s:
+        assert s.compile(source).status=='compiled'
+        results=s.run_many(['1','7'],args=[['first'],['second']])
+        assert [r.stdout for r in results]==['0:first:2','0:second:8']
+
+@pytest.mark.docker
+def test_header_and_output_limit():
+    with Sandbox(headers={'constant.h':'#define VALUE 42\n'}) as s:
+        assert s.compile('#include "constant.h"\n#include <iostream>\nint main(){std::cout<<VALUE;}').status=='compiled'
+        assert s.run('').stdout=='42'
+        assert s.compile('#include <iostream>\nint main(){while(true)std::cout<<"xxxxxxxxxx";}').status=='compiled'
+        assert s.run('',output_limit=1024).status=='output_limit'
+
+@pytest.mark.docker
+def test_checker_files_and_paths():
+    with Sandbox() as s:
+        assert s.compile('#include <fstream>\n#include <iostream>\nint main(int argc,char**argv){std::ifstream f(argv[1]);int n;f>>n;std::cout<<n;}').status=='compiled'
+        r=s.run_many([''],args=[['input.txt']],files=[{'input.txt':'7'}])
+        assert r[0].stdout=='7'
+        with pytest.raises(ValueError):s.run_many([''],files=[{'../escape':'bad'}])

@@ -1,0 +1,33 @@
+{
+  "cross_split_exact_source_hashes": 2,
+  "cross_split_occurrences": {
+    "47501a741f70ae419228df38a895dc4e052262f1792a06536e8029629f685d07": [
+      [
+        "39_H",
+        "validation"
+      ],
+      [
+        "962_F",
+        "train"
+      ]
+    ],
+    "d287bb7f9d15abdc5b6e98536263815744b6ef21c8f3c839fc434ca70d8efe99": [
+      [
+        "1037_E",
+        "test"
+      ],
+      [
+        "1129_D",
+        "train"
+      ],
+      [
+        "571_B",
+        "train"
+      ]
+    ]
+  },
+  "limitations": "Exact source hashes and lexical 5-gram Jaccard are incomplete detectors of semantic duplication or pretraining contamination.",
+  "near_statement_pairs": [],
+  "problems": 121,
+  "role": "pretraining_split_audit"
+}
