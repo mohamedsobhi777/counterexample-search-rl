@@ -11,6 +11,7 @@ from cexsearch.sandbox import Sandbox
 
 parser=argparse.ArgumentParser()
 parser.add_argument('--problem-limit',type=int,default=12)
+parser.add_argument('--problem-offset',type=int,default=0)
 parser.add_argument('--scan-candidates',type=int,default=40)
 parser.add_argument('--max-bugs',type=int,default=6)
 parser.add_argument('--workers',type=int,default=3)
@@ -18,13 +19,16 @@ parser.add_argument('--output',default='outputs/verified-pool-v1')
 parser.add_argument('--source-kind',choices=['human','synthetic_mutation','model_generated'],default='human')
 parser.add_argument('--source-proposals',type=Path)
 args=parser.parse_args()
+if args.problem_offset<0 or min(args.problem_limit,args.scan_candidates,args.max_bugs,args.workers)<1:
+ parser.error('Offset must be nonnegative and all budgets must be positive')
 if (args.source_kind=='human') != (args.source_proposals is None):parser.error('Nonhuman sources require --source-proposals; human sources forbid it')
 output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
 manifest=json.loads(Path('configs/problem-splits-v1.json').read_text())
 quarantine_path=Path('reports/pool-overlap-audit.json')
 if not quarantine_path.exists():raise RuntimeError('Run the cross-split source audit before construction')
 quarantined=set(json.loads(quarantine_path.read_text())['cross_split_occurrences'])
-selected=sorted([r for r in manifest if r['split']=='train'],key=lambda r:r['id'])[:args.problem_limit]
+selected=sorted([r for r in manifest if r['split']=='train'],key=lambda r:r['id'])[args.problem_offset:args.problem_offset+args.problem_limit]
+if not selected:raise ValueError('No training problems selected')
 header_path=Path('data/dependencies/testlib/testlib.h')
 ccconfig=json.loads(Path('configs/ccplus.json').read_text())
 if sha256_file(header_path)!=ccconfig['testlib_sha256']:raise RuntimeError('Testlib hash mismatch')
