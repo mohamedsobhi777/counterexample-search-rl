@@ -1,0 +1,227 @@
+{
+  "actual_full_bank_generator_seconds": 30.326070758048445,
+  "all_positive_findings_audited": true,
+  "audit_reports": [
+    {
+      "path": "reports/published-generator-findings-supported-audit-v1.json",
+      "sha256": "459d0541e4bc80fd5c247c3c0d78cb9d67468aa7abd8b98e639f6a12867a4c87"
+    },
+    {
+      "path": "reports/published-generator-findings-extended-audit-v1.json",
+      "sha256": "bad7cee9aebcc64390ac541d55f6b656ce62fa9e2671b5e16d886306e4f22a51"
+    },
+    {
+      "path": "reports/published-generator-findings-wizard-audit-v1.json",
+      "sha256": "9ae7f7e8ac08a3265feb87cee480e5cd038d080a0cf92f80d70b2630bde53160"
+    }
+  ],
+  "audited_findings": 87,
+  "by_budget": {
+    "32": {
+      "by_problem": {
+        "1030_E": {
+          "eligible": 6,
+          "found": 6
+        },
+        "1053_C": {
+          "eligible": 6,
+          "found": 0
+        },
+        "1107_D": {
+          "eligible": 6,
+          "found": 6
+        },
+        "1129_A2": {
+          "eligible": 6,
+          "found": 3
+        },
+        "1195_D2": {
+          "eligible": 6,
+          "found": 6
+        },
+        "1227_A": {
+          "eligible": 6,
+          "found": 6
+        },
+        "1334_D": {
+          "eligible": 6,
+          "found": 6
+        },
+        "167_C": {
+          "eligible": 6,
+          "found": 6
+        },
+        "331_E2": {
+          "eligible": 6,
+          "found": 2
+        },
+        "379_A": {
+          "eligible": 6,
+          "found": 5
+        },
+        "39_H": {
+          "eligible": 6,
+          "found": 6
+        },
+        "425_D": {
+          "eligible": 6,
+          "found": 0
+        },
+        "544_E": {
+          "eligible": 6,
+          "found": 3
+        },
+        "662_C": {
+          "eligible": 6,
+          "found": 5
+        },
+        "709_E": {
+          "eligible": 6,
+          "found": 6
+        },
+        "820_A": {
+          "eligible": 6,
+          "found": 6
+        },
+        "915_A": {
+          "eligible": 4,
+          "found": 4
+        },
+        "938_B": {
+          "eligible": 6,
+          "found": 6
+        },
+        "990_E": {
+          "eligible": 6,
+          "found": 5
+        }
+      },
+      "eligible": 112,
+      "executions": {
+        "candidate_runs": 712,
+        "checker_runs": 1403,
+        "reference_runs": 1424,
+        "validator_runs": 748
+      },
+      "found": 87,
+      "hypothetical_unshared_generator_seconds": 77.9635126828216,
+      "judging_wall_seconds": 3036.1893997727893,
+      "proposal_slots": 1295,
+      "shared_bank_prefix_generator_seconds": 30.326070758048445,
+      "status_counts": {
+        "accepted": 604,
+        "candidate_runtime_error": 16,
+        "candidate_timeout": 5,
+        "generator_output_limit": 547,
+        "invalid_input": 36,
+        "wrong_answer": 87
+      }
+    },
+    "4": {
+      "by_problem": {
+        "1030_E": {
+          "eligible": 6,
+          "found": 6
+        },
+        "1053_C": {
+          "eligible": 6,
+          "found": 0
+        },
+        "1107_D": {
+          "eligible": 6,
+          "found": 1
+        },
+        "1129_A2": {
+          "eligible": 6,
+          "found": 1
+        },
+        "1195_D2": {
+          "eligible": 6,
+          "found": 5
+        },
+        "1227_A": {
+          "eligible": 6,
+          "found": 0
+        },
+        "1334_D": {
+          "eligible": 6,
+          "found": 6
+        },
+        "167_C": {
+          "eligible": 6,
+          "found": 5
+        },
+        "331_E2": {
+          "eligible": 6,
+          "found": 2
+        },
+        "379_A": {
+          "eligible": 6,
+          "found": 0
+        },
+        "39_H": {
+          "eligible": 6,
+          "found": 4
+        },
+        "425_D": {
+          "eligible": 6,
+          "found": 0
+        },
+        "544_E": {
+          "eligible": 6,
+          "found": 2
+        },
+        "662_C": {
+          "eligible": 6,
+          "found": 5
+        },
+        "709_E": {
+          "eligible": 6,
+          "found": 3
+        },
+        "820_A": {
+          "eligible": 6,
+          "found": 1
+        },
+        "915_A": {
+          "eligible": 4,
+          "found": 0
+        },
+        "938_B": {
+          "eligible": 6,
+          "found": 6
+        },
+        "990_E": {
+          "eligible": 6,
+          "found": 3
+        }
+      },
+      "eligible": 112,
+      "executions": {
+        "candidate_runs": 213,
+        "checker_runs": 423,
+        "reference_runs": 426,
+        "validator_runs": 225
+      },
+      "found": 50,
+      "hypothetical_unshared_generator_seconds": 15.118027243763208,
+      "judging_wall_seconds": 903.255823535379,
+      "proposal_slots": 333,
+      "shared_bank_prefix_generator_seconds": 3.651891858316958,
+      "status_counts": {
+        "accepted": 160,
+        "candidate_runtime_error": 2,
+        "candidate_timeout": 1,
+        "generator_output_limit": 108,
+        "invalid_input": 12,
+        "wrong_answer": 50
+      }
+    }
+  },
+  "judged_summary_sha256": "b762530a331fc42e2c908f0f1859848076f8f158d8bd9531f26d20187ec3af11",
+  "manifest_sha256": "e5902a8581a35c329007a28f18e4f4f58ff398031bfa706b71b5891a1d18984d",
+  "note": "All positive findings have independent constraint/expected-output checks and 20 normal-exit wrong-answer repeats. This targeted audit does not prove general validator validity or program determinism. Published generator access and construction selection bias remain limitations; actual shared generation cost and per-candidate judge work are separate.",
+  "repeats_per_finding": 20,
+  "role": "audited_published_generator_validation",
+  "source_summary_sha256": "dc4e3a31e5357dbf53232b2a15ee18175992b151df33816e1ce523e26cef17a4"
+}

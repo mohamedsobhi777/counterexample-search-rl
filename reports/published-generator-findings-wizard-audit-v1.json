@@ -1,0 +1,1139 @@
+{
+  "audit_script_sha256": "9c8328db1592bb10e19f4b87edc4e6196641cc3c6ed6d86a927a52c18f64f7e7",
+  "findings": [
+    {
+      "constraints_checked": true,
+      "id": "167_C",
+      "independent_expected_tokens": [
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second"
+      ],
+      "input": "100\n31371 615304\n414361 23379\n222890 315766\n923231 363611\n938562 846067\n800299 146271\n507551 912076\n769999 645416\n615809 432896\n872546 840889\n848890 471964\n683864 353883\n719330 610403\n759896 562427\n818600 810872\n254726 502432\n776180 990492\n475340 72910\n146846 287592\n436700 778487\n584063 857308\n749577 182670\n310433 874835\n709517 904919\n430787 729623\n997170 570919\n485907 747237\n648796 742866\n684625 781878\n143436 896636\n538877 142989\n207561 510641\n669167 474216\n852323 653404\n244212 645982\n767379 445799\n595747 864689\n706047 181710\n840191 78516\n997862 626102\n572388 83615\n495321 104446\n533868 750178\n99030 559588\n460789 935089\n149858 116569\n72554 309241\n719309 131206\n98255 765576\n335900 640842\n741884 972880\n292335 714735\n516141 341764\n642222 198197\n824024 430338\n682012 987943\n77847 959983\n922122 712252\n611502 500749\n843497 304769\n834779 784067\n424565 810127\n38472 801225\n871061 531957\n462653 994227\n531214 356730\n761285 777353\n169124 316777\n385428 173886\n454509 813106\n193292 699636\n247067 679433\n871455 935197\n245058 504396\n786381 927134\n404612 478644\n152261 199376\n230710 279613\n814926 244468\n762293 23744\n8908 920023\n913362 266938\n58611 628795\n876580 697848\n799392 211117\n649548 346016\n504023 791255\n416613 926204\n428417 164080\n203733 111026\n696935 495127\n530434 256502\n392476 220892\n72631 987261\n528980 794596\n549112 683636\n425007 448431\n196185 872645\n499157 986525\n882624 153031\n",
+      "judged_file_sha256": "12b11007e0e7db4c15f0a625393f2e3d3ef17374d94e960e6dfb092596133c04",
+      "pool_file_sha256": "653252b19c239780e44c590e9ade6f1962a4b36f79b916c96ee92345b3bab827",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "2848569fd7eb1acf758566dce4a57240448a27b9d2ed761ab539f6d26abccc1e"
+    },
+    {
+      "constraints_checked": true,
+      "id": "167_C",
+      "independent_expected_tokens": [
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "Second",
+        "Second"
+      ],
+      "input": "10\n591286729879 956722026041\n4807526976 7778742049\n610 987\n9227465 14930352\n1836311903 2971215073\n63245986 102334155\n75025 121393\n3524578 5702887\n6557470319842 10610209857723\n3524578 5702887\n",
+      "judged_file_sha256": "12b11007e0e7db4c15f0a625393f2e3d3ef17374d94e960e6dfb092596133c04",
+      "pool_file_sha256": "653252b19c239780e44c590e9ade6f1962a4b36f79b916c96ee92345b3bab827",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "339a1d83beef69f7604d498070c88e3898402d71325f46b01d457988676deb8f"
+    },
+    {
+      "constraints_checked": true,
+      "id": "167_C",
+      "independent_expected_tokens": [
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second"
+      ],
+      "input": "100\n31371 615304\n414361 23379\n222890 315766\n923231 363611\n938562 846067\n800299 146271\n507551 912076\n769999 645416\n615809 432896\n872546 840889\n848890 471964\n683864 353883\n719330 610403\n759896 562427\n818600 810872\n254726 502432\n776180 990492\n475340 72910\n146846 287592\n436700 778487\n584063 857308\n749577 182670\n310433 874835\n709517 904919\n430787 729623\n997170 570919\n485907 747237\n648796 742866\n684625 781878\n143436 896636\n538877 142989\n207561 510641\n669167 474216\n852323 653404\n244212 645982\n767379 445799\n595747 864689\n706047 181710\n840191 78516\n997862 626102\n572388 83615\n495321 104446\n533868 750178\n99030 559588\n460789 935089\n149858 116569\n72554 309241\n719309 131206\n98255 765576\n335900 640842\n741884 972880\n292335 714735\n516141 341764\n642222 198197\n824024 430338\n682012 987943\n77847 959983\n922122 712252\n611502 500749\n843497 304769\n834779 784067\n424565 810127\n38472 801225\n871061 531957\n462653 994227\n531214 356730\n761285 777353\n169124 316777\n385428 173886\n454509 813106\n193292 699636\n247067 679433\n871455 935197\n245058 504396\n786381 927134\n404612 478644\n152261 199376\n230710 279613\n814926 244468\n762293 23744\n8908 920023\n913362 266938\n58611 628795\n876580 697848\n799392 211117\n649548 346016\n504023 791255\n416613 926204\n428417 164080\n203733 111026\n696935 495127\n530434 256502\n392476 220892\n72631 987261\n528980 794596\n549112 683636\n425007 448431\n196185 872645\n499157 986525\n882624 153031\n",
+      "judged_file_sha256": "12b11007e0e7db4c15f0a625393f2e3d3ef17374d94e960e6dfb092596133c04",
+      "pool_file_sha256": "653252b19c239780e44c590e9ade6f1962a4b36f79b916c96ee92345b3bab827",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nSecond\nFirst\nSecond\nSecond\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "6643ae11ea98cbf0e2b4755754990248cb6e90798af7279289f08a09e1cbff6b"
+    },
+    {
+      "constraints_checked": true,
+      "id": "167_C",
+      "independent_expected_tokens": [
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "Second",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First",
+        "First"
+      ],
+      "input": "100\n385 510371007520277962\n450 548304148985631233\n563 902569796958251167\n348 789744166159524050\n741 594862484101815574\n806 967392001574199340\n301 834072630246264992\n899 849485937741073995\n652 686700614866714193\n471 888084674857185640\n861 954246256745809902\n103 528098616245401751\n586 664227672666267078\n398 666397161873239019\n13 788640581573982141\n691 566865967436098869\n678 570409538572475828\n876 502035872026970181\n178 633404860304359359\n184 725366952964363183\n461 920155441597144825\n867 661718351264096547\n490 857664035576776130\n508 929648364563774962\n99 541662863569981561\n837 507499561157329808\n878 851367151910946246\n967 877826099005798431\n377 912739982291058516\n586 831614027842272969\n130 715444849948844577\n155 678696041296054972\n564 920218316010602722\n261 933573776338151028\n45 625167071775789019\n698 880621618381177164\n25 617156417029646329\n432 729840450523060324\n297 972336244747352322\n333 591773386262009358\n766 548997355813083009\n909 737177134336219474\n745 888560192189677189\n195 756792181361525512\n262 961892470848504336\n2 815919831246543862\n671 981210446874884203\n361 652254674133985571\n656 585311455149289589\n514 733758407364276343\n473 684264123930330701\n358 817518866950919530\n347 790977603243706309\n710 788180553155806596\n365 691741932235745602\n13 638085814027367615\n555 845473431894559120\n719 779776111966710288\n366 816272388166846178\n330 695902560325540894\n725 883204685953213268\n889 881303167331556709\n168 741011392022706440\n556 745744825111337200\n756 626073619075251980\n982 610222627295190766\n556 591436431369837984\n336 658135994585284823\n819 931752014498370274\n458 715816039355956840\n352 578864031048197895\n733 681152553720398259\n812 953289587507081534\n851 654758998482460764\n924 909481156206605482\n550 921369606935741524\n684 570302584496232444\n120 840062933661319344\n720 803319377500091913\n950 841972284909219310\n451 568073120620729185\n123 838306765019365116\n673 999435569085404590\n641 740395348105015845\n669 593992647790558173\n183 542653737005945130\n843 991915871505688238\n321 501553076372079097\n686 832909394683801965\n844 614176633659221824\n856 712169604103920157\n577 936496455737462958\n893 640623596693338715\n122 782571159054416801\n193 821154548278742910\n876 595760464510411706\n916 526178690401243974\n978 953401634370478867\n644 747847665779451008\n545 703941664188162802\n",
+      "judged_file_sha256": "12b11007e0e7db4c15f0a625393f2e3d3ef17374d94e960e6dfb092596133c04",
+      "pool_file_sha256": "653252b19c239780e44c590e9ade6f1962a4b36f79b916c96ee92345b3bab827",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nSecond\nFirst\nFirst\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\nSecond\nFirst\nFirst\nFirst\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "70ca36131ef694c1f4aa04e1aff1e6dae0e78bdfea2e5acf3cae509349585273"
+    },
+    {
+      "constraints_checked": true,
+      "id": "167_C",
+      "independent_expected_tokens": [
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "Second",
+        "Second"
+      ],
+      "input": "10\n591286729879 956722026041\n4807526976 7778742049\n610 987\n9227465 14930352\n1836311903 2971215073\n63245986 102334155\n75025 121393\n3524578 5702887\n6557470319842 10610209857723\n3524578 5702887\n",
+      "judged_file_sha256": "12b11007e0e7db4c15f0a625393f2e3d3ef17374d94e960e6dfb092596133c04",
+      "pool_file_sha256": "653252b19c239780e44c590e9ade6f1962a4b36f79b916c96ee92345b3bab827",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "Second\nFirst\nSecond\nSecond\nFirst\nSecond\nSecond\nSecond\nFirst\nSecond\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "9f22d5cff607bd614899577be9d98b3b7ddde49f9bdc9e9e1f8d5ad1b5c3ed0f"
+    },
+    {
+      "constraints_checked": true,
+      "id": "167_C",
+      "independent_expected_tokens": [
+        "First",
+        "First",
+        "Second",
+        "Second",
+        "First",
+        "Second",
+        "Second",
+        "Second",
+        "Second",
+        "Second"
+      ],
+      "input": "10\n591286729879 956722026041\n4807526976 7778742049\n610 987\n9227465 14930352\n1836311903 2971215073\n63245986 102334155\n75025 121393\n3524578 5702887\n6557470319842 10610209857723\n3524578 5702887\n",
+      "judged_file_sha256": "12b11007e0e7db4c15f0a625393f2e3d3ef17374d94e960e6dfb092596133c04",
+      "pool_file_sha256": "653252b19c239780e44c590e9ade6f1962a4b36f79b916c96ee92345b3bab827",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "status": "ok",
+          "stdout": "First\nSecond\nSecond\nFirst\nFirst\nSecond\nFirst\nSecond\nSecond\nSecond\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "source_sha256": "e36cf19ebd577f0bb2beae59177ed3c54e0d05f84e0ac47ea7508a1cfe65e3fd"
+    }
+  ],
+  "judged": "outputs/published-generator-findings-v1",
+  "note": "Post-hoc diagnostic on selected tasks; bounded independent oracles and 20 repeated executions. Not a benchmark-wide efficacy claim or proof of determinism.",
+  "role": "targeted_model_findings_audit",
+  "tasks_requested": [
+    "167_C"
+  ]
+}
