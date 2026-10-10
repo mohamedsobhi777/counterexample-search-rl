@@ -16,23 +16,24 @@ All discovery counts below use the same 112 screened candidates on 19 problems. 
 
 | Checkpoint / search | Completed attempts | Found / 112 | Generated tokens | Generation seconds |
 |---|---:|---:|---:|---:|
-| Untrained / feedback | 3 of 4 | 15 | 9,156 | 460.6 |
-| Untrained / independent | 3 of 4 | 7 | 9,624 | 488.5 |
+| Untrained / feedback | 4 of 4 | 18 | 11,983 | 606.9 |
+| Untrained / independent | 4 of 4 | 11 | 12,766 | 647.9 |
 | Repaired SFT / feedback | 2 of 4 | 22 | 6,509 | 652.5 |
 | Repaired SFT / independent | 2 of 4 | 22 | 8,370 | 818.4 |
 | One-step RLOO | 1 | 18 | 5,709 | 550.5 |
 | One-step successful NLL | 1 | 16 | 4,428 | 430.8 |
 | Matched human-source SFT | 1 | 10 | 2,641 | 263.5 |
+| Matched mutation-source SFT | 1 | 13 | 8,990 | 894.4 |
 
 Repaired-SFT and untrained first attempts find 19 and five respectively (3,519 versus 3,280 generated tokens). The same-checkpoint independent and feedback first actions match exactly. A later fresh-runtime replay reproduces all 112 repaired-SFT predictions and all 112 program judgments except timing. Original outputs and audits are preserved.
 
-Three-attempt untrained feedback minus independent sampling: +7.02 percentage points in equal-weight problem means, descriptive paired-bootstrap 95% interval [1.75, 13.16]. At two attempts the counts were 11 versus six and the interval included zero. These correlated prefix comparisons are exploratory, not confirmatory tests or the finished four-attempt result. See `reports/base-three-attempt-feedback-comparison-v1.json`.
+Completed four-attempt untrained feedback minus independent sampling: +6.14 percentage points in equal-weight problem means, descriptive paired-bootstrap 95% interval [0.00, 13.16]. Counts are 18 versus 11. All seven newly found fourth-attempt cases pass their bounded independent checks and 20 repeats. The third-attempt prefix gave +7.02 points [1.75, 13.16]; earlier correlated prefixes are exploratory and do not supersede the finished endpoint. See `reports/base-four-attempt-feedback-comparison-v1.json`.
 
 Two-attempt repaired-SFT feedback minus independent: +0.44 points, interval [-4.39, 5.26]. Both find 22, on different candidates; unequal candidate counts per problem explain the nonzero problem-weighted difference. Lower generated-token cost in this prefix does not establish a general feedback benefit. See `reports/sft-two-attempt-feedback-comparison-v1.json`.
 
 One-step RLOO minus successful-NLL: +1.75 points [-1.75, 5.26]; RLOO minus initial SFT: -0.88 [-4.39, 2.63]; NLL minus initial SFT: -2.63 [-5.26, 0.00]. All intervals include zero. Equal maximum action caps do not imply equal realized costs. See the three `reports/one-step-*-v1.json` files.
 
-The matched mutation-source model has completed inference: 8,990 generated tokens, 894.4476 seconds, three capped responses. Its predictions are downloaded and hash-verified; program judging remains active. Do not infer a source effect from the human-only discovery count or from inference cost alone. The companion comparison wrapper binds both checkpoints, training recipes/reports, and original evaluation manifests to the frozen source protocol.
+The matched source comparison is complete and audited: human 10/112, mutation 13/112. Mutation minus human is +2.63 problem-mean percentage points, descriptive 95% interval [-5.26, 10.53]. Every positive passes an independent bounded check and 20 repeats. Equal examples do not equalize training or inference tokens; no general source advantage is established. The companion audited comparison binds frozen checkpoint/training/evaluation identities and complete positive-finding audits. W&B: https://wandb.ai/mohamedsobhi777/human-bug-transfer/runs/aqiik561.
 
 Earlier initial-SFT two-by-two prompt results remain preserved: original prompt base/SFT 0/11 discoveries, public-pass prompt 6/13, after screening. That earlier public-pass comparison uses unequal realized token costs (3,309/7,071). Do not merge these runs with the repaired-prompt conditions. See the experiment log and original reports.
 
@@ -44,14 +45,16 @@ RLOO completed one full-batch on-policy AdamW step at learning rate 1e-6, sequen
 
 ## Active jobs and next actions
 
-1. Owned `icips-controls-v1` A100 runs the untrained reasoning baseline in `/content/icips-reasoning/base-thinking-round-000`. It uses the same user prompts/candidates/seed, documented thinking sampling settings, and one 8,192-token action. It is a different inference strategy, not an isolated thinking ablation. Preserve raw token IDs/output and charge every token. Run `scripts/verify_reasoning_predictions.py` on the completed download before judging. Seven boundary tests, eight existing comparison tests, and a pinned-tokenizer check pass. This longer run is still active; no discovery result is available.
-2. Owned `icips-source-study-v1` A100 now runs repaired-SFT feedback attempt three (`sft-repaired-feedback-round-002`, 90 requests). Both untrained fourth-attempt inference runs are completed and hash-verified; feedback is in local judging at `outputs/episodes-base-feedback-v1/round-004`, and the independent result archive is being downloaded to `outputs/episodes-base-independent-v1/inference-003` before its final judging. Mutation-source first-attempt judging is active at `outputs/episodes-source-mutation-v1/round-001`.
-3. The original repaired-SFT adapter is hash-verified at `/content/initial-adapter` on the source-study VM. Its third feedback-attempt bundle is uploaded as `/content/sft-feedback-inference-request-002.tar.gz` and running. The independent third-attempt bundle is prepared locally in `outputs/episodes-sft-repaired-independent-v1/inference-request-002.tar.gz`, with 90 requests; upload and run it after the feedback result is secured. Complete all four attempts and their audits.
-4. Finish the paired source comparison, then add explicit full-token/target-token controls, model-generated sources, and repeated seeds. The full-human development SFT is not a matched source condition.
+1. Owned `icips-controls-v1` A100 runs the untrained reasoning baseline in `/content/icips-reasoning/base-thinking-round-000`. It uses the same user prompts/candidates/seed, documented thinking sampling settings, and one 8,192-token action. It is a different inference strategy, not an isolated thinking ablation. Preserve raw token IDs/output and charge every token. Run `scripts/verify_reasoning_predictions.py` on the completed download before judging. Seven boundary tests, eight existing comparison tests, and a pinned-tokenizer check pass. The CLI observation connection was lost, but subsequent saved-file observations advanced from three to four completed predictions and read-only GPU inspection showed activity. Preserve the same running job; do not restart from a client disconnect. No discovery result is available.
+2. Owned `icips-source-study-v1` A100 now runs repaired-SFT independent attempt three (`sft-repaired-independent-round-002`, 90 requests). Feedback attempt three completed inference and its hash-checked archive is secured in `outputs/episodes-sft-repaired-feedback-v1/inference-002`; local judging is active toward `round-003`. The original repaired-SFT adapter is verified at `/content/initial-adapter`. Complete both fourth attempts and their audits after these results.
+3. Both untrained four-attempt conditions and the matched source first-attempt comparison are finished and audited. Preserve all original prefix reports.
+4. Add explicit full-token/target-token source controls, model-generated sources, and repeated seeds. The full-human development SFT is not a matched source condition.
 5. Freeze and run extended RL with fresh on-policy samples, preserved optimizer state where applicable, and a documented successful-trajectory control. Do not reuse the one-step batch as fresh on-policy data. Complete reasoning and larger-budget controls alongside training.
 6. Expand the benchmark, audit remaining statement/validator semantics, freeze final evaluation decisions, execute final evaluation, and prepare the reproducibility release and supported-problem demo. Public release/submission is not part of routine private synchronization.
 
 ## Evidence links
+
+- [Completed four-attempt untrained comparison](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/3wrvsig1)
 
 - [Three-attempt untrained comparison](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/s090bnom)
 - [Two-attempt SFT comparison](https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/zepsnaw9)

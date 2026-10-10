@@ -115,3 +115,10 @@ The third attempt adds four discoveries (1107_D, 1227_A, 709_E, 938_B), all inde
 Independent sampling adds one verified 1195_D2 failure for cumulative 7/112; its new finding passes the independent oracle and 20 repeats. Cumulative independent costs are 9,624 generated tokens, 387,804 prompt tokens, and 488.5425 seconds. Feedback has 15/112 at the same attempt prefix; equal-weight problem-mean difference +7.02 percentage points, descriptive paired-bootstrap interval [1.75, 13.16]. These prefix comparisons are exploratory and correlated, not confirmatory significance tests. The fourth feedback attempt is secured locally and being judged; fourth independent inference is active.
 
 Preserved the exact intermediate auditor used for the SFT independent second-attempt findings: reconstructed bytes match the original recorded SHA-256 `29d17b142265ae1fa1dc350181c92f32a9308dee57e13784f9ba72a17fc78aa8` after removing only the subsequently added prize-assignment oracle. The immutable snapshot and derivation report are archived in W&B run h2fr1cw1. No finding was rerun or changed.
+
+
+## Completed untrained four-attempt endpoint
+
+Feedback finds 18/112 and independent sampling 11/112. The final rounds add three and four findings respectively; all seven pass independent bounded semantic checks and 20 normal-exit wrong-answer repeats. Final problem-mean difference +6.14 points, paired problem-bootstrap 95% interval [0.00, 13.16], conditional on one development seed. Feedback uses 11,983 generated / 574,770 prompt tokens and 606.8799 seconds; independent uses 12,766 / 513,503 and 647.9136 seconds. Earlier prefixes remain immutable and exploratory. The final interval includes zero, unlike the preceding prefix.
+
+Matched source validation in the companion project is audited: human 10/112, mutation 13/112, +2.63 points [-5.26, 10.53], unequal training and inference token costs. Its audit-bound report is logged at https://wandb.ai/mohamedsobhi777/human-bug-transfer/runs/aqiik561.
