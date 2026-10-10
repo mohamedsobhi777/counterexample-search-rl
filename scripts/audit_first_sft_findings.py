@@ -154,6 +154,32 @@ def squares(test):
     return [str(count)]
 
 
+def centroid_cut_enumeration(n, edges):
+    # Root independently at every proposed centroid. A single edit can help
+    # only by cutting a piece out of its unique oversized component. Enumerate
+    # every possible such cut, then attach the piece directly to the root.
+    assert 2 <= n <= 2000 and len(edges)==n-1
+    adjacency=[[] for _ in range(n)]
+    for u,v in edges: adjacency[u].append(v);adjacency[v].append(u)
+    answers=[];half=n//2
+    for root in range(n):
+        parent=[-2]*n;parent[root]=-1;order=[root];branch=[-1]*n
+        for u in order:
+            for v in adjacency[u]:
+                if v==parent[u]:continue
+                assert parent[v]==-2  # Reject cycles, even if disconnected.
+                parent[v]=u;branch[v]=v if u==root else branch[u];order.append(v)
+        assert len(order)==n
+        size=[1]*n
+        for u in reversed(order[1:]):size[parent[u]]+=size[u]
+        big=[v for v in adjacency[root] if size[v]>half]
+        if not big:answers.append(1);continue
+        assert len(big)==1
+        b=big[0]
+        answers.append(int(any(branch[v]==b and size[b]-half<=size[v]<=half for v in order[1:])))
+    return answers
+
+
 def centroids(test):
     # The missing formula in the archived statement is n/2, independently
     # inspected in the original Codeforces formula image:
@@ -163,7 +189,8 @@ def centroids(test):
     for line in lines[1:]:
         u, v = map(int, line.split()); assert 1 <= u <= n and 1 <= v <= n and u != v
         edges.add(tuple(sorted((u-1, v-1))))
-    assert len(edges) == n-1 and n <= 12
+    assert len(edges) == n-1
+    if n > 12: return list(map(str,centroid_cut_enumeration(n,edges)))
     def components(es, removed=None):
         remaining = set(range(n))-{removed}; sizes = []
         while remaining:
@@ -213,7 +240,12 @@ def lamps(test):
     blocked = list(map(int, lines[1].split())); costs = list(map(int, lines[2].split()))
     assert 1 <= k <= n <= 10**6 and 0 <= m <= n and len(blocked) == m and len(costs) == k
     assert all(0 <= x < n for x in blocked) and all(x < y for x, y in zip(blocked, blocked[1:]))
-    assert all(1 <= c <= 10**6 for c in costs) and n <= 500 and k <= 100
+    assert all(1 <= c <= 10**6 for c in costs)
+    if not blocked:
+        # Fixed power p covers at most p distance per lamp. Placing at
+        # 0,p,2p,... attains that lower bound when every position is allowed.
+        return [str(min(((n+power-1)//power)*cost for power,cost in enumerate(costs,1)))]
+    assert n <= 500 and k <= 100
     if n > 14:
         return lamps_dynamic(n, set(blocked), costs)
     allowed = [x for x in range(n) if x not in blocked]; best = None
@@ -366,12 +398,22 @@ def toy_train(test):
     return answers
 
 
+def prize_split_scan(positions):
+    # Crossed assignments can be uncrossed: replacing left->y,right->x for
+    # x<y by left->x,right->y never increases either runner's distance.
+    # Thus some optimum has a prefix for the left runner and suffix for right.
+    return min(max(positions[k-1]-1 if k else 0,
+                   1000000-positions[k] if k<len(positions) else 0)
+               for k in range(len(positions)+1))
+
+
 def prizes(test):
     values = list(map(int, test.split())); n = values[0]; positions = values[1:]
     assert 1 <= n <= 100000 and len(positions) == n
     assert all(2 <= x <= 999999 for x in positions)
     assert all(a < b for a,b in zip(positions, positions[1:]))
-    assert n <= 18  # Enumerate every assignment to the two endpoint runners.
+    if n > 18: return [str(prize_split_scan(positions))]
+    # Enumerate every assignment for small inputs as an independent check.
     best = 1000000
     for mask in range(1 << n):
         left = max((x-1 for i,x in enumerate(positions) if mask & (1 << i)), default=0)

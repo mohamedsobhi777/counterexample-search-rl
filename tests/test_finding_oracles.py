@@ -159,3 +159,22 @@ def test_remembering_identical_rows_and_single_column_certificates():
     assert oracles['remembering_certificates']('4 1\na\na\nb\nb\n7\n3\n2\n5\n') == ['5']
     assert oracles['remembering_certificates']('4 5\nabcde\nabcde\nabcde\nabcde\n1 1 1 1 1\n1 1 1 1 1\n1 1 1 1 1\n1 1 1 1 1\n') == ['3']
     assert oracles['table_flips']('20 1\n'+'1\n'*20) == ['0']
+
+
+def test_centroid_cut_search_matches_all_rewirings_on_small_trees():
+    graphs=[(4,{(0,1),(0,2),(0,3)}),(5,{(0,1),(1,2),(2,3),(3,4)}),
+            (6,{(0,1),(1,2),(1,3),(3,4),(3,5)})]
+    for n,edges in graphs:
+        text=str(n)+'\n'+''.join(f'{a+1} {b+1}\n' for a,b in sorted(edges))
+        assert list(map(str,oracles['centroid_cut_enumeration'](n,edges))) == oracles['centroids'](text)
+    assert oracles['centroid_cut_enumeration'](1000,{(0,i) for i in range(1,1000)}) == [1]+[0]*999
+    with pytest.raises(AssertionError):oracles['centroid_cut_enumeration'](4,{(0,1),(1,2),(0,2)})
+
+
+def test_prize_split_scan_matches_every_assignment():
+    import itertools
+    for n in range(1,5):
+        for positions in itertools.combinations([2,3,499999,500000,500001,999998],n):
+            text=str(n)+'\n'+' '.join(map(str,positions))+'\n'
+            assert [str(oracles['prize_split_scan'](positions))] == oracles['prizes'](text)
+    assert oracles['lamps']('100000 0 2\n\n5 7\n') == ['350000']
