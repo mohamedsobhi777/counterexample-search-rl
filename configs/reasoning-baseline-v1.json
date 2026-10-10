@@ -1,0 +1,19 @@
+{
+  "role": "reasoning_validation_protocol",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "adapter_sha256": null,
+  "seed": 20261010,
+  "expected_candidates": 112,
+  "max_attempts": 1,
+  "max_generated_tokens": 8192,
+  "per_attempt_tokens": 8192,
+  "max_context_tokens": 16384,
+  "enable_thinking": true,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0,
+  "answer_boundary": "last_end_think_token_required",
+  "note": "One untrained reasoning-enabled development attempt. Charge every generated token, including reasoning and EOS. Same screened candidates and user prompts; different sampling and action allowance from the non-thinking baseline, not a single-factor ablation. No final-test execution."
+}
