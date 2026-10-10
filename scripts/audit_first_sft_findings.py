@@ -422,6 +422,17 @@ def prizes(test):
     return [str(best)]
 
 
+def wizard_quotient_game(a,b):
+    # See docs/wizard-game-audit-proof.md. The modulo move reaches the next
+    # Euclidean state. If that state wins, legal power subtractions induce a
+    # subtraction game on the quotient, with proved odd/even residue classes.
+    if a==0 or b==0:return False
+    a,b=sorted((a,b));q,r=divmod(b,a)
+    if not wizard_quotient_game(r,a):return True
+    if a%2:return q%2==0
+    return (q%(a+1))%2==0
+
+
 def wizard_game(test):
     # Enumerate actual legal moves; the first spell subtracts a**k, not a*k.
     # Primary statement: https://codeforces.com/problemset/problem/167/C
@@ -430,7 +441,9 @@ def wizard_game(test):
     assert 1 <= t <= 10000 and len(values) == 1+2*t
     pairs = list(zip(values[1::2], values[2::2]))
     assert all(0 <= a <= 10**18 and 0 <= b <= 10**18 for a,b in pairs)
-    assert t <= 100 and all(max(a,b) <= 100 for a,b in pairs)
+    assert t <= 100
+    if any(max(a,b)>100 for a,b in pairs):
+        return ['First' if wizard_quotient_game(a,b) else 'Second' for a,b in pairs]
     @lru_cache(None)
     def wins(a,b):
         a,b = sorted((a,b))

@@ -186,3 +186,13 @@ def test_deja_vu_literal_walks_and_length_convention():
     assert oracles['deja_vu_walks']('2 1\n1 2 2 1 2\n') == ['1','0','0','0']
     assert oracles['deja_vu_walks']('1 0\n') == ['0','0']
     with pytest.raises(AssertionError): oracles['deja_vu_walks']('3 2\n1 2 0\n2 1 0\n')
+
+
+def test_wizard_quotient_characterization_matches_exhaustive_games():
+    pairs=[(a,b) for a in range(61) for b in range(61)]
+    for start in range(0,len(pairs),100):
+        batch=pairs[start:start+100]
+        text=str(len(batch))+'\n'+''.join(f'{a} {b}\n' for a,b in batch)
+        expected=oracles['wizard_game'](text)
+        assert expected==['First' if oracles['wizard_quotient_game'](a,b) else 'Second' for a,b in batch]
+    assert oracles['wizard_game']('3\n0 1000000000000000000\n1 1000000000000000000\n1000000000000000000 1000000000000000000\n') == ['Second','First','First']
