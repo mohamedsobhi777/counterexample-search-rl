@@ -145,3 +145,10 @@ def test_large_bounded_toy_train_single_delivery():
     result=oracles['toy_train']('1000 1\n324 833\n')
     assert len(result)==1000
     assert [result[i] for i in [0,323,324,999]] == ['832','509','1508','833']
+
+
+def test_remembering_zero_cost_certificate_and_constraints():
+    assert oracles['remembering_zero_cost']('3 3\nabc\nada\nssa\n1 1 1\n1 1 1\n1 1 1\n') == ['0']
+    assert oracles['remembering_zero_cost']('1 1\na\n1000000\n') == ['0']
+    with pytest.raises(AssertionError): oracles['remembering_zero_cost']('2 1\na\na\n1\n1\n')
+    with pytest.raises(AssertionError): oracles['remembering_zero_cost']('1 1\na\n-1\n')
