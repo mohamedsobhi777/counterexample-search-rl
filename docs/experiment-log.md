@@ -152,3 +152,15 @@ Feedback reaches 31/112 after all four attempts; four new findings each pass bou
 Conventional judging finds 50/112 at four slots and 87/112 at 32. The new trace verifier passes on the full real output, checking coverage, stop rules, identities, flags, and arithmetic. Independent positive audits remain incomplete; do not label the full 87 fully audited. Twelve supported tasks with 62 findings are now in 20-repeat auditing. Oracle extensions use exact single-column/identical-string and one-dimensional bit-table certificates; all 20 tests pass. Larger inputs outside current oracle bounds remain explicit audit work. Raw conventional counts are stronger than model counts despite generator-access and construction-bias caveats; they must not be suppressed.
 
 The conventional-baseline artifact upload initially failed because report and config both used `published-generator-validation-v1.json`. No local files were lost. The logger now disambiguates colliding names and preserves their source paths; the retry run `x2hb04j2` completes with the report, frozen config, and full raw generator/judge archive. Failed run `ykcyq3j2` is retained.
+
+
+## All conventional findings independently audited
+
+The three completed batches cover exactly 87 positives (62+19+6), each with an independent expected-output/constraint check and 20 normal-exit wrong-answer repeats. Binding the audit reports to the original hashed traces passes; an actual 19-repeat mutation is rejected without writing an audited report. The canonical audited result is logged at https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/shqi8ah2.
+
+Larger inputs are checked through exhaustive cut enumeration for centroids, a proved uncrossing reduction for prizes, the no-blocked-position lamp bound, bounded literal walk/vision enumeration for 331_E2, and a documented quotient-game proof for 167_C. The game characterization matches exhaustive minimax on 3,721 ordered pairs in 0..60. All 24 oracle tests pass. This is targeted independent checking, not a global guarantee about all problem validators. Auditor script hashes are now captured at batch start; the earlier 62-finding batch's hash already matches its actual committed version.
+
+
+## Final SFT feedback/independent comparison
+
+Both conditions reach 31/112. The independent final round adds three findings on 1053_C, 1195_D2 and 1227_A, each independently checked and repeated 20 times. Feedback minus independent is +0.44 problem-mean percentage points, descriptive 95% interval [-8.33, 10.53], conditional on this split and seed. Independent cumulative generation is 15,508 tokens / 1,536.2276 seconds with 468,348 prompt tokens; feedback is 12,748 / 1,286.9510 with 537,934 prompt tokens. No feedback discovery advantage is established, and lower generated tokens should not be described as uniformly lower total token cost.

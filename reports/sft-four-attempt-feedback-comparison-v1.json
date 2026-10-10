@@ -1,0 +1,1683 @@
+{
+  "attempt_limit": null,
+  "by_attempt": {
+    "1": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1129_A2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1227_A": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "425_D": {
+          "control_found": 3,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "820_A": {
+          "control_found": 3,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 4,
+          "treatment_found": 0
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 19,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        0.0,
+        0.0
+      ],
+      "problem_mean_difference": 0.0,
+      "problems": 19,
+      "treatment_found": 19
+    },
+    "2": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1227_A": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "425_D": {
+          "control_found": 3,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 3,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 22,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.043859649122807015,
+        0.05263157894736842
+      ],
+      "problem_mean_difference": 0.004385964912280702,
+      "problems": 19,
+      "treatment_found": 22
+    },
+    "3": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 3,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 3,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 28,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.061403508771929814,
+        0.05263157894736842
+      ],
+      "problem_mean_difference": -0.004385964912280701,
+      "problems": 19,
+      "treatment_found": 27
+    },
+    "4": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 4,
+          "difference": -0.3333333333333333,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.6666666666666666,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 31,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.08333333333333336,
+        0.10526315789473684
+      ],
+      "problem_mean_difference": 0.004385964912280701,
+      "problems": 19,
+      "treatment_found": 31
+    }
+  },
+  "by_generated_token_cap": {
+    "1024": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 4,
+          "difference": -0.3333333333333333,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.6666666666666666,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 31,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.08333333333333336,
+        0.10526315789473684
+      ],
+      "problem_mean_difference": 0.004385964912280701,
+      "problems": 19,
+      "treatment_found": 31
+    },
+    "128": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.6666666666666666,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 28,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.04824561403508771,
+        0.12280701754385966
+      ],
+      "problem_mean_difference": 0.030701754385964914,
+      "problems": 19,
+      "treatment_found": 31
+    },
+    "2048": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 4,
+          "difference": -0.3333333333333333,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.6666666666666666,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 31,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.08333333333333336,
+        0.10526315789473684
+      ],
+      "problem_mean_difference": 0.004385964912280701,
+      "problems": 19,
+      "treatment_found": 31
+    },
+    "256": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 4,
+          "difference": -0.3333333333333333,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.6666666666666666,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 30,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.07456140350877194,
+        0.11403508771929824
+      ],
+      "problem_mean_difference": 0.013157894736842105,
+      "problems": 19,
+      "treatment_found": 31
+    },
+    "4096": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 4,
+          "difference": -0.3333333333333333,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.6666666666666666,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 31,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.08333333333333336,
+        0.10526315789473684
+      ],
+      "problem_mean_difference": 0.004385964912280701,
+      "problems": 19,
+      "treatment_found": 31
+    },
+    "512": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 4,
+          "difference": -0.3333333333333333,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.6666666666666666,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 31,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.08333333333333336,
+        0.10526315789473684
+      ],
+      "problem_mean_difference": 0.004385964912280701,
+      "problems": 19,
+      "treatment_found": 31
+    },
+    "8192": {
+      "bootstrap_draws": 10000,
+      "bootstrap_seed": 20261010,
+      "by_problem": {
+        "1030_E": {
+          "control_found": 1,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "1053_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1107_D": {
+          "control_found": 2,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1129_A2": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "1195_D2": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "1227_A": {
+          "control_found": 4,
+          "difference": -0.3333333333333333,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "1334_D": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "167_C": {
+          "control_found": 0,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        },
+        "331_E2": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "379_A": {
+          "control_found": 5,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "39_H": {
+          "control_found": 1,
+          "difference": 0.6666666666666666,
+          "eligible": 6,
+          "treatment_found": 5
+        },
+        "425_D": {
+          "control_found": 4,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 3
+        },
+        "544_E": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "662_C": {
+          "control_found": 1,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "709_E": {
+          "control_found": 1,
+          "difference": 0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 2
+        },
+        "820_A": {
+          "control_found": 4,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 4
+        },
+        "915_A": {
+          "control_found": 0,
+          "difference": 0.25,
+          "eligible": 4,
+          "treatment_found": 1
+        },
+        "938_B": {
+          "control_found": 0,
+          "difference": 0.0,
+          "eligible": 6,
+          "treatment_found": 0
+        },
+        "990_E": {
+          "control_found": 2,
+          "difference": -0.16666666666666666,
+          "eligible": 6,
+          "treatment_found": 1
+        }
+      },
+      "control_found": 31,
+      "eligible": 112,
+      "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+      "percentile_95_interval": [
+        -0.08333333333333336,
+        0.10526315789473684
+      ],
+      "problem_mean_difference": 0.004385964912280701,
+      "problems": 19,
+      "treatment_found": 31
+    }
+  },
+  "changed_factor": "mode",
+  "control_costs": {
+    "attempts": 379,
+    "eligible": 112,
+    "executions": {
+      "candidate_runs": 338,
+      "checker_runs": 675,
+      "reference_runs": 676,
+      "validator_runs": 377
+    },
+    "found": 31,
+    "generated_tokens": 15508,
+    "generation_seconds": 1536.227565466991,
+    "prompt_tokens": 468348,
+    "status_counts": {
+      "accepted": 306,
+      "candidate_runtime_error": 1,
+      "invalid_input": 39,
+      "invalid_json": 2,
+      "wrong_answer": 31
+    }
+  },
+  "control_manifest_sha256": "2aca3e4d64a0a3ddba00c4b99151d2310797f9ed6a1876d111a640ae0958c7ad",
+  "control_metadata": {
+    "active": 0,
+    "adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "eligible": 112,
+    "episode_config_sha256": "37dd5eda64b142a37c5224087b5d1f3dde13725ab4da1d8e9631688a17383ed1",
+    "generation_config": {
+      "enable_thinking": false,
+      "initial_attempts": 1,
+      "max_context_tokens": 16384,
+      "max_input_bytes": 8192,
+      "max_new_tokens": 2048,
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "git": {
+      "commit": "d49cdbb97b78262e8d5ce1826509b6ecb245ecf2",
+      "dirty": true
+    },
+    "mode": "independent",
+    "parent_manifest_sha256": "6b520e84edc7e069400cf0b023d0bd9a20825a8110f20d0027c83044d14fc492",
+    "pool_summary_sha256": "19ace77b8f854188bae9b9cc72d1d95d6a58c5b6d4f973d2190a71f64d5c6310",
+    "predictions_sha256": "55be30f753e0e94e4563d80a0906c4492a7f01eab0917784efc318161aa51bc9",
+    "requests_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "role": "validation_episode_round",
+    "round_index": 4,
+    "seed": 20261010,
+    "source_export_manifest_sha256": "21b94f5ceb9e3a5c8f5895da131876bfa19566bb9813272a483148d2561452cf",
+    "stability_summary_sha256": "11ec42f57b3745c27b9e4f7b50150c6ed4b3bd5a7cf25d08c42fa1d505a353f4",
+    "states_sha256": "35d26e52df9c7f0f55ec1ba0258deb0f1869d9a7895815a7921bca926d22d3c7"
+  },
+  "final": {
+    "bootstrap_draws": 10000,
+    "bootstrap_seed": 20261010,
+    "by_problem": {
+      "1030_E": {
+        "control_found": 1,
+        "difference": 0.0,
+        "eligible": 6,
+        "treatment_found": 1
+      },
+      "1053_C": {
+        "control_found": 1,
+        "difference": -0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 0
+      },
+      "1107_D": {
+        "control_found": 2,
+        "difference": 0.0,
+        "eligible": 6,
+        "treatment_found": 2
+      },
+      "1129_A2": {
+        "control_found": 1,
+        "difference": -0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 0
+      },
+      "1195_D2": {
+        "control_found": 4,
+        "difference": -0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 3
+      },
+      "1227_A": {
+        "control_found": 4,
+        "difference": -0.3333333333333333,
+        "eligible": 6,
+        "treatment_found": 2
+      },
+      "1334_D": {
+        "control_found": 0,
+        "difference": 0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 1
+      },
+      "167_C": {
+        "control_found": 0,
+        "difference": 0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 1
+      },
+      "331_E2": {
+        "control_found": 0,
+        "difference": 0.0,
+        "eligible": 6,
+        "treatment_found": 0
+      },
+      "379_A": {
+        "control_found": 5,
+        "difference": 0.0,
+        "eligible": 6,
+        "treatment_found": 5
+      },
+      "39_H": {
+        "control_found": 1,
+        "difference": 0.6666666666666666,
+        "eligible": 6,
+        "treatment_found": 5
+      },
+      "425_D": {
+        "control_found": 4,
+        "difference": -0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 3
+      },
+      "544_E": {
+        "control_found": 0,
+        "difference": 0.0,
+        "eligible": 6,
+        "treatment_found": 0
+      },
+      "662_C": {
+        "control_found": 1,
+        "difference": -0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 0
+      },
+      "709_E": {
+        "control_found": 1,
+        "difference": 0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 2
+      },
+      "820_A": {
+        "control_found": 4,
+        "difference": 0.0,
+        "eligible": 6,
+        "treatment_found": 4
+      },
+      "915_A": {
+        "control_found": 0,
+        "difference": 0.25,
+        "eligible": 4,
+        "treatment_found": 1
+      },
+      "938_B": {
+        "control_found": 0,
+        "difference": 0.0,
+        "eligible": 6,
+        "treatment_found": 0
+      },
+      "990_E": {
+        "control_found": 2,
+        "difference": -0.16666666666666666,
+        "eligible": 6,
+        "treatment_found": 1
+      }
+    },
+    "control_found": 31,
+    "eligible": 112,
+    "note": "Paired resampling of whole problems with equal problem weight. Descriptive development uncertainty, conditional on this split and training/inference seed; not a confirmatory significance test.",
+    "percentile_95_interval": [
+      -0.08333333333333336,
+      0.10526315789473684
+    ],
+    "problem_mean_difference": 0.004385964912280701,
+    "problems": 19,
+    "treatment_found": 31
+  },
+  "git": {
+    "commit": "781fe1f94c539febc8d43644db5bacb516b3e0ec",
+    "dirty": true
+  },
+  "note": "Token caps apply separately to each candidate and charge complete actions before crediting discovery. These retrospective prefixes do not model alternative truncated-generation policies. Prompt tokens and execution counts are separate costs. Exploratory whole-problem bootstrap curves are conditional on this split and seed, not simultaneous confidence bands. An explicit attempt_limit reports only that completed prefix, not the whole episode. Semantic/repeat audits remain separate.",
+  "role": "paired_episode_development_comparison",
+  "treatment_costs": {
+    "attempts": 380,
+    "eligible": 112,
+    "executions": {
+      "candidate_runs": 327,
+      "checker_runs": 653,
+      "reference_runs": 654,
+      "validator_runs": 380
+    },
+    "found": 31,
+    "generated_tokens": 12748,
+    "generation_seconds": 1286.9510400700165,
+    "prompt_tokens": 537934,
+    "status_counts": {
+      "accepted": 295,
+      "candidate_runtime_error": 1,
+      "invalid_input": 53,
+      "wrong_answer": 31
+    }
+  },
+  "treatment_manifest_sha256": "f36c4a9955a4ce2b8557c25cb953a655b05d92feb646d3a8c88e7b041c685f1d",
+  "treatment_metadata": {
+    "active": 0,
+    "adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "eligible": 112,
+    "episode_config_sha256": "37dd5eda64b142a37c5224087b5d1f3dde13725ab4da1d8e9631688a17383ed1",
+    "generation_config": {
+      "enable_thinking": false,
+      "initial_attempts": 1,
+      "max_context_tokens": 16384,
+      "max_input_bytes": 8192,
+      "max_new_tokens": 2048,
+      "model": "Qwen/Qwen3-4B",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8
+    },
+    "git": {
+      "commit": "cf6f744b92344ba7ba4a7ac867359af7cb038a12",
+      "dirty": false
+    },
+    "mode": "feedback",
+    "parent_manifest_sha256": "c31ab4bde7c270bee5e77f935cdf6e737110b496505476802e8b7fce64320bd7",
+    "pool_summary_sha256": "19ace77b8f854188bae9b9cc72d1d95d6a58c5b6d4f973d2190a71f64d5c6310",
+    "predictions_sha256": "a2091d40da769e6517ba499a6a1fc02c11bbbab25ed27d8331d49ffdf07016c2",
+    "requests_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "role": "validation_episode_round",
+    "round_index": 4,
+    "seed": 20261010,
+    "source_export_manifest_sha256": "21b94f5ceb9e3a5c8f5895da131876bfa19566bb9813272a483148d2561452cf",
+    "stability_summary_sha256": "11ec42f57b3745c27b9e4f7b50150c6ed4b3bd5a7cf25d08c42fa1d505a353f4",
+    "states_sha256": "a1b138add6d9ee8cd8d6c283800dfd35e30cf00cfb02e90c1e26ec956e2a9c35"
+  }
+}
