@@ -1,0 +1,35 @@
+# Extended fresh-sample RLOO development experiment
+
+The one-step diagnostic establishes execution, not efficacy: initialization, RLOO and successful-NLL found 19, 18 and 16 of 112 validation candidates. Complete four-attempt SFT feedback and independent sampling each found 31. The next experiment must extend training without relabeling old samples as on-policy or selecting checkpoints from new validation results.
+
+## Decision and alternatives
+
+Use 32 fresh rollout rounds, each with 32 training programs from distinct problems and four independent actions per program: 4,096 planned actions. Start both optimization branches anew from the repaired SFT checkpoint, not either one-step diagnostic checkpoint. Continue each branch's own AdamW moments across rounds. This is an extended single-turn development baseline; multi-turn execution-feedback training, repeated seeds and final testing remain separate required work.
+
+Alternatives are repeated gradient steps on the old batch, which would need an explicitly different off-policy estimator, or adding clipped updates and a reference-policy KL penalty immediately, which changes several mechanisms at once. Extend the already numerically checked single-step RLOO estimator first. A KL-free 32-round run is not a claim of general stability or a reproduction of KL-regularized RLHF. Record learning dynamics and costs, and retain regularization controls in the broader study. RLOO is an existing method; see [Ahmadian et al., section 2.3](https://arxiv.org/html/2402.14740v2).
+
+## Frozen sampling and selection
+
+Use the same pinned base revision, repaired training export, tokenizer audit and partition manifest as the repaired SFT initialization. Context eligibility requires inclusion in the SFT audit and prompt length plus 2,048 at most 8,192. All source identities and prompt hashes must match their audited training records. Never export assistant targets, reference programs or construction witnesses to the sampling VM.
+
+Hash-order eligible problems using seed 20261012, then take consecutive cyclic blocks of 32 from that fixed order. Each round contains distinct problems; across 1,024 scheduled groups, problem counts differ by at most one. Independently hash-order candidate sources within each problem and cycle through them on successive visits. This balances problem exposure without inspecting rewards. Freeze all 32 rounds before collecting new samples. Each group and sample seed includes its round identity, so repeated source visits are fresh requests.
+
+Sample four actions from the current RLOO branch, temperature one, full softmax (top-p one, top-k zero, min-p zero, repetition penalty one), thinking disabled, at most 2,048 generated tokens and 8,192 total context tokens. Record effective generation settings, exact prompt and sampled token IDs, EOS/length termination, seed and sampled adapter hash. Explicitly charge all generated tokens and invalid actions. The existing local execution sandbox judges only training programs. Normal-exit wrong answers receive one; ordinary policy failures receive zero. Infrastructure or reference failure excludes the entire four-action group. No reward-dependent replacement or extra sampling is allowed.
+
+## Two optimization branches
+
+For RLOO, perform at most one full-batch step per fresh round at the exact sampled adapter. Use reward minus the other three samples' mean; sum completion-token log probabilities including actual EOS, and divide by all eligible sequences, including zero-advantage groups. Keep learning rate 1e-6, AdamW betas (0.9, 0.999), epsilon 1e-8, zero weight decay, gradient-norm cap one, no dropout, no reward standardization, no sequence-length normalization and KL coefficient zero. Save pre-update token log probabilities. Never update twice from one round.
+
+For the matched successful-NLL branch, take exactly the successful eligible actions from the same RLOO-generated round, including all-one groups. Start from that branch's own current checkpoint and moments. Minimize completion sequence NLL averaged over successful sequences, with the same optimizer settings. After the first round, these are intentionally supervised off-policy examples for this branch; its weights must not be required to equal the RLOO sampler. This compares two learning rules on a shared RL-selected data stream, not two independently on-policy algorithms or an independently sampled rejection-SFT pipeline.
+
+If every RLOO advantage is zero, preserve its weights and optimizer state without calling AdamW.step; momentum alone must not move a no-signal policy. Independently skip NLL when no eligible successes exist. Count scheduled rounds, actual optimizer steps and tokens separately: equal round count does not imply equal optimizer steps or token exposure. Abort on nonfinite weights/gradients or broken provenance; preserve evidence and record any corrective amendment before resuming. Do not extend training because reward or validation is disappointing.
+
+## Resume and verification
+
+Every round must bind the schedule, parent branch checkpoint, parent optimizer state, ordered trainable parameter names/shapes, reward artifacts and exact trainer bytes. Reload moments with the same parameter mapping; do not silently reset AdamW. Save both adapter and optimizer after each successful update, and an explicit unchanged-parent receipt for skipped branches. Sampling for round r+1 uses the verified RLOO output of r, regardless of the NLL branch. Preserve interrupted outputs; only resume from verified complete boundaries. Client observation timeouts do not justify restarting a live computation.
+
+Required implementation checks include causal token alignment, advantage signs, unchanged-policy probabilities, resume versus uninterrupted AdamW updates, incorrect-parent rejection, skipped-step moment preservation, exact positive-subset coverage and training-only selection. These checks and the extended optimizer are not yet completed; freezing a schedule is not training completion.
+
+## Evaluation and remaining scope
+
+Select each branch's endpoint after the 32 scheduled rounds, including any documented no-update rounds; do not pick the best intermediate validation checkpoint. Evaluate the unchanged initialization and both endpoints on the same frozen 112-program development cohort under first-attempt and four-attempt feedback/independent protocols. Audit all positive findings, report realized inference/training/judge costs and paired whole-problem intervals. Training reward curves alone do not establish transfer. Final-test execution, broader benchmarks, regularization and multi-turn training controls, repeated seeds, reproducibility and demo/release work remain outstanding.

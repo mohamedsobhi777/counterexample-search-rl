@@ -1,0 +1,42 @@
+{
+  "role": "fresh_round_rloo_development_protocol",
+  "rounds": 32,
+  "groups_per_round": 32,
+  "samples_per_source": 4,
+  "seed": 20261012,
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "initial_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+  "max_new_tokens": 2048,
+  "max_context_tokens": 8192,
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": 0,
+  "min_p": 0.0,
+  "repetition_penalty": 1.0,
+  "enable_thinking": false,
+  "training_export_manifest_sha256": "b0c8d74f140f710b524942050d342cc5c91878e815b9b390a24753d707befdca",
+  "training_token_audit_sha256": "7775f902df92c8aefea3317de7cd7a65962342a0de7fb421f724739451da52d0",
+  "split_manifest_sha256": "753c82a792cd9e60dc1ab88b7928323371f59743ac4b0e000e15e85e842f5bac",
+  "optimizer": {
+    "name": "AdamW",
+    "learning_rate": 1e-06,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "kl_beta": 0.0,
+    "dropout": false,
+    "sequence_length_normalization": false,
+    "reward_standardization": false,
+    "preserve_moments": true
+  },
+  "rl_objective": "Sequence RLOO, one full-batch step per fresh eligible round, all eligible sequences in denominator.",
+  "control_objective": "Own evolving checkpoint; sequence NLL on exactly this RL round's eligible successes, all-one groups included; average over successful sequences.",
+  "zero_signal": "Do not call optimizer.step; preserve weights and moments. Skip RLOO for no reward variation; skip NLL for no successes.",
+  "checkpoint_selection": "Endpoints after 32 scheduled rounds, no validation-dependent early selection.",
+  "status": "Schedule and method frozen; extended updater and resume checks remain to implement before execution."
+}
