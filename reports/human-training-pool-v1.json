@@ -1,40 +1,82 @@
 {
-  "combined_attempted_problems": 78,
-  "combined_retained_bugs": 441,
-  "combined_verified_problems": 75,
+  "batches": {
+    "initial": {
+      "counts": {
+        "candidate_compile_failure": 12,
+        "candidates_considered": 128,
+        "invalid_candidate_inputs": 78,
+        "no_wrong_answer_witness": 11,
+        "public_execution_failure": 1,
+        "public_wrong_answer": 32,
+        "sample_passing_candidates": 83,
+        "unsupported_generator_command": 50,
+        "verified_inputs": 272
+      },
+      "problems_attempted": 12,
+      "retained_human_bugs": 72,
+      "role": "training_pool_construction",
+      "status_counts": {
+        "verified": 12
+      }
+    },
+    "remaining": {
+      "counts": {
+        "candidate_compile_failure": 40,
+        "candidates_considered": 776,
+        "conflicting_sources": 3,
+        "generator_compile_failure": 1,
+        "invalid_candidate_inputs": 328,
+        "no_wrong_answer_witness": 119,
+        "public_execution_failure": 36,
+        "public_wrong_answer": 212,
+        "reference_compile_failure": 8,
+        "reference_execution_failure": 7,
+        "sample_passing_candidates": 488,
+        "unsupported_generator_command": 286,
+        "verified_inputs": 1457
+      },
+      "problems_attempted": 66,
+      "retained_bugs": 369,
+      "role": "training_pool_construction",
+      "source_kind": "human",
+      "status_counts": {
+        "component_compile_failure": 1,
+        "reference_disagreement": 1,
+        "validator_negative_probe_accepted": 1,
+        "verified": 63
+      }
+    }
+  },
   "counts": {
-    "candidate_compile_failure": 40,
-    "candidates_considered": 776,
+    "candidate_compile_failure": 52,
+    "candidates_considered": 904,
     "conflicting_sources": 3,
     "generator_compile_failure": 1,
-    "invalid_candidate_inputs": 328,
-    "no_wrong_answer_witness": 119,
-    "public_execution_failure": 36,
-    "public_wrong_answer": 212,
+    "invalid_candidate_inputs": 406,
+    "no_wrong_answer_witness": 130,
+    "public_execution_failure": 37,
+    "public_wrong_answer": 244,
     "reference_compile_failure": 8,
     "reference_execution_failure": 7,
-    "sample_passing_candidates": 488,
-    "unsupported_generator_command": 286,
-    "verified_inputs": 1457
+    "sample_passing_candidates": 571,
+    "unsupported_generator_command": 336,
+    "verified_inputs": 1729
   },
+  "counts_scope": "Both completed training batches combined.",
   "exclusions": {
     "209_B": "generator compile failure",
     "5_A": "generic negative probe accepted; semantic review needed",
     "830_A": "reference disagreement"
   },
-  "first_batch": {
-    "problems": 12,
-    "retained": 72
-  },
-  "problems_attempted": 66,
-  "retained_bugs": 369,
+  "problems_attempted": 78,
+  "retained_bugs": 441,
   "role": "training_pool_construction",
   "source_kind": "human",
   "status_counts": {
     "component_compile_failure": 1,
     "reference_disagreement": 1,
     "validator_negative_probe_accepted": 1,
-    "verified": 63
+    "verified": 75
   },
   "training_export": {
     "dataset_sha256": "80137114898cd09dc92cddaf4fc036faa5801e6f12b0a9e8b69eb93d2fe7d24e",

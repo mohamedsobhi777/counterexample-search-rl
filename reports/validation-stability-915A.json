@@ -1,0 +1,154 @@
+{
+  "baseline_interpretation": "A wrong answer on a repeated public example is not discovery beyond public examples.",
+  "expected": "2\n",
+  "expected_output_count": 9,
+  "finding": "The candidate reads ans before initialization. This repeat audit tests whether identical public input yields varying results.",
+  "id": "915_A",
+  "initial_validation_status": "Passed supplied public examples once during construction.",
+  "input": "3 6\n2 3 5\n",
+  "outputs": [
+    {
+      "returncode": 0,
+      "seconds": 0.002956425305455923,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-954886728"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0025348481722176075,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0025522178038954735,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0025171879678964615,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-1567278520"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002401412930339575,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0023395558819174767,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-894995272"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002255778294056654,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-563163576"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0028022807091474533,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0024658190086483955,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-1010981624"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0024016061797738075,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-1650233416"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002812144812196493,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002495969645678997,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.00255952263250947,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0026006526313722134,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-450678056"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0024597086012363434,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-1295519464"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0024422169663012028,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-513606248"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.0024390127509832382,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002418209332972765,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-892729464"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.002565261907875538,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "-838788104"
+    },
+    {
+      "returncode": 0,
+      "seconds": 0.00258422689512372,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "2"
+    }
+  ],
+  "repeats": 20,
+  "role": "candidate_stability_audit",
+  "source_sha256": "3dc1496213b49787b94948532b481f880e0969ababde29761e1ca68565e52e4f"
+}
