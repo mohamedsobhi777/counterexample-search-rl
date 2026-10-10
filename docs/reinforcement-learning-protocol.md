@@ -26,3 +26,13 @@ The same sampled successful outputs form the matched supervised control. Retain 
 - TRL's GRPO documentation (implementation options and objective variants): https://huggingface.co/docs/trl/grpo_trainer
 
 These sources motivate a known baseline. The local/cloud execution separation is an engineering choice, not evidence of research novelty. Exporting prompts is not an RL training result.
+
+## Frozen first-update objective
+
+For the first optimizer check, use REINFORCE Leave-One-Out (RLOO), following the multi-sample estimator in Ahmadian et al., section 2.3: https://arxiv.org/html/2402.14740v2. This selects a known policy-gradient baseline rather than implementing clipped multi-epoch GRPO before the on-policy pipeline is verified.
+
+For each four-sample group, advantage is its binary reward minus the mean reward of the other three samples. The loss is minus the advantage times the sum of completion-token log probabilities (including EOS), averaged over all eligible sequences. Do not divide each sequence by its length or standardize group rewards. Constant-reward groups contribute zero policy gradient but remain in the denominator. Exclude complete groups affected by judge or context failures.
+
+`configs/rloo-smoke-update-v1.json` freezes one full-batch AdamW step, learning rate 1e-6, zero weight decay, gradient-norm cap 1, no dropout, and KL coefficient zero. All log probabilities and gradients must be computed at the sampled checkpoint before the single optimizer step. Save those pre-update token log probabilities and verify the initial adapter hash. This avoids stale-trajectory ratios; subsequent updates require newly sampled trajectories and a separately frozen training schedule. The zero-KL one-step check is not evidence that extended KL-free optimization is stable. If rewards have no variation, report that result without manufacturing an update.
+
+Before running the optimizer, verify the token alignment and gradients on the GPU stack. Completion losses must exclude prompt prediction positions and include actual EOS tokens. Preserve the same successful sampled completions for the matched supervised control. The optimizer has not yet been implemented or run.
