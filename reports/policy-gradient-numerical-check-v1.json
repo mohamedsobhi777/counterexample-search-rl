@@ -1,0 +1,12 @@
+{
+  "role": "policy_gradient_numerical_check",
+  "categorical_gradient_signs": true,
+  "unused_final_prediction_masked": true,
+  "prompt_prediction_positions_masked": true,
+  "qwen3_tail_logits_match_full_forward": true,
+  "model_gradients_finite_nonzero": true,
+  "helper_sha256": "ed99edf32447cdc679834c6d06fe3219fcd69a38e0315bef54307e737badd364",
+  "torch": "2.11.0+cu130",
+  "transformers": "4.57.1",
+  "note": "Numerical and tiny-model API checks, not an optimizer update of the research checkpoint."
+}

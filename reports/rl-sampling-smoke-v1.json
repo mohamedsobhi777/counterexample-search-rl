@@ -1,0 +1,31 @@
+{
+  "role": "training_policy_sampling",
+  "requests": 128,
+  "groups": 32,
+  "config": {
+    "adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "enable_thinking": false,
+    "max_context_tokens": 8192,
+    "max_new_tokens": 2048,
+    "model": "Qwen/Qwen3-4B",
+    "note": "Initial training-only, single-turn reward-variance and pipeline check. One source per selected problem; selection is frozen before rewards. This export is not an optimizer run or the full RL study.",
+    "problems": 32,
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "role": "training_policy_rollout_protocol",
+    "samples_per_source": 4,
+    "seed": 20261011,
+    "temperature": 1.0,
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "generated_tokens": 7895,
+  "prompt_tokens": 154068,
+  "generation_seconds": 773.5576803639988,
+  "status_counts": {
+    "generated": 128
+  },
+  "completion_sha256": "880cb25bb54bf3764032b3f60b1889191f3bd3b9709af15d9fbf2b5616894d42",
+  "manifest_sha256": "866b584d93416a1c079228f3d4a0142aa1bd5aae775c7cefaf139a6504b77e13",
+  "metadata_sha256": "4c541bdbe56aa529cf0b630931cdb03b12388b4fbf5b50e7f49a6a59ede8415d",
+  "note": "Corrected training-only samples; rewards and policy update remain separate. Invalidated initial run is excluded."
+}

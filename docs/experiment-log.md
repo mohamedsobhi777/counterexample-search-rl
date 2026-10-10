@@ -45,3 +45,9 @@ The first training-only sampler inherited Qwen model defaults for temperature an
 ## 2026-10-10: second untrained feedback attempt audited
 
 The second attempt adds six discoveries (two 1030E, two 379A, one 39H, one 662C), reaching 11/112 cumulatively with 6,286 generated tokens and 273,703 prompt tokens. All six pass bounded independent oracles and 20 repeat wrong-answer executions each. The new 662C oracle enumerates all row/column flip subsets on bounded inputs; ten oracle tests pass. There are 101 active candidates for attempt three. The matched independent second attempt remains outstanding, so these data do not establish a feedback advantage.
+
+## 2026-10-10: corrected training samples secured; fixed rewards underway
+
+All 128 corrected training samples completed and were downloaded with verified hashes: 7,895 generated tokens, 154,068 prompt tokens, 773.6 generation seconds. The batch comprises 32 four-sample groups from training problems only. The local reward pipeline passed request, dataset, partition, source, tokenizer, response, EOS, and effective-sampling checks, then began independent sandbox judging. Eleven reward validation tests pass.
+
+Before viewing training rewards, the first-update protocol was frozen as sequence-level RLOO: leave-one-out baseline, one full-batch update, learning rate 1e-6, no dropout, no length normalization, and no KL term for this smoke check. Three arithmetic tests pass. A live Torch 2.11.0 / Transformers 4.57.1 diagnostic using a tiny Qwen3 model verified causal completion alignment and gradient masks/signs; this did not update the research checkpoint. Numerical evidence is in `reports/policy-gradient-numerical-check-v1.json`. No RL optimizer loop has run.

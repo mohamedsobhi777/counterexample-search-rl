@@ -30,8 +30,10 @@ assert negative.grad[0, 0, 2] > 0
 torch.manual_seed(20261011)
 tiny_model = Qwen3ForCausalLM(Qwen3Config(vocab_size=17, hidden_size=32, intermediate_size=64,
     num_hidden_layers=1, num_attention_heads=4, num_key_value_heads=2, head_dim=8,
-    max_position_embeddings=64, attention_dropout=0.)).cpu().eval()
+    max_position_embeddings=64, attention_dropout=0., eos_token_id=5, bos_token_id=1,
+    pad_token_id=0)).cpu().eval()
 ids = torch.tensor([[1, 2, 3, 4, 5]])
+assert int(ids[0, -1]) == tiny_model.config.eos_token_id
 full = tiny_model(input_ids=ids, use_cache=False).logits
 full.retain_grad()
 tail = tiny_model(input_ids=ids, use_cache=False, logits_to_keep=3).logits
