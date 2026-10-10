@@ -178,3 +178,11 @@ def test_prize_split_scan_matches_every_assignment():
             text=str(n)+'\n'+' '.join(map(str,positions))+'\n'
             assert [str(oracles['prize_split_scan'](positions))] == oracles['prizes'](text)
     assert oracles['lamps']('100000 0 2\n\n5 7\n') == ['350000']
+
+
+def test_deja_vu_literal_walks_and_length_convention():
+    sample='6 6\n1 2 2 1 2\n2 3 1 3\n3 4 2 4 5\n4 5 0\n5 3 1 3\n6 1 1 6\n'
+    assert oracles['deja_vu_walks'](sample) == ['1','2','1']*4
+    assert oracles['deja_vu_walks']('2 1\n1 2 2 1 2\n') == ['1','0','0','0']
+    assert oracles['deja_vu_walks']('1 0\n') == ['0','0']
+    with pytest.raises(AssertionError): oracles['deja_vu_walks']('3 2\n1 2 0\n2 1 0\n')

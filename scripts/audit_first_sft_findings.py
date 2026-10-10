@@ -473,7 +473,35 @@ def remembering_certificates(test):
     raise AssertionError('Outside independently certified string cases')
 
 
-ORACLES = {'544_E': remembering_certificates, '167_C': wizard_game, '938_B': prizes, '1129_A2': toy_train, '915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
+def deja_vu_walks(test):
+    # Literal walk/vision concatenation. E2 lengths count traversed edges,
+    # as verified by the official sample (unlike E1's printed shop count).
+    lines=test.splitlines();n,m=map(int,lines[0].split())
+    assert 1<=n<=50 and 0<=m<=n*(n-1)//2 and len(lines)==m+1
+    graph=[[] for _ in range(n+1)];pairs=set();total=0
+    for line in lines[1:]:
+        values=list(map(int,line.split()));assert len(values)>=3
+        u,v,k=values[:3];vision=tuple(values[3:])
+        assert 1<=u<=n and 1<=v<=n and u!=v and 0<=k<=n and len(vision)==k
+        assert all(1<=x<=n for x in vision)
+        pair=tuple(sorted((u,v)));assert pair not in pairs;pairs.add(pair)
+        graph[u].append((v,vision));total+=k
+    assert total<=100000
+    counts=[0]*(2*n);visited=0
+    def walk(path,vision):
+        nonlocal visited
+        visited+=1;assert visited<=1_000_000
+        common=min(len(path),len(vision))
+        if path[:common]!=vision[:common] or len(vision)>2*n+1:return
+        edges=len(path)-1
+        if edges and path==vision:counts[edges-1]+=1
+        if edges==2*n:return
+        for v,extra in graph[path[-1]]:walk(path+(v,),vision+extra)
+    for start in range(1,n+1):walk((start,),())
+    return [str(count%1000000007) for count in counts]
+
+
+ORACLES = {'331_E2': deja_vu_walks, '544_E': remembering_certificates, '167_C': wizard_game, '938_B': prizes, '1129_A2': toy_train, '915_A': garden, '1030_E': bit_rearrangements, '1195_D2': submarine,
            '662_C': table_flips,
            '1053_C': boxes, '1107_D': compression, '1227_A': segments,
            '1334_D': cycles, '379_A': candles, '39_H': multiplication, '425_D': squares,
@@ -486,6 +514,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=Path('reports/sft-first-findings-audit-v1.json'))
     args = parser.parse_args()
     root = args.judged
+    audit_script_sha256 = sha256_file(Path(__file__))
     result = []
     for problem_id in args.tasks:
         oracle = ORACLES[problem_id]
@@ -509,6 +538,6 @@ if __name__ == '__main__':
     out = args.output
     if out.exists(): raise ValueError('Refusing to overwrite audit')
     write_json(out, {'role': 'targeted_model_findings_audit', 'judged': str(root), 'findings': result,
-        'tasks_requested': args.tasks, 'audit_script_sha256': sha256_file(Path(__file__)),
+        'tasks_requested': args.tasks, 'audit_script_sha256': audit_script_sha256,
         'note': 'Post-hoc diagnostic on selected tasks; bounded independent oracles and 20 repeated executions. Not a benchmark-wide efficacy claim or proof of determinism.'})
     print([(r['id'], r['repeat_wrong_answers']) for r in result])
