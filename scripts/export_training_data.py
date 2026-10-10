@@ -6,12 +6,14 @@ from pathlib import Path
 from cexsearch.provenance import git_state, sha256_file, write_json
 from cexsearch.training_data import make_example
 from cexsearch.overlap import heldout_source_hashes, hash_set_digest
+from cexsearch.stability import stable_examples
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--pool', type=Path, action='append', required=True)
 parser.add_argument('--output', type=Path, required=True)
 parser.add_argument('--matched-selection', type=Path)
 parser.add_argument('--source-kind', choices=['human', 'synthetic_mutation', 'model_generated'])
+parser.add_argument('--stability', type=Path, help='Completed repeat audit over the exact supplied pools')
 args = parser.parse_args()
 if bool(args.matched_selection) != bool(args.source_kind):
     parser.error('--matched-selection and --source-kind must be supplied together')
@@ -52,6 +54,24 @@ for pool in args.pool:
             examples.append(make_example(record, manifest[problem_id], quarantined))
     if retained != summary.get('retained_bugs', summary.get('retained_human_bugs')):
         raise ValueError('Retained count mismatch')
+stability_info = None
+if args.stability:
+    audit_metadata = json.loads((args.stability/'metadata.json').read_text())
+    audit_summary = json.loads((args.stability/'summary.json').read_text())
+    expected_pools = {(sha256_file(pool/'metadata.json'), sha256_file(pool/'summary.json')) for pool in args.pool}
+    audited_pools = {(r['metadata_sha256'], r['summary_sha256']) for r in audit_metadata['pools']}
+    if expected_pools != audited_pools:
+        raise ValueError('Stability audit pool provenance differs')
+    rows = []
+    for path in sorted(args.stability.glob('*.json')):
+        value = json.loads(path.read_text())
+        files[str(path)] = sha256_file(path)
+        if isinstance(value, list):
+            rows.extend(value)
+    before = len(examples)
+    examples = stable_examples(examples, rows, audit_summary)
+    stability_info = {'audit': str(args.stability), 'before': before,
+                      'retained': len(examples), 'excluded': before-len(examples)}
 selection_info = None
 if args.matched_selection:
     selection = json.loads(args.matched_selection.read_text())
@@ -77,6 +97,7 @@ write_json(args.output / 'manifest.json', {
     'heldout_source_hashes_digest': hash_set_digest(heldout_hashes),
     'heldout_source_hashes_count': len(heldout_hashes),
     'dataset_sha256': sha256_file(dataset), 'input_files_sha256': files, 'matched_selection': selection_info,
+    'stability_filter': stability_info,
     'note': 'Training witnesses are assistant targets only; no held-out data. Token lengths must be audited before training. No truncation applied.',
 })
 print('Exported', len(examples), 'examples on', len({r['id'] for r in examples}), 'training problems')
