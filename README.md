@@ -1,6 +1,6 @@
 # Learning Efficient Counterexample Search with Execution Feedback
 
-**Status:** execution harness and development data audit implemented; no trained model results yet.
+**Status:** verified data construction, supervised fine-tuning, and initial development comparisons completed. Execution-feedback controls are underway; RL and final-test evaluation remain unfinished. See [current status](docs/status.md).
 
 ## Research question
 
@@ -16,7 +16,7 @@ Can execution-guided training improve counterexample discovery on unseen human p
 
 ## Layout
 
-`paper/` contains the LaTeX manuscript and bibliography. `docs/` contains the protocol, decisions, and experiment history. `src/` implements the isolated judge and pilot specifications; `scripts/` contains data auditing, conventional testing, GPU inference, judging, and W&B reporting. Model training is not implemented yet.
+`paper/` contains the LaTeX manuscript and bibliography. `docs/` contains the protocol, decisions, and experiment history. `src/` implements the isolated judge and pilot specifications; `scripts/` contains data auditing, conventional testing, GPU inference, judging, and W&B reporting. Supervised LoRA training and inference scripts are implemented.
 
 ## Scope
 
@@ -32,6 +32,6 @@ No public license has been selected yet. Dataset and model licenses will be chec
 
 See [pilot protocol](docs/pilot-protocol.md) for reproducible setup and commands, [data audit](docs/data-audit.md) for measured data availability, and [related-work matrix](docs/related-work-matrix.md) for known overlap.
 
-The Python package provides a Docker-isolated C++ compiler/runner and independent validators/oracles for three development tasks. It is not yet the full research benchmark. A pinned Qwen3-4B inference pilot has run on Colab; model training is not implemented yet.
+The Python package provides a Docker-isolated C++ compiler/runner and independent validators/oracles for three development tasks. It is not yet the full research benchmark. Pinned Qwen3-4B supervised training and development inference have run on Colab; results and limitations are recorded in `docs/status.md`.
 
 Experiment tracking: https://wandb.ai/mohamedsobhi777/counterexample-search-rl

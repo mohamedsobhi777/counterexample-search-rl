@@ -21,3 +21,7 @@ The Colab CLI timed out waiting for the load reply after the kernel printed mode
 Post-hoc examination of witness order shows 18/29 eligible programs already fail a valid public example; 11 pass all public examples. Qwen3-4B succeeds on 0/11 of the latter. Aggregate model success therefore does not demonstrate additional edge-case discovery. The diagnostic is reproducible with `scripts/audit_public_sample_bias.py`; the main-study eligibility rule must require passing public examples before candidate sampling. This is a development-driven protocol refinement, not a held-out finding.
 
 The sample-passing split was subsequently confirmed by recompiling all 29 eligible programs and directly re-executing every public example; the split remained 18 failing / 11 passing. The confirmation records are attached to the W&B diagnostic artifact.
+
+## 2026-10-10: repaired SFT completed; episode controls started
+
+Verified and downloaded the final adapter, report, and 330-step training history. The run used 438 examples, three epochs, and the fixed recipe in `configs/sft-human-repaired-v1.json`; aggregate measurements and completion hashes are in `reports/sft-human-repaired-v1.json`. Training loss is not a validation result. The validation episode pipeline is implemented and its nine focused tests pass, including a real Docker two-attempt feedback integration. Started untrained feedback round zero on 112 screened candidates; no discovery result is available yet.

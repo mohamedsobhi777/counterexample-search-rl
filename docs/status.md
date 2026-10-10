@@ -15,7 +15,9 @@ The goal remains active. RL, comprehensive baselines, controlled source-transfer
 
 ## Active computation
 
-**Colab `icips-sft-repaired-v1` is training**, at `/content/icips-sft/result`. The recipe is `configs/sft-human-repaired-v1.json`; export is `outputs/sft-human-stable-repaired-v1`. It includes 438 examples after two context exclusions. It jointly changes stability filtering, statement repairs, and prompt alignment, so it is not a single-factor ablation. Select the final three-epoch checkpoint. When complete, verify `complete.json` against the report, history, and adapter; download artifacts and session history. Reuse only for a concrete next experiment, then stop the GPU.
+**Repaired supervised training completed.** The final three-epoch checkpoint has 330 optimizer steps, 438 included examples on 75 tasks, two context exclusions, training loss 0.8367, and 900.8 seconds training runtime on an A100 40 GB. The adapter, report, and history hashes match `complete.json`; artifacts and session history are downloaded to `outputs/sft-human-repaired-v1`. See `reports/sft-human-repaired-v1.json`. This jointly changes stability filtering, statement repairs, and prompt alignment; no isolated-effect or validation-improvement claim follows from training loss.
+
+Colab `icips-sft-repaired-v1` is now running the untrained model's first feedback episode round. The validation-only engine and artifact pipeline support four attempts, 2,048 generated tokens per attempt, 8,192 total generated tokens, and a 16,384-token context cap. All 112 screened candidates remain in the denominator. Feedback includes bounded outputs only from the proposed input; construction witnesses and reference code are excluded. Independent sampling uses the same action caps with no history. Real-Docker integration and artifact/provenance tests passed (nine tests). This is evaluation infrastructure, not an RL optimizer.
 
 The old `icips-sft-human-v1` session is terminated; all four first-model inference conditions are downloaded. Mutation construction, overlap checks, stability audit, and first-model judging are all complete.
 
@@ -27,6 +29,8 @@ The old `icips-sft-human-v1` session is terminated; all four first-model inferen
 4. Expand the benchmark, audit remaining statement/validator semantics, freeze final evaluation decisions, evaluate final test, prepare reproducibility release and public demo. A second paper requires an independent contribution.
 
 ## Evidence links
+
+- Repaired SFT training curves/artifacts: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/mq1l9hm2
 
 - Matched-prompt comparison: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/0ng6wnc6
 - Stronger untrained control: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/zn10q4f5

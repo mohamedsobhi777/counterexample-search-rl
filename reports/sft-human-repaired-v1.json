@@ -1,0 +1,55 @@
+{
+  "role": "supervised_baseline_repaired_development",
+  "config": {
+    "epochs": 3,
+    "expected_dataset_sha256": "e9866ce96a09bf7dc09ffd6996508f9d2e54defe135e951382d06880033bc21b",
+    "expected_manifest_sha256": "b0c8d74f140f710b524942050d342cc5c91878e815b9b390a24753d707befdca",
+    "gradient_accumulation": 4,
+    "learning_rate": 0.0001,
+    "lora_alpha": 32,
+    "lora_rank": 16,
+    "max_length": 8192,
+    "max_steps": -1,
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "role": "supervised_baseline_repaired_development",
+    "save_strategy": "epoch",
+    "seed": 20261010,
+    "selection_rule": "Final three-epoch checkpoint, using the unchanged initial SFT hyperparameters. This development revision jointly changes training-source stability, statement repairs, and the public-pass prompt; it is not an isolated ablation of those changes."
+  },
+  "dataset_sha256": "e9866ce96a09bf7dc09ffd6996508f9d2e54defe135e951382d06880033bc21b",
+  "included_examples": 438,
+  "excluded_examples": 2,
+  "included_problems": 75,
+  "trainable_parameters": 33030144,
+  "total_parameters": 4055498240,
+  "metrics": {
+    "train_runtime": 900.8198,
+    "train_samples_per_second": 1.459,
+    "train_steps_per_second": 0.366,
+    "total_flos": 4.137821799561216e+16,
+    "train_loss": 0.8367039263163778,
+    "epoch": 3.0
+  },
+  "seconds": 902.325783493,
+  "peak_allocated_bytes": 20620501504,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.11.0+cu130",
+  "packages": {
+    "transformers": "4.57.1",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1"
+  },
+  "adapter_B_nonzero_tensors": 252,
+  "limitations": [
+    "This report contains training metrics only; independent validation is required for any learned-improvement claim."
+  ],
+  "completion": {
+    "adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "report_sha256": "05c95ae5f17a4dd21160eb897a22d420489dc735a1829c1f0c531f3a86832c74",
+    "history_sha256": "f174092ea801b285ff22f5f33ef3c9052bbad022ec58b55e3c7f800c12bc9dbb",
+    "optimizer_steps": 330,
+    "epoch": 3.0
+  },
+  "artifacts": "outputs/sft-human-repaired-v1/result"
+}
