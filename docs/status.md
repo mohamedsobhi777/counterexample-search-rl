@@ -48,3 +48,11 @@ Updated 2026-10-10. The overall research goal remains active; neither paper is c
 Use `env -u PYTHONPATH uv run pytest -q` because the workstation exports unrelated ROS plugins. Use the Colab operator skill for GPU jobs. W&B credentials are already in the user's credential store; never copy them into repositories or logs. Use `docs/workflow.md` to reconcile Overleaf before edits. Raw data, downloaded models, and experiment outputs remain gitignored.
 
 Fine-tuning mechanics run and saved adapter: https://wandb.ai/mohamedsobhi777/counterexample-search-rl/runs/ue2ok2v5
+
+## Validation baseline underway
+
+The repaired validation pool is complete: `outputs/verified-validation-v2` contains 114 programs on 19 problems. `reports/validation-pool-v1.json` records the construction counts and hashes. The initial and retry runs are preserved.
+
+The untrained Qwen3-4B one-attempt baseline generated all 114 responses. Completion and prediction hashes were independently verified after the CLI reply timeout. Files and session history are downloaded to `outputs/validation-base-v1`, and Colab session `icips-validation-base` is stopped. Local judging is running in `outputs/validation-base-v1/judged`; only its completed `summary.json` establishes the result.
+
+The three-epoch human-source SFT recipe is fixed in `configs/sft-human-baseline-v1.json` before inspecting model validation outcomes. It is not running yet: finish the remaining training construction and export only training records first. Final-test execution, model-generated sources, RL, and the comprehensive study remain outstanding.
