@@ -1,0 +1,27 @@
+{
+  "archive_receipt": {
+    "bytes": 71349,
+    "completion_sha256": "dd350bc2d8b51c8c133c53d17d405ad4d4501bb526dbfa155e9f41e33e960360",
+    "path": "/content/semantic-online-round001-samples.tar.gz",
+    "role": "corrected_online_sample_archive",
+    "round_index": 1,
+    "sha256": "4adf55be561b31b027668fb7a14ffbd436d6da66d68799112d5760f3d4c2075a"
+  },
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-001/samples-downloaded/result/complete.json": "dd350bc2d8b51c8c133c53d17d405ad4d4501bb526dbfa155e9f41e33e960360",
+    "outputs/online-rloo-semantic-v2/round-001/samples-downloaded/result/metadata.json": "7c787dd0e82b1491bdf58dfb5acb51e6e4c47d0720f54d6eb2d7cdd43684c8b6",
+    "outputs/online-rloo-semantic-v2/round-001/samples-downloaded/result/samples.jsonl": "16f5e608e46fd5d65f628d2b0c086259e850c463fead3abbf507936da1b9a37b",
+    "outputs/online-rloo-semantic-v2/round-001/samples.tar.gz": "4adf55be561b31b027668fb7a14ffbd436d6da66d68799112d5760f3d4c2075a",
+    "outputs/online-rloo-semantic-v2/round-001/sampling-prefix-001.jsonl": "24b65e4f7765858e86be78e76b376abae91fb837c8763ba57c399b440c107c30"
+  },
+  "generated_tokens": 8848,
+  "generation_seconds": 851.9645558969969,
+  "groups": 32,
+  "note": "Original fresh round-one sampling output from verified corrected RLOO checkpoint. No resampling. Local exact token checks and semantic reward assignment remain separate.",
+  "preserved_prefix_exact": true,
+  "preserved_prefix_rows": 18,
+  "prompt_tokens": 150608,
+  "requests": 128,
+  "role": "corrected_online_sample_transport_verified",
+  "round_index": 1
+}
