@@ -26,3 +26,17 @@ Full training/inference configurations, released checkpoint licenses, exact data
 Agentic Verifier, sections 3.1–3.4 and 4.1: generates an executable input generator for a pair of programs; uses approximately 60K retained teacher trajectories to tune a continued-pretrained Qwen3-30B-A3B model, then GRPO with invalid/nondistinguishing/distinguishing rewards. Evaluation uses 512 tests per problem and solution-selection Best@8/64. Its teacher is Qwen3-235B-A22B-Thinking-2507. Our candidate-versus-reference setup and small-model budget curves differ, but this does not establish novelty. [Primary paper](https://arxiv.org/abs/2602.04254)
 
 ATGen, section 5.1 and appendix A.2: uses Qwen2.5-3B/7B-Instruct, veRL/GRPO, and GPT-4o-mini for adversarial code construction. **Appendix A.2 already compares sampled adversarial bugs against explicitly instructed synthetic bugs.** Therefore the second paper must cite this training-source ablation and go beyond it with matched problem/token controls and direct authentic-human evaluation. A simple synthetic-versus-realistic claim would be insufficient. [Primary paper](https://arxiv.org/abs/2510.14635)
+
+
+## Additional ATGen extraction — 2026-10-11
+
+The locally archived paper, sections 5.1/5.3 and appendix A.2/B, supports several concrete comparison constraints:
+
+- Its reported dataset draws from 3,000 APPS/Codeforces problems and contains 16,822 training and 911 test problem/buggy-code pairs generated with GPT-4o-mini. Those sampled-model errors must not be described as authentic contestant submissions.
+- Its generator predicts both input and output. IO accuracy measures agreement with a retained gold solution, and attack rate admits both crashes and wrong outputs. Our policy predicts inputs only and the primary discovery outcome requires a normal-exit wrong answer. Direct score comparisons would mix action spaces and failure definitions.
+- The reported GRPO comparisons include batch/group settings (128, 6), (64, 6) and (64, 8); accuracy, attack and format reward components are equally weighted in the stated setup. These are concrete prior configurations, not the frozen recipe of our RLOO experiment.
+- Appendix B's sampled-code condition asks the model to solve the problem normally. The instructed-error condition deliberately requests subtle failures while passing a specified test. These are different source-construction mechanisms. A third training source made from normally sampled, independently witnessed wrong solutions would complement our AST mutations; intentionally injected model bugs would be an additional condition.
+
+A faithful baseline still requires extracting released implementation details and matching the local input-only, candidate/reference interface explicitly. Label any changed-interface implementation an adaptation. The controlled authentic-human comparison and separate token-budget axes are research questions; this extraction does not prove novelty.
+
+Archived primary-paper PDF SHA-256: `495fd9d436a111a40af03ad8e041513fca350926544de8144b0d2fee3e15e8f3`. [ATGen paper](https://arxiv.org/abs/2510.14635).

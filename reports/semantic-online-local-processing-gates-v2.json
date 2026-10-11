@@ -1,0 +1,17 @@
+{
+  "role": "corrected_online_local_processing_rejection_checks",
+  "checks": [
+    {
+      "round_index": 1,
+      "rejected": true,
+      "reason": "Existing processing state; inspect rather than repeat"
+    },
+    {
+      "round_index": 32,
+      "rejected": true,
+      "reason": "Expected a later scheduled round"
+    }
+  ],
+  "workflow_sha256": "6d874d53e85d1344be9e3a4bbd6a186696dda4dde13eab824cfd5c7664c4e7f2",
+  "note": "Actual occupied round and post-endpoint invocations reject without rerunning judging or preparing updates. Positive integration awaits the third completed sample archive. The workflow performs only local archive verification, unchanged judging and update preparation."
+}
