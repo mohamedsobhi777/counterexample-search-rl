@@ -1,0 +1,20 @@
+{
+  "archive_bytes": 81951,
+  "archive_sha256": "89568350b1d7dec68fad99745fbe489b15a45ee9c3f65612cfc31bd61843d6e9",
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-000/samples-downloaded/result/complete.json": "23c9f1dbfcd819fe06fd5223116353dafea9fc30201ed07e1bc1dccdac97dcfa",
+    "outputs/online-rloo-semantic-v2/round-000/samples-downloaded/result/metadata.json": "bdb436efa756a0ecc8072ad43bc3aa4a5ae575a426305a59f54e826b3220bc05",
+    "outputs/online-rloo-semantic-v2/round-000/samples-downloaded/result/samples.jsonl": "65a2f11f6a75d47443fac3d76344ae2f4145b44d24c77abebef2122df9f5714b",
+    "outputs/online-rloo-semantic-v2/round-000/samples.tar.gz": "89568350b1d7dec68fad99745fbe489b15a45ee9c3f65612cfc31bd61843d6e9",
+    "outputs/online-rloo-semantic-v2/round-000/sampling-prefix-001.jsonl": "0e54bff560267ea13ff2610d8607e7376fcfdbcfdbea50429317460dffaed262"
+  },
+  "generated_tokens": 9186,
+  "generation_seconds": 870.965517140999,
+  "groups": 32,
+  "note": "Original uninterrupted sampling output, no research updates. Token-level validation and semantic reward assignment are performed by the separately frozen reward runner; training rewards are not validation efficacy.",
+  "preserved_prefix_exact": true,
+  "preserved_prefix_rows": 49,
+  "prompt_tokens": 182100,
+  "requests": 128,
+  "role": "corrected_online_initial_sample_transport_verified"
+}
