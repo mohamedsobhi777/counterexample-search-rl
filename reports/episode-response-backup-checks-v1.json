@@ -1,0 +1,15 @@
+{
+  "role": "read_only_episode_response_backup_checks",
+  "checks": [
+    "complete-line preservation and rejection of changed or shortened saved prefixes",
+    "transport failure after prefix save followed only by read-only download retries",
+    "wrong checkpoint metadata rejected before response download"
+  ],
+  "passed": 3,
+  "command": "env -u PYTHONPATH uv run pytest -q tests/test_episode_response_backup.py",
+  "files_sha256": {
+    "scripts/backup_episode_responses.py": "d2bd2c448b99d5f91b60218734bd916424584aa2a92a188654d79df73e571de2",
+    "tests/test_episode_response_backup.py": "43699c981b4cbd145c244f811645d5f5f84bbe4d1972a3d3342742de673e6523"
+  },
+  "limitations": "Mocked transport and synthetic identity fixtures. No live recovered source-condition inference has yet been collected. Snapshot checks bind ordered request identities, seeds, metadata and byte-prefix continuity; full inference verification and independent judging remain separate."
+}

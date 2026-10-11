@@ -1,0 +1,15 @@
+{
+  "role": "corrected_online_read_only_backup_live_check",
+  "passed": true,
+  "round_index": 2,
+  "samples": 128,
+  "all_three_files_byte_identical": true,
+  "files_sha256": {
+    "scripts/backup_semantic_online_rollout.py": "f65f71df1ac503a7dc5f8a20a75c9f8de108316a61af5d7de31ebb899bc9c87b",
+    "outputs/online-rloo-semantic-v2/round-002/automatic-backup-check-v3/observations.jsonl": "bbf4f301e90fad65944ac9884774f36b9460eb8d290481574e8bdb786793c047",
+    "outputs/online-rloo-semantic-v2/round-002/automatic-backup-check-v3/9d2ce638271792bc1ccde432661254ff3dbf7764ad205b78836cb3d5bd4ea92d/samples.jsonl": "9d2ce638271792bc1ccde432661254ff3dbf7764ad205b78836cb3d5bd4ea92d",
+    "outputs/online-rloo-semantic-v2/round-002/automatic-backup-check-v3/9d2ce638271792bc1ccde432661254ff3dbf7764ad205b78836cb3d5bd4ea92d/metadata.json": "95fddca1597a8b584409bd8c50b4c678a03079e28a0aed7ad6b41cdfd9a4282b",
+    "outputs/online-rloo-semantic-v2/round-002/automatic-backup-check-v3/9d2ce638271792bc1ccde432661254ff3dbf7764ad205b78836cb3d5bd4ea92d/complete.json": "af16ccc9117c7708118e3d4f5aa28447d0b17bddd37555c1c9bb734b64d995c3"
+  },
+  "limitations": "Live complete-file download after restoring an already completed batch. Future partial-file growth and transport failures remain observations, never restart authorization."
+}

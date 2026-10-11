@@ -1,0 +1,29 @@
+{
+  "role": "corrected_online_round002_sampling_complete",
+  "round_index": 2,
+  "requests": 128,
+  "groups": 32,
+  "generated_tokens": 12652,
+  "prompt_tokens": 172196,
+  "generation_seconds": 1192.1430176430013,
+  "archive": {
+    "role": "corrected_online_sample_archive",
+    "round_index": 2,
+    "path": "/content/semantic-online-round002-samples.tar.gz",
+    "bytes": 80346,
+    "sha256": "d0f0cfe298c468d857fe13355e262a35520e643276710dfc681fd71c89af571e",
+    "completion_sha256": "af16ccc9117c7708118e3d4f5aa28447d0b17bddd37555c1c9bb734b64d995c3"
+  },
+  "metadata_sha256": "95fddca1597a8b584409bd8c50b4c678a03079e28a0aed7ad6b41cdfd9a4282b",
+  "preserved_prefixes": {
+    "sampling-prefix-002.jsonl": {
+      "rows": 84,
+      "sha256": "da62293d7d1b97494f176f78fd29ac06ab4eb225aee402e7c92547ce01e94835"
+    },
+    "sampling-prefix-001.jsonl": {
+      "rows": 38,
+      "sha256": "e69d07021e9e396adb2d62082d9a089cd730f20ce2568f5d108bd88b9e109a08"
+    }
+  },
+  "note": "Original complete third scheduled sample batch with exact prefix preservation. Training-only; unchanged corrected reward judging is underway. No third optimizer update or validation efficacy is established."
+}

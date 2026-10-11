@@ -1,0 +1,55 @@
+{
+  "role": "corrected_online_round002_runtime_recovered",
+  "round_index": 2,
+  "lost_session": "icips-semantic-rl-recovery-v2",
+  "lost_endpoint": "gpu-a100-s-kkb-ass1c2-35tn7dy1iox7d",
+  "server_assignment_absence_confirmed": true,
+  "loss_cause": "unknown",
+  "previous_update_launch": "unconfirmed; client reported lost session and no launch marker or new checkpoint was retained",
+  "lost_update_compute": "unknown; not inferred as zero solely from missing launch response",
+  "replacement_session": "icips-semantic-rl-recovery-v3",
+  "replacement_endpoint": "gpu-a100-s-kkb-euw4a1-1cyd9yplwf4uy",
+  "parent_restore": {
+    "role": "corrected_online_parent_archives_restored",
+    "parent_round_index": 1,
+    "parents": {
+      "rloo": {
+        "bytes": 371287277,
+        "sha256": "c57a3e1858819c0330dd287949bd228c962dbf21d4ca65294c648012ead05cf4",
+        "completion_sha256": "99261c831f9b00a49d6c97e289e7212fba4fc768222a08732cab0b725004f963",
+        "adapter_sha256": "89ab7d342c9ae79653f38a1f7a74c416f65792da3ee8c54e40f8a3d84c2f74d4",
+        "optimizer_sha256": "e5755a1a396e0cd0c782ae8631ad24b27457d04b0c5cc105e25361812183d3f2",
+        "all_completion_files_verified": true
+      },
+      "success_nll": {
+        "bytes": 371242678,
+        "sha256": "614a63a0759b5fc20e03ca2ea9553c5520f642d15329dd44ca1f5f234bbb94b3",
+        "completion_sha256": "d37a061500e6d8f572ab101455c103d4f464527d8217c14899106b0a70410a97",
+        "adapter_sha256": "51c5a0d15738a577dbcfb2acac3b1f799be210dd2dc1e1b3c0e8d7ff6d859d63",
+        "optimizer_sha256": "b1d7b170a1900977056f8fae207590edbbda2d784a5c205878247cc99397804a",
+        "all_completion_files_verified": true
+      }
+    }
+  },
+  "pinned_environment": {
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1"
+  },
+  "update_launch": {
+    "role": "corrected_later_update_worker_launched",
+    "round_index": 2,
+    "pid": 4458,
+    "log": "/content/icips-semantic-round002-updates/worker.log"
+  },
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-002/parents-restored-v3.json": "b37ab0fd753ac3b76e4fb94c6a97d5f1dad0d7d5b554b675dd9ff8c3361c80b0",
+    "outputs/online-rloo-semantic-v2/round-002/paired-update-launch.json": "37ff6bac43bba727e2c00ea6b573624d36852a6b687c836b4908c6bee1a93ffd",
+    "outputs/online-rloo-semantic-v2/round-002/paired-update-input.tar.gz": "c5cd012de4afbff0ec759c244fd2d72411aef9e88aa4fdc24d9193c3cd8a887e",
+    "scripts/colab/restore_semantic_online_parents_v2.py": "10dc2cb1e463e83d4aa05befc79cc00776883d0bfb69d0cb2520b2289cd216eb",
+    "reports/semantic-online-round002-samples-to-updates-v2.json": "554a461de8762f70454722ffe4702d0100f88fbaa86444dab425a1d924720b19"
+  },
+  "note": "Replay of the unchanged prepared update inputs from the two exact independently verified round001 parent adapters and optimizer states. The saved round002 samples and rewards are unchanged, with no resampling. Launch and restoration evidence only; updated checkpoints require separate independent verification."
+}

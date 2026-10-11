@@ -1,0 +1,21 @@
+{
+  "role": "corrected_online_round003_sampling_started",
+  "round_index": 3,
+  "launch": {
+    "role": "corrected_next_sampling_worker_launched",
+    "round_index": 3,
+    "pid": 6407,
+    "log": "/content/semantic-online-round003-sampling.log"
+  },
+  "session": "icips-semantic-rl-recovery-v3",
+  "requests": 128,
+  "groups": 32,
+  "parent_pair_verification_sha256": "05daeacc7e0bfeda67c5f69e8d5600a049eb8d9a00e96dba9de9dc5de4e47b96",
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-003/sampling-launch.json": "a63bbd85a13296550337a88027a25675b9fe13c128eb79de06523c26de144226",
+    "outputs/online-rloo-semantic-v2/round-003/sampling-input.tar.gz": "5bb32034c77410bd2d2f84dc306c0bd9e682e061d29487c15fb4960ce35570df",
+    "scripts/backup_semantic_online_rollout.py": "f65f71df1ac503a7dc5f8a20a75c9f8de108316a61af5d7de31ebb899bc9c87b",
+    "reports/semantic-online-response-backup-live-check-v3.json": "18d6ab9b325812f153677047833cd09342f79a9ff1882ea4c87c013aa5ec73a4"
+  },
+  "note": "Fourth fixed training batch launched from the verified third RLOO endpoint. Read-only local backup collector started and observed initial metadata/output. No completed batch or reward claim; no final-test execution."
+}
