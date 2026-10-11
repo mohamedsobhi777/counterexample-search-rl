@@ -1,0 +1,30 @@
+{
+  "role": "semantic_data_correction_progress",
+  "newly_reviewed_training_problems": 25,
+  "previously_audited_prophecy_problem": 1,
+  "remaining_training_problem_reviews": 49,
+  "new_reproduced_validator_gaps": 3,
+  "new_gap_problems": [
+    "1506_F",
+    "331_D2",
+    "147_B"
+  ],
+  "existing_witness_violations_under_new_supplements": 0,
+  "tests_passed": 15,
+  "tests_scope": "Small exhaustive path reachability, format/calendar boundaries, subproblem bounds and original date omission.",
+  "candidate_human_rows": 440,
+  "candidate_mutation_rows": 223,
+  "changed_human_targets": 1,
+  "changed_mutation_targets": 0,
+  "training_ready": false,
+  "evidence_sha256": {
+    "reports/semantic-static-review-batch01-v1.json": "24e1b3fe308cfeb27d9f5b9bdd7681c5e91132aa3a348616249ecd41e6362f4d",
+    "reports/semantic-static-review-batch02-v1.json": "8d79b10caa71c9fd74f0f353969b1231924e3b3ea3bf6da57fc0cafaca816513",
+    "reports/semantic-guard-batch01-v1.json": "206e48b7dbae5fdf22ef9ad60fab079879c327db4397b690f0e185c70b2b7d48",
+    "reports/semantic-guard-smile-house-v1.json": "32e3ca563d1cbae9196a3d9229895e535938c9b276c210d6032d25e09ae5ca74",
+    "reports/semantic-candidate-exports-verified-v1.json": "22414f114c594538e27df46d37256c414115c15022331a3bd1dbb4ac15ea341e"
+  },
+  "helper_sha256": "3c67d77d23995df017652ea62eb12b12ee451cdb496a828cf37f68c890d5cef8",
+  "first_audit_helper_sha256": "8266db06d7631b8d2bf32e1aefbe408db9820265e2f22e65660cfb34f008a999",
+  "note": "Focused statement/validator review, not a full correctness proof. Raw rows precede tokenizer eligibility and source matching. The 1311_C answer guarantee follows from the existing 8192-byte harness cap; changing that cap requires revisiting the proof. The original online training hold remains active."
+}

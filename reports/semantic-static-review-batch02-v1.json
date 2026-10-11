@@ -1,0 +1,78 @@
+{
+  "role": "statement_validator_static_review",
+  "problems_reviewed": 10,
+  "tasks": [
+    {
+      "id": "1136_D",
+      "problem_sha256": "992bde998fa2296f7ea91043d7dfdcac4382809c085d99925e9fa783059db09a",
+      "validator_sha256": "f70e870ce76aac25096671a96129ad6e1998c800a292c0339befeb46cbf5edc8",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks permutation and unique ordered non-self swap pairs; reverse pairs remain allowed."
+    },
+    {
+      "id": "1176_F",
+      "problem_sha256": "63cc771476d44fcad7d3d32879c598065cd338a38f97e5ccf1c8862fe972d723",
+      "validator_sha256": "925db73a66016cb6d4bf598dc1029428b256f29afebcdf2e28c0d2189dbdb845",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks turn/card ranges and total card count with 64-bit accumulation."
+    },
+    {
+      "id": "1311_C",
+      "problem_sha256": "eeee90f4a358088eec45591f69ad97dbf1253cff1cee4b25230d9eb8c312ffcc",
+      "validator_sha256": "e652ee4bc97677824a553e27e240dd273900c38f0f6c02f10172f6b8d5243149",
+      "selected_guarantee_review": "enforced_by_harness_cap",
+      "note": "Supplied validator omits the per-letter answer <=2e9 guarantee. Under the historical 8192-byte input cap, n and m are each <=8192, so total presses <=n*(m+1)<=67117056<2e9. This conclusion requires preserving the input cap; a larger-domain validator needs an explicit answer-bound check."
+    },
+    {
+      "id": "1413_F",
+      "problem_sha256": "b3508a7e67f8de3680a24e576d99fb6ce882dc03515f5c7858c9226b1ef519f8",
+      "validator_sha256": "15395dfb7ff000366dbbb5eafea593a93862296e4988e8c20899dd4dcd91165b",
+      "selected_guarantee_review": "enforced",
+      "note": "Exactly n-1 DSU-acyclic edges imply a connected simple tree; edge flags and update indices are bounded."
+    },
+    {
+      "id": "1466_F",
+      "problem_sha256": "2a3bb0d79529f57c0173294347c396d5f68a1db8deb507e3553781b39f7daeec",
+      "validator_sha256": "dacf9469bbb7dfc23487b1fd04aad18a25bbc226f65994f57550c17ae59807c9",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks one/two distinct coordinates per vector and distinct sorted vector supports globally."
+    },
+    {
+      "id": "147_B",
+      "problem_sha256": "f8171476406123005d44e412eb8230b00abcedcb9d340338d7cda404cbaf964b",
+      "validator_sha256": "dc4bbcbea1346171bba00253eb7c3768f900777b6cea7085f08679ea38daa66b",
+      "selected_guarantee_review": "supplement_required",
+      "note": "The previously restored official formula bounds n<=300 and m<=n*(n-1)/2. Supplied validator admits n up to100000. Header supplement added; existing witness ranges checked separately."
+    },
+    {
+      "id": "1490_D",
+      "problem_sha256": "bac744e785409784a8e3f62c4d1694312d4a5f734e44dbea1e09e0539284db65",
+      "validator_sha256": "68981943aac5ebdd4de9c62a870eeab6b839ccfb58666b0d0fef5a3d27fa96b7",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks each test is a length-n permutation of 1..n, with t,n <=100."
+    },
+    {
+      "id": "174_E",
+      "problem_sha256": "7f8c399ccbbdc00126ed2cbc65226e0b0103c73457348007271d94e39eacda29",
+      "validator_sha256": "f17e315dd5fec4d60e48ae562580a898e2e23484ec8edb7fb73685f053adaa75",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks both circles have distinct hieroglyphs; lengths and symbol values are bounded."
+    },
+    {
+      "id": "306_C",
+      "problem_sha256": "081b4168d6eb999ea1aea6b9c3cbc90f4b376c8fc55253b59c4d8385bc366c28",
+      "validator_sha256": "a1deae584bcca340d8e4d758cc3e847ba157dc0a77c7fa37b35b8d734d77c821",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks scalar bounds and w+b>=n."
+    },
+    {
+      "id": "89_C",
+      "problem_sha256": "f0d02d94d915514f3089711bc17942fef935ff76c1b3b8e635dcefd17d8d6255",
+      "validator_sha256": "65c3b15f1ef28e2efdcb8039dc797e0e488ea781a6468d608b548c2d6f1cf5fd",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks rectangular shape, alphabet, n*m<=5000 and at least one directional chip."
+    }
+  ],
+  "scope": "Focused static review, not exhaustive validator or resource certification. 1311_C correctness here depends on the 8192-byte harness cap.",
+  "statement_repairs_sha256": "855b447a3593ae4aa278beec98d2ab72dd605c36d072e148f7552857790f881e"
+}

@@ -1,0 +1,17 @@
+{
+  "role": "verified_training_witness_repair_overlay",
+  "status": "staged_for_corrected_exports_not_applied_to_historical_data",
+  "repairs": [
+    {
+      "id": "260_B",
+      "source_sha256": "1ac3b0d78e82b53917812ef99fe5ed148bb207aecbff3968063a168f06331b48",
+      "original_input_sha256": "b0e8f69ec63b166fbf5256028f30c1274176b786d6f36d8e5914d24c67e78bcf",
+      "replacement_input": "01-01-2013\n",
+      "replacement_expected_tokens": [
+        "01-01-2013"
+      ],
+      "repair_audit_sha256": "8f457dfc628ab99297490f0ff53b10b5c8543c49e68a50097f42830d1817aff1"
+    }
+  ],
+  "scope": "Repair is for the same human source program. New exports must retain provenance, run semantic guards and recompute token budgets. This overlay does not authorize training before the broader audit and a new protocol."
+}

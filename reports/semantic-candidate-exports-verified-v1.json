@@ -1,0 +1,26 @@
+{
+  "role": "verified_candidate_witness_corrections",
+  "exports": [
+    {
+      "kind": "human",
+      "rows": 440,
+      "changed_targets": 1,
+      "manifest_sha256": "b83a3eb789a9e2cfff19a6709f84cc98adba930ddef030f00a9469820eda83d7",
+      "parent_dataset_sha256": "e9866ce96a09bf7dc09ffd6996508f9d2e54defe135e951382d06880033bc21b",
+      "new_dataset_sha256": "ca5bb1d219429ee1c764810f013e393cc9e5da336d85ae7e3473cf6ae6b3226a",
+      "prompts_and_source_identities_unchanged": true,
+      "training_ready": false
+    },
+    {
+      "kind": "mutation",
+      "rows": 223,
+      "changed_targets": 0,
+      "manifest_sha256": "141829dd2af0206a974e7131f349542305e9100a73432ca5bec83ab4fbf816a3",
+      "parent_dataset_sha256": "0d9bef221bb3bbc72e4b8e17c2f17701635e281d62fb428c2664429e7aa29123",
+      "new_dataset_sha256": "0d9bef221bb3bbc72e4b8e17c2f17701635e281d62fb428c2664429e7aa29123",
+      "prompts_and_source_identities_unchanged": true,
+      "training_ready": false
+    }
+  ],
+  "note": "Independent object-level comparison confirms only the intended human target and its witness hash change. These candidates are not yet matched, token-audited or training-ready."
+}

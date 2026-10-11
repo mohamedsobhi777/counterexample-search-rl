@@ -1,0 +1,193 @@
+{
+  "helper_sha256": "8266db06d7631b8d2bf32e1aefbe408db9820265e2f22e65660cfb34f008a999",
+  "note": "Two concrete supplied-validator omissions reproduced. Existing witnesses checked against the specific supplements; this is not a complete correctness audit of all problem inputs or the 75-task training pool. Historical judge and datasets are unchanged.",
+  "role": "semantic_validator_supplement_audit",
+  "script_sha256": "d6abb83eee631a056cd061baac146b7d291ccc132f72278a20f83bd0957d94cd",
+  "tasks": {
+    "1506_F": {
+      "pools": [
+        {
+          "checks": [
+            {
+              "covered": true,
+              "reason": "traversability_checked",
+              "source_sha256": "c39e9bb87369588f5839e4a78f2b6cbcfc5cea8142b8cd61d70ef8e7606e880f",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "traversability_checked",
+              "source_sha256": "4f0a141f01d8f928b016c920f93592ec8f31538bfb50351a34c4545d91614ed3",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "traversability_checked",
+              "source_sha256": "bb0a2791be22679e15b3a78b61fe38e396723940984d99f93dcd6f547c5def1e",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "traversability_checked",
+              "source_sha256": "89352f1cb22c9f6bd3d673b12519d891950b9d6c152ac825416a156bbe0baaae",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "traversability_checked",
+              "source_sha256": "2b918bf8de32cccf37f84173d8a9086d283161accac72a43da5bb85ae23ef6cb",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "traversability_checked",
+              "source_sha256": "e75d1c70cdf09771ac1a800e328752e5609b4ad44035fb1f7ccd4e0e3d11dc74",
+              "valid": true
+            }
+          ],
+          "path": "outputs/verified-pool-rest-v1/1506_F-records.json",
+          "records": 6,
+          "sha256": "0bb4f0e6340f79b05bbe6ab890b7330d4fcea1bd8ccf3d70960018887b7e34cf",
+          "supplement_failures": 0
+        },
+        {
+          "checks": [],
+          "path": "outputs/verified-mutations-rest-v1/1506_F-records.json",
+          "records": 0,
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+          "supplement_failures": 0
+        }
+      ],
+      "probes": [
+        {
+          "input": "1\n1\n1\n1\n",
+          "name": "valid",
+          "supplement": {
+            "covered": true,
+            "reason": "traversability_checked",
+            "valid": true
+          },
+          "supplied_validator_returncode": 0,
+          "supplied_validator_status": "ok"
+        },
+        {
+          "input": "1\n2\n2 2\n1 2\n",
+          "name": "unreachable_same_layer",
+          "supplement": {
+            "covered": true,
+            "reason": "points_not_traversable_or_invalid",
+            "valid": false
+          },
+          "supplied_validator_returncode": 0,
+          "supplied_validator_status": "ok"
+        }
+      ],
+      "problem_sha256": "d642b3829598b89318e1dae84225391c4dc694c7a50b60b7c5e059002f4ae200"
+    },
+    "331_D2": {
+      "pools": [
+        {
+          "checks": [
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "a85d0de26a4008f9260ce5fba6bdee1dc58809e34cdaa9a82a0af0fdbf980c2d",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "c080af9f79b671597d4a34d69f486cfcb1e1aff443d17fe8862a2e67c62c6448",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "6ede354f0538094b6004ba94f576dace29beaa26fb4cf58a7c82276d147c3936",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "9b7565e6c1cc4371686e5038fe133b2ba25f455c521e1a68d4dba7bde85ea32d",
+              "valid": true
+            }
+          ],
+          "path": "outputs/verified-pool-rest-v1/331_D2-records.json",
+          "records": 4,
+          "sha256": "e1c1d0f85601e5ad1185463570b1928144a4c3ac7de41de1cffa7ba79d0cfdbe",
+          "supplement_failures": 0
+        },
+        {
+          "checks": [
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "af7b43af5b18254d3e008f247dd6a2e20bd19ed1fa75a1979fed3d700e1f2617",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "78fceaedbd59034ce46384d328634058ad640344a54dbb0b1507207b6c8e2cf7",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "a1ec0dc15c9a82714025ef5beb076d00b40c19978e8492230add57e17adb240a",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "d864fd0cd13e3755b525e4906c9326058f637ba6d343222a477ceb9e8e2d870c",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "9432dc4dae8f4cec0ae2cb0152daa4840c5664f131da748c15e37570a6340ce4",
+              "valid": true
+            },
+            {
+              "covered": true,
+              "reason": "D2_subproblem_bounds_only",
+              "source_sha256": "d4eef4407e7db25b223f8729dd1de6e6820ce12161f185768c92f60f96adb93f",
+              "valid": true
+            }
+          ],
+          "path": "outputs/verified-mutations-rest-v1/331_D2-records.json",
+          "records": 6,
+          "sha256": "86f618bcdaa40c6b57dd4718a4c87d75ca7538001553628b68eaa4af9e1dfe3a",
+          "supplement_failures": 0
+        }
+      ],
+      "probes": [
+        {
+          "input": "0 1000\n1\n0 0 U 0\n",
+          "name": "valid",
+          "supplement": {
+            "covered": true,
+            "reason": "D2_subproblem_bounds_only",
+            "valid": true
+          },
+          "supplied_validator_returncode": 0,
+          "supplied_validator_status": "ok"
+        },
+        {
+          "input": "0 1001\n1\n0 0 U 0\n",
+          "name": "outside_D2_bounds",
+          "supplement": {
+            "covered": true,
+            "reason": "D2_subproblem_bounds_only",
+            "valid": false
+          },
+          "supplied_validator_returncode": 0,
+          "supplied_validator_status": "ok"
+        }
+      ],
+      "problem_sha256": "f74e5b6c98e00e6f23528d2bd43636e4165b87cfca24214bac04b0cb4223e96c"
+    }
+  }
+}

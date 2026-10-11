@@ -1,0 +1,88 @@
+{
+  "helper_sha256": "3c67d77d23995df017652ea62eb12b12ee451cdb496a828cf37f68c890d5cef8",
+  "note": "Original supplied validator admits n=301, outside the restored official n<=300 bound. Supplement checks header bounds only; original edge/range/format validation is still required.",
+  "official_formula_image_sha256": "0a1a941c92fb44309a47ddfd1365bea1e854a7cbb8fd12bb8073a11e4ecca3e3",
+  "pools": [
+    {
+      "checks": [
+        {
+          "covered": true,
+          "reason": "official_room_and_door_bounds_only",
+          "source_sha256": "61f82c57a5333ce401367e9d4a5d977c1e30465aa46955de842906f9c20b26f9",
+          "valid": true
+        },
+        {
+          "covered": true,
+          "reason": "official_room_and_door_bounds_only",
+          "source_sha256": "35ac6113b7e2b0df6a74595c3f0a2d43c146cbbcae904e7918fc1b25d23d5a58",
+          "valid": true
+        },
+        {
+          "covered": true,
+          "reason": "official_room_and_door_bounds_only",
+          "source_sha256": "88de91c6d76b1cf47dbaae6f8435f2c883a0416db606d9492988347efa4ddbcb",
+          "valid": true
+        },
+        {
+          "covered": true,
+          "reason": "official_room_and_door_bounds_only",
+          "source_sha256": "151a15d11841655ce1ac7084d5663a93abe9578f3cbdc60d858f0572c9f324c3",
+          "valid": true
+        },
+        {
+          "covered": true,
+          "reason": "official_room_and_door_bounds_only",
+          "source_sha256": "c6f7efe6d24cd11cb49c5d8c7c0045553feadeb0d306c121750d68d599b42f66",
+          "valid": true
+        },
+        {
+          "covered": true,
+          "reason": "official_room_and_door_bounds_only",
+          "source_sha256": "d5bcae5665342f497efe0890a843af22b5c461e711a0463bec99b9b36daf4ff1",
+          "valid": true
+        }
+      ],
+      "failures": 0,
+      "path": "outputs/verified-pool-rest-v1/147_B-records.json",
+      "records": 6,
+      "sha256": "257a7a6a2436a2b0bc26ef4f5b4ff14c01eacf50b534c82e99994a4ed70b2d9f"
+    },
+    {
+      "checks": [
+        {
+          "covered": true,
+          "reason": "official_room_and_door_bounds_only",
+          "source_sha256": "802dd5bafcf53c197f88b3b5bef02c50a86cfadb2d24bb6b6436289be3ceb8d0",
+          "valid": true
+        }
+      ],
+      "failures": 0,
+      "path": "outputs/verified-mutations-rest-v1/147_B-records.json",
+      "records": 1,
+      "sha256": "7ea93b02c49097b8297ef431a039e25ebed5631fdd59ef7a2e7292aef94e927a"
+    }
+  ],
+  "probes": [
+    {
+      "input": "300 0\n",
+      "supplement": {
+        "covered": true,
+        "reason": "official_room_and_door_bounds_only",
+        "valid": true
+      },
+      "validator_status": "ok"
+    },
+    {
+      "input": "301 0\n",
+      "supplement": {
+        "covered": true,
+        "reason": "official_room_and_door_bounds_only",
+        "valid": false
+      },
+      "validator_status": "ok"
+    }
+  ],
+  "problem": "147_B",
+  "role": "semantic_validator_bound_audit",
+  "statement_repair_sha256": "855b447a3593ae4aa278beec98d2ab72dd605c36d072e148f7552857790f881e"
+}

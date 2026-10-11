@@ -1,0 +1,116 @@
+{
+  "role": "statement_validator_static_review",
+  "problems_reviewed": 15,
+  "tasks": [
+    {
+      "id": "1269_B",
+      "problem_sha256": "93e4cb7bcbff8138279070ff04d20f70a8a3a5df22d1a9463caf3c4f75844abe",
+      "validator_sha256": "aff51a281017be1116219b10d6a297a9efbce20d17f522758676a005835a90b9",
+      "selected_guarantee_review": "enforced",
+      "note": "Enumerates candidate modular shifts and checks sorted multisets. Arithmetic fits int; worst-case candidate enumeration and repeated sorting may exceed judge runtime, so this is not a performance certification."
+    },
+    {
+      "id": "519_B",
+      "problem_sha256": "335e24443e9f926e26462412c1778db98b5d2861d8d48df75f0e7504c381bb24",
+      "validator_sha256": "2f8fe399ae4bac65269c3b6470b360db183239b209e41f54d33f71864ed56a34",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks multiset count decreases by exactly one at each stage, with no new values or increased counts."
+    },
+    {
+      "id": "455_C",
+      "problem_sha256": "8d2c055382c53d2072a6847940a8d9d1ee912a1d0e0ed4372bb2b04caa12c530",
+      "validator_sha256": "c2406c3626412de1c7a5f0d7dbd97506a538431ebc34d221b6042be844bf318f",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks simple initial forest with DSU cycle rejection; merging an already shared component or identical city remains allowed."
+    },
+    {
+      "id": "1065_F",
+      "problem_sha256": "1271a1dc3aa545469019f4a3fe1624005f4f3ff479f6e23b2efe74860ac16a78",
+      "validator_sha256": "df8690427459e980e83b51305d74a3d03fddf9e59716116ba73a378558269445",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks parent ranges and rooted connectivity/cycles. Recursive traversal may have stack-depth limits; n=1 cannot satisfy k>=1 and k<n."
+    },
+    {
+      "id": "1081_D",
+      "problem_sha256": "c06c7e41a8045a64efeba424bdc35f178697439fbf539c493078815d045e9d5c",
+      "validator_sha256": "27062fd8ff1e2cbd052cdd3acb21b0af3562ba92460ee573276e66cc2b71d596",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks distinct special vertices and connected graph; self-loops and parallel edges correctly remain permitted."
+    },
+    {
+      "id": "1253_F",
+      "problem_sha256": "cc7624bb656e33233f885b777108738d654ea9a57c28777532990fba302e72ef",
+      "validator_sha256": "d868a0e04e132d4f8196d0f790c8b288335a359d585fe63541d8c3ae0658328c",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks non-loop unique unordered edges, connectivity, bounded weights, and distinct queried stations."
+    },
+    {
+      "id": "1277_E",
+      "problem_sha256": "381263fa924fe83825713228ce8f34a214758e5a0c02c2db80e3e9e08749d98f",
+      "validator_sha256": "108376adc8cff072afe67e7daed4a67bb2d6af18bc840a11132f3f6edf8662f7",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks connectedness, distinct fair cities, no self-loop and total input bounds; repeated roads correctly remain permitted."
+    },
+    {
+      "id": "1361_E",
+      "problem_sha256": "df57e955a093b8b837748b2a04a181a5aa8972f4b3d96a37af27b913456cfba3",
+      "validator_sha256": "7816c482a66faa02c7334f0d10d03097b2ccfced981940f4efa2a17aa6858e6a",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks unique directed edges and no loops; finish-order then reverse traversal reaches all vertices only for a single SCC. Recursion depth is a separate resource concern."
+    },
+    {
+      "id": "133_D",
+      "problem_sha256": "98c0cea7fe102cb3c3996f922c8837a0c96060832995c735cd4de9c6dca9cfae",
+      "validator_sha256": "e5ac64fe7518f4c972a7efa40b9de4bf7a195ba512828bb51c9b7e2999bd2e70",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks rectangular four-connected components for colors 1 through 9, equal row width and nonblack starting pixel. Full statement explicitly permits arbitrary shapes of black regions."
+    },
+    {
+      "id": "1506_F",
+      "problem_sha256": "d642b3829598b89318e1dae84225391c4dc694c7a50b60b7c5e059002f4ae200",
+      "validator_sha256": "fb97eefb9dcc6264c13f418d8b9b5f869bcd6302f179ccba2e423a77b6b2daf1",
+      "selected_guarantee_review": "supplement_required",
+      "note": "Supplied validator checks ranges, distinct points and total size but omits existence of a single traversal. A sorted-point delta guard is implemented and independently tested."
+    },
+    {
+      "id": "316_B2",
+      "problem_sha256": "d756cb3d0a6b2296e0c7edeb8e6eda93b3435734bb87f09b0341d81965591c98",
+      "validator_sha256": "653045c7859aa7916983e52b09f989f19208b7059882c5fecc481b2119c7b1d1",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks predecessor ranges, no self-dependency, at most one follower and no directed cycle; does not impose the B1-only zero-count limit."
+    },
+    {
+      "id": "331_D2",
+      "problem_sha256": "f74e5b6c98e00e6f23528d2bd43636e4165b87cfca24214bac04b0cb4223e96c",
+      "validator_sha256": "b242e8b1f57543405110ec6616280235c577c32076ea73bcd6fe3f8302c1ffa4",
+      "selected_guarantee_review": "supplement_required",
+      "note": "Geometry rejects intersecting/touching arrows, but n and b bounds are 100000 (D3), whereas this D2 subproblem permits at most 1000. A subproblem bound supplement is implemented."
+    },
+    {
+      "id": "39_E",
+      "problem_sha256": "c5cc05b31f2f99d15635c6a9d6479d999887126a21d9ce38ebd269acc38f7242",
+      "validator_sha256": "e3755a4a401b13f90ecb302e9fc95cf15048d910ef3674e833ff46a4e487c5cb",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks a^b<n via early-terminating integer multiplication. Before each multiply c<n<=1e9 and a<=10000, so long long does not overflow."
+    },
+    {
+      "id": "1439_C",
+      "problem_sha256": "6589369e201d0a645b0920b8dc1b6d297e50f75efa2ac74eaed827fd13e610ff",
+      "validator_sha256": "cdc1f710ef118a51cbfbfd9caaaead947637f41616af9c67741dfb78c49e5382",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks nonincreasing initial prices and existence of type-2 query in addition to scalar bounds."
+    },
+    {
+      "id": "634_C",
+      "problem_sha256": "da233d13c9b5cbfb6eb4288d013a67314a0e834b083bd7335de8f3f4a9df6be7",
+      "validator_sha256": "b30276bc10d56d06d6ecce666aa3e7f2ed61694ec8fcc057440c49666040351b",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks repair interval/query bounds, b<a, and existence of a type-2 query."
+    }
+  ],
+  "scope": "Focused manual review of the provided input specification and selected global guarantees against actual validator source. Does not prove arbitrary-input correctness or resource safety. Remaining training problems still require review.",
+  "official_confirmations": {
+    "1506_F": "https://codeforces.com/problemset/problem/1506/F",
+    "331_D2": "https://codeforces.com/problemset/problem/331/D2"
+  }
+}

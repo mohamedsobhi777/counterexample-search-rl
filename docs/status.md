@@ -1,5 +1,7 @@
 # Current research state — 2026-10-11
 
+Semantic correction progress: 25 additional focused statement/validator reviews complete (26 including 260B; 49 remain). Three further validator gaps are reproduced and supplemental checks pass 15 targeted tests. Separate candidate exports stage the one verified human-target repair while preserving all prompts and source identities; they are explicitly not training-ready. See the primary `docs/semantic-guard-batch01.md` and corresponding audit reports.
+
 **Current priority — semantic training-data correction:** one 260B human witness contains no valid date, violating the official unique-date guarantee. Its inclusion in the original GPU training audit and source-study human exports is confirmed; all six mutation witnesses for this problem pass the targeted check. Further updates under the existing online protocol must not execute. Prepared round-one bundles remain preserved but unexecuted. Existing models/results are development diagnostics pending corrected exports, broader constraint audits and replication.
 
 The research goal remains active. Both private repositories and Overleaf drafts are maintained. No final-test programs have been executed. The first one-update RL diagnostic establishes no improvement over supervised initialization; extended training and stronger controls remain required. A second paper remains conditional on an independent source-transfer contribution.
