@@ -1,0 +1,21 @@
+{
+  "role": "corrected_sft_validation_inference_verified",
+  "passed": true,
+  "examples": 112,
+  "problems": 19,
+  "generated_tokens": 3430,
+  "prompt_tokens": 132877,
+  "generation_seconds": 344.79791487200146,
+  "truncated": 0,
+  "files_sha256": {
+    "configs/sft-semantic-validation-v2.json": "75b9e4e72c40ff038b2797c396c038702c8c03d190b62fff5fface7d349f3164",
+    "reports/sft-human-semantic-v2-verified.json": "7c59c5e95f49b9e28f11ef5cf89371ed075b257dc8b5d90906f2f835bd3eec13",
+    "outputs/episodes-sft-semantic-v2/round-000/manifest.json": "d9dc82e762b85b25b05612c2349ff00b8e7fa5513afcd873400758e524e5bb1a",
+    "outputs/episodes-sft-semantic-v2/round-000/requests.json": "53ff7fff287847be833a520a26bdb9c7d06b81096357bd0a2bf96996eaf684a5",
+    "outputs/episodes-sft-semantic-v2/round-000/result/metadata.json": "aabeac06a8a2356816dacedc73331e7fd1b87a043cb9994e387500417d87875f",
+    "outputs/episodes-sft-semantic-v2/round-000/result/complete.json": "a53332ca2af09a1dc23f05a567b78b3e6bb14fcee6bb27ab7cfde8e30c969780",
+    "outputs/episodes-sft-semantic-v2/round-000/result/predictions.jsonl": "3d7e5842f13dafead9add8e3a4e93db11e4e0dfb4857093b40d15f05ee1d8dda",
+    "/home/mohamed/tries/2026-10-10-icips-2026/counterexample-search-rl/scripts/verify_semantic_validation_inference.py": "48e6a3d2cee0df249484b532045b4a5efd7a9317d964973f5c30e61101eb9e64"
+  },
+  "note": "Exact ordered identities, prompts, seeds, metadata and reported token bounds verified. Raw generated token IDs were not retained; generation counts cannot be independently reconstructed from decoded text. No judging or efficacy claim."
+}
