@@ -1,0 +1,16 @@
+{
+  "role": "corrected_sft_validation_launch_observation",
+  "session": "icips-corrected-sft-v2",
+  "cli_handle": 47182,
+  "requests": 112,
+  "observed_generated_rows": 19,
+  "request_sha256": "53ff7fff287847be833a520a26bdb9c7d06b81096357bd0a2bf96996eaf684a5",
+  "round_manifest_sha256": "d9dc82e762b85b25b05612c2349ff00b8e7fa5513afcd873400758e524e5bb1a",
+  "launch_sha256": "75bf4cb8ffe69078989cb0589d56a11ead886a0f055e25d997ded77fb561e810",
+  "progress_snapshot_sha256": "5db4177278a14bab16a05cbe3b74483fd163bedb8c4d9671158044ae2d17b972",
+  "adapter_sha256": "b33e4423f655f47be776e08601ed782256de5c01bd47943bff329d41d3d8d831",
+  "training_verification_sha256": "7c59c5e95f49b9e28f11ef5cf89371ed075b257dc8b5d90906f2f835bd3eec13",
+  "complete": false,
+  "judged": false,
+  "note": "Generation progress only, not a performance result. Continue existing handle; no final-test execution."
+}

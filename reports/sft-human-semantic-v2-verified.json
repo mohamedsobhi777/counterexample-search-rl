@@ -1,0 +1,108 @@
+{
+  "completion": {
+    "adapter_sha256": "b33e4423f655f47be776e08601ed782256de5c01bd47943bff329d41d3d8d831",
+    "epoch": 3.0,
+    "history_sha256": "146ed423442df150c685db6b75825b935269d78c94308b62bda90ecf0a8ae4ad",
+    "optimizer_steps": 330,
+    "report_sha256": "1382edfeeeb358850cacd6ac1c8b6a4bb124b24b882b3ec903045f5cb0fa387a"
+  },
+  "exact_exposure": true,
+  "exact_gpu_tokenization": true,
+  "finite_adapter_tensors": 504,
+  "history_steps": 330,
+  "nonzero_lora_B_tensors": 252,
+  "note": "Training endpoint verification only. Independent validation and corrected online RL remain outstanding.",
+  "request_sha256": "58e017b84b41dbf4b0fd4872547304c8152802614884ce74ea2a65ea928ce9b7",
+  "role": "corrected_sft_verified",
+  "token_audit_sha256": "4498922642b3d98f422f73ed3caf10b36884d7e11d5dc481242c470642e8fc8c",
+  "training_report": {
+    "adapter_B_nonzero_tensors": 252,
+    "config": {
+      "data_gate_report_sha256": "09ad2611304f2fb433f85f2b9b2db251110c9777c5e33d563b5041b7cf69a9ad",
+      "epochs": 3,
+      "expected_dataset_sha256": "e31155aa392bb38b55c75bf7b8920b4c7a83232763c68b84aa9b34dca9de1433",
+      "expected_excluded_examples": 2,
+      "expected_included_examples": 438,
+      "expected_manifest_sha256": "eebf640fdc8699e39a51e1ec9f74099b2d3007d8cbf96f9b4d6c82774f732fb3",
+      "expected_optimizer_steps": 330,
+      "expected_training_exposure": {
+        "examples": 1314,
+        "forwards": 1314,
+        "input_tokens": 1880442,
+        "target_tokens": 177996
+      },
+      "gradient_accumulation": 4,
+      "initialization": "Fresh pinned base model and fresh LoRA; no historical adapter or optimizer reuse.",
+      "learning_rate": 0.0001,
+      "lora_alpha": 32,
+      "lora_rank": 16,
+      "max_length": 8192,
+      "max_steps": -1,
+      "model": "Qwen/Qwen3-4B",
+      "required_gpu": "A100",
+      "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "role": "supervised_baseline_semantically_corrected_development",
+      "save_strategy": "epoch",
+      "seed": 20261010,
+      "selection_rule": "Final three-epoch checkpoint. Same original SFT recipe and seed, corrected human witness targets. Independent development validation required; final test remains sealed.",
+      "trainer_sha256": "48771ea88559bd360d0eb8059de89936de8f97af16235e7c853a9ac3d1d17707"
+    },
+    "dataset_sha256": "e31155aa392bb38b55c75bf7b8920b4c7a83232763c68b84aa9b34dca9de1433",
+    "excluded_examples": 2,
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "included_examples": 438,
+    "included_problems": 75,
+    "limitations": [
+      "This report contains training metrics only; independent validation is required for any learned-improvement claim."
+    ],
+    "manifest": {
+      "candidate_manifest_sha256": "56f0d280ba4d9441faa677d9692ef1b6d35abfc2cf12ba104036a36f23e442b1",
+      "data_review_complete": true,
+      "dataset_sha256": "e31155aa392bb38b55c75bf7b8920b4c7a83232763c68b84aa9b34dca9de1433",
+      "examples": 440,
+      "max_input_bytes": 8192,
+      "note": "Corrected supervised data only. Training requires a new hash-bound recipe; old online protocol remains held. Review and replay do not formally prove validator correctness.",
+      "original_export_manifest_sha256": "b0c8d74f140f710b524942050d342cc5c91878e815b9b390a24753d707befdca",
+      "problems": 75,
+      "prompt_variant": "public_pass",
+      "repair_overlay_sha256": "e2d0e5407251bc5d0879a2ebbedb0c6cc39d7f8b9edd2cdfda71b24091ffb61c",
+      "review_coverage_sha256": "fe06ac07d97be774ce6e1b635efe9e5cf652f89b7a58c8e21c50a3c52c9ef7d7",
+      "role": "supervised_training_export",
+      "semantic_helper_sha256": "44fcdce38a9a4526ec5c64078668d29c7f82849d5655d4649156e47cf923d3ba",
+      "source_counts": {
+        "human": 440
+      },
+      "source_matching": false,
+      "split_manifest_sha256": "753c82a792cd9e60dc1ab88b7928323371f59743ac4b0e000e15e85e842f5bac",
+      "statement_repairs_sha256": "855b447a3593ae4aa278beec98d2ab72dd605c36d072e148f7552857790f881e",
+      "token_audit_sha256": "2aca1bab51889e362bbb4c905d0bf9ec0fa307651a10eccb2e767d77298e99dd",
+      "validator_replay_sha256": "38370798ee1930ea26f8080c3da7ec633c924c16547f5cdbacd86f71362e74bf"
+    },
+    "metrics": {
+      "epoch": 3.0,
+      "total_flos": 4.136831833199616e+16,
+      "train_loss": 0.8304250925073795,
+      "train_runtime": 910.2051,
+      "train_samples_per_second": 1.444,
+      "train_steps_per_second": 0.363
+    },
+    "packages": {
+      "accelerate": "1.10.1",
+      "peft": "0.17.1",
+      "transformers": "4.57.1"
+    },
+    "peak_allocated_bytes": 20620501504,
+    "role": "supervised_baseline_semantically_corrected_development",
+    "seconds": 911.3899739529999,
+    "torch": "2.11.0+cu130",
+    "total_parameters": 4055498240,
+    "trainable_parameters": 33030144,
+    "training_exposure": {
+      "examples": 1314,
+      "forwards": 1314,
+      "input_tokens": 1880442,
+      "target_tokens": 177996
+    }
+  },
+  "verifier_sha256": "d0d05b70cb2a9ec4696b5f7fee28b721828c5aa70bc5ba92e5d29b9ee233c78c"
+}
