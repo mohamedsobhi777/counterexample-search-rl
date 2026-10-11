@@ -1,0 +1,21 @@
+{
+  "role": "corrected_initial_online_sampling_launch_observation",
+  "session": "icips-semantic-rl-v2",
+  "cli_handle": 95704,
+  "round_index": 0,
+  "groups": 32,
+  "requests": 128,
+  "observed_completed_rows": 5,
+  "initial_adapter_sha256": "b33e4423f655f47be776e08601ed782256de5c01bd47943bff329d41d3d8d831",
+  "protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+  "sampling_request_sha256": "ea1b4729288b4b83f3b0bf094101025ab646646112bebad30a4a69de4976a4f5",
+  "sampling_archive_sha256": "8a737b53b703329e29c7d344ba0fb5791e822e943692a45ead1aac759daa24fa",
+  "launch_sha256": "1b490526b1103920d5ac655d4af380179c602b98abd7f9ebbe2a60825da85bad",
+  "progress_snapshot_sha256": "174c846d47eb01be088ab898735848f79e7cb950fd3f3c4e6b1349ba2a202b02",
+  "wrapper_sha256": "d297f966104c3f1a43297f16ca2b5d11ab74e627b3035c42c4fd66bb3f26f754",
+  "resume_report_sha256": "0e294af63db51d75fc6c6a2164dd8dfb8149ed4656376d59f369b7aea7a0c3ac",
+  "sampling_complete": false,
+  "rewards_complete": false,
+  "research_optimizer_updates": 0,
+  "note": "Fresh scheduled training-policy actions; the synthetic diagnostic adapter is not used. Original corrected SFT initialization is verified by sampler. No validation result or learning efficacy claim."
+}
