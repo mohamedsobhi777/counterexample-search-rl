@@ -1,0 +1,13 @@
+{
+  "role": "corrected_online_resume_archive_verified",
+  "archive_sha256": "f26b244cfd85a59e0f9b1bd88503a1f694ed57fe9905c2b07ac9689cbd71b2c4",
+  "archive_bytes": 373200199,
+  "completion_sha256": "ceee5d68e023ba8bccca7bcceb3104b4c2f31d13ba08c04dc0e9c3f3ff8cbb4e",
+  "report_sha256": "0e294af63db51d75fc6c6a2164dd8dfb8149ed4656376d59f369b7aea7a0c3ac",
+  "parent_adapter_sha256": "b05f81be9c244d9b9cd0a85dab79b55e713197cbbca98a330403cb869e838675",
+  "parent_optimizer_sha256": "452de9900e104e9c8e0d44c01c50ca69963f9dd0688467cb176ebefc97948766",
+  "finite_adapter_tensors": 504,
+  "finite_optimizer_states": 504,
+  "optimizer_step": 1,
+  "note": "Diagnostic-only parent state. It must never replace the corrected SFT initialization or count as a scheduled research update."
+}

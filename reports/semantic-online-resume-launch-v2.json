@@ -1,0 +1,15 @@
+{
+  "role": "corrected_online_resume_launch_observation",
+  "session": "icips-semantic-rl-v2",
+  "cli_handle": 62887,
+  "checkpoint_archive_sha256": "e1f3c4fcbda7a36f85c063341dafd8e86e8a6860ae0c4ef554162f5943961420",
+  "checkpoint_parts": 8,
+  "parts_manifest_sha256": "ad16846d728c944ec4cfcc05ef3af11b7d9e833a9c79b14419d040993650b620",
+  "assembly_log_sha256": "5cd659c5b85712352d0fb057fa34a62a05cb323f90ecffd4b8aa82504902162c",
+  "assembly_script_sha256": "6ce1e413c7b7c65dc1ab8e308e5831d5582c76d2a40116594f2d42ac30ee2dda",
+  "wrapper_sha256": "a08c87d0e6491062468230194eff009dc4d4587d49c3d9d8056c5b8fa0e8c411",
+  "prepared_report_sha256": "06f7e000a709e30396aa6579f27b8a7fc68d9c098f4ed54c4d70e01032bfc4d1",
+  "transport_note": "Two full-archive uploads failed with TLS EOF. Eight 16MiB-or-smaller parts transferred successfully; exact archive SHA verified remotely before launching. Upload errors may contain transient proxy credentials and are not artifact payloads.",
+  "diagnostic_complete": false,
+  "research_updates_executed": 0
+}

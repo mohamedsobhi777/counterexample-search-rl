@@ -1,0 +1,11 @@
+{
+  "role": "corrected_resume_client_bootstrap_failure",
+  "first_cli_handle": 62887,
+  "retry_cli_handle": 86907,
+  "session": "icips-semantic-rl-v2",
+  "failure": "RuntimeError: Connection was lost while CLI executed its initial chdir bootstrap before dispatching the diagnostic file.",
+  "server_observation": "IDLE; last execution remains successful checkpoint assembly.",
+  "diagnostic_execution_confirmed": false,
+  "retry_reason": "Evidence indicates the first diagnostic file was not dispatched; retry retains immutable inputs and refuses existing diagnostic roots.",
+  "log_sha256": "e1f09c5cd74669177783b132d06814553a984a5d1c696bc0aed82a63b9836516"
+}

@@ -1,0 +1,11 @@
+{
+  "role": "corrected_online_resume_started_observation",
+  "session": "icips-semantic-rl-v2",
+  "cli_handle": 86907,
+  "started": true,
+  "completed": false,
+  "progress_snapshot_sha256": "9bcd4c7e7a4b296af5a644e13eae75b0fd2b15547f9e0a7d9a23fab6e20a7c76",
+  "launch_report_sha256": "712cc288e0f90d481137f9bc4340b15b4d69eab38a33f5126252fe9768783dda",
+  "bootstrap_failure_report_sha256": "46ea4cf5dddf199a4ca7eb465421feafbc35635564300d0da9d66c32547cb4a3",
+  "note": "First CLI failed in its setup step before diagnostic dispatch; retry has printed the diagnostic start marker and is fetching the pinned base weights. No research update."
+}
