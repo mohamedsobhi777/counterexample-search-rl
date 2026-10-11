@@ -1,0 +1,20 @@
+{
+  "complete_samples_locally_preserved": true,
+  "note": "Input and launch uploads failed before the first later-round launcher could dispatch. CLI reported runtime lost, and fresh server assignment listing lacked the old endpoint. Both branch states and fresh samples were previously downloaded and hash-verified. Restore exact A100/Torch-compatible artifacts; no sample regeneration or optimizer-state reset. Raw connection logs are private and may contain transient proxy credentials.",
+  "old_endpoint": "gpu-a100-s-kkb-ass1c0-118i1qrpaqnlh",
+  "old_session": "icips-semantic-rl-v2",
+  "parent_archives": {
+    "rloo": "bfffe00d286aef8218daf9fe440af71ef1f4db98e3a8a88056e600de8e9b48db",
+    "success_nll": "175613815971e30ce8adf2902a8158bea21fe72f89c9de436ab117001ba8bb18"
+  },
+  "pending_launch_sha256": "01837f5d1d04ac1217bbf76889b9fb6aeeeb835aee263d8d4b0562c7db228c6c",
+  "pending_update_request_sha256": {
+    "rloo": "b2b985f98a1dfa088ddd607a16cf08f820429e76e4857519688fe69c14dc3340",
+    "success_nll": "c731b155482d546c1e6dc8faff067cc1a7618ecaac6b3ce943da1d56af8c6533"
+  },
+  "research_update_started": false,
+  "role": "corrected_online_runtime_loss_after_sampling",
+  "round_index": 1,
+  "sample_archive_sha256": "4adf55be561b31b027668fb7a14ffbd436d6da66d68799112d5760f3d4c2075a",
+  "server_assignments_lacked_old_endpoint": true
+}

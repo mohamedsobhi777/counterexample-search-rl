@@ -1,0 +1,55 @@
+{
+  "role": "corrected_online_round001_runtime_recovered",
+  "round_index": 1,
+  "parent_restore": {
+    "role": "corrected_online_parent_archives_restored",
+    "parent_round_index": 0,
+    "parents": {
+      "rloo": {
+        "bytes": 372568530,
+        "sha256": "bfffe00d286aef8218daf9fe440af71ef1f4db98e3a8a88056e600de8e9b48db",
+        "completion_sha256": "ef379d36c3477b35cd9bb2354cd38c1a4d209fda0951c0cdcbef48b746de1e75",
+        "adapter_sha256": "b3737792e504cb7bdc560d938a2a02c2beb2b39cfd1ad94ca7193edbe2ba28fe",
+        "optimizer_sha256": "1525cd252a5d60aa12c289b75d3e6241ae841553d89dda4b8cabe60b6b03893e",
+        "all_completion_files_verified": true
+      },
+      "success_nll": {
+        "bytes": 372528521,
+        "sha256": "175613815971e30ce8adf2902a8158bea21fe72f89c9de436ab117001ba8bb18",
+        "completion_sha256": "f3ad00325b9554a8e7b4225d4fa28ddaf51211159868b3612cf2f3329fec6700",
+        "adapter_sha256": "899597bdf96f0d624aba4cc93c4826a6370ba3f48a23626358c5646f2005d3a7",
+        "optimizer_sha256": "06eb4fc1095b0af7aa23442886424153f79bd5a44baa7d471644c864875ed1b6",
+        "all_completion_files_verified": true
+      }
+    }
+  },
+  "environment_recovery": {
+    "role": "corrected_online_pre_model_environment_recovery",
+    "failed_worker_pid": 15688,
+    "no_result_directory": true,
+    "no_update_archive": true,
+    "success_nll_not_started": true,
+    "failed_log_sha256": "8173074f708a09cd092d09ae3a9a2d659c34540d3cb6079aaeb3296de8baf7a6",
+    "unchanged_launch_sha256": "01837f5d1d04ac1217bbf76889b9fb6aeeeb835aee263d8d4b0562c7db228c6c",
+    "versions": {
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "peft": "0.17.1"
+    }
+  },
+  "update_launch": {
+    "role": "corrected_later_update_worker_launched",
+    "round_index": 1,
+    "pid": 17228,
+    "log": "/content/icips-semantic-round001-updates/worker.log"
+  },
+  "replacement_session": "icips-semantic-rl-recovery-v2",
+  "replacement_gpu": "NVIDIA A100-SXM4-40GB",
+  "required_torch": "2.11.0+cu130",
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-001/parents-restored.json": "bce5eca4053bb48bcc898a66c4e7b3abdc7a12731b0de775037df041ea1d0952",
+    "outputs/online-rloo-semantic-v2/round-001/paired-update-launch.json": "01837f5d1d04ac1217bbf76889b9fb6aeeeb835aee263d8d4b0562c7db228c6c",
+    "scripts/colab/restore_semantic_online_parents_v2.py": "10dc2cb1e463e83d4aa05befc79cc00776883d0bfb69d0cb2520b2289cd216eb"
+  },
+  "note": "Exact parent adapters and optimizer states restored from verified W&B archives. Initial attempt rejected unpinned dependencies before model load or result directory creation; all failed inputs/logs preserved remotely. Fresh subprocess dependency check passes. Unchanged paired inputs relaunched, with no samples regenerated or optimizer reset. Research updates not yet independently verified."
+}
