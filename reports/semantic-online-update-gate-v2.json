@@ -1,0 +1,12 @@
+{
+  "role": "corrected_online_update_gate_check",
+  "targeted_tests_passed": 19,
+  "historical_reward_manifest_sha256": "670ad9037939b7282c486aef9c714813e802fd40b8e487d510528eb27e7aac6c",
+  "historical_reward_rejected": true,
+  "rejection": "Reward batch lacks the corrected semantic protocol binding",
+  "helper_sha256": "d8ce8bd5790a542490f0e9a73e3f742bf0b4a1e38efe9ba4dbddf522da227d47",
+  "preparer_sha256": "8aeecbd58951de62fc9d7e0c2d6143c79150d75d38a72de5ef6a7c2c0efd6c87",
+  "runtime_wrapper_sha256": "0ba5ca563213a416b270f9a6224f4937aa589378e082a53192a97bd71a6bae6c",
+  "unchanged_trainer_sha256": "757873adb5f7996eef22f60981b6aca68e36031d24258fb5aef677c521048ba1",
+  "note": "Unit checks and actual historical-artifact rejection only. A fresh corrected reward batch and paired optimizer execution remain pending."
+}
