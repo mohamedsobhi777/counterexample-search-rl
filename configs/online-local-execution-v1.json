@@ -1,0 +1,30 @@
+{
+  "role": "online_local_execution_amendment",
+  "frozen_before_first_local_research_update": true,
+  "reason": "Colab runtimes disappeared and both A100 and L4 replacement allocation were rejected. Preserved round-zero samples and rewards are complete.",
+  "protocol_sha256": "46db9b4d70e00097e5c2f361328ab9e6fe596ad8f481f12c95644152d309e268",
+  "runtime_loss_report_sha256": "87e120e77b488fa653ae5be07bdcdfd1a5d7e5beaf3d1d589d38864749b1bafe",
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "torch": "2.11.0+cu130",
+  "packages": {
+    "transformers": "4.57.1",
+    "accelerate": "1.10.1",
+    "peft": "0.17.1"
+  },
+  "precision": "bfloat16 base; unchanged adapter dtypes; no quantization",
+  "local_resume_check_sha256": "dc275caa45dc644587e10c06e18514af495ee137198d2ab9215c62f31a203c60",
+  "source_trainer_sha256": "757873adb5f7996eef22f60981b6aca68e36031d24258fb5aef677c521048ba1",
+  "allowed_changes": [
+    "Absolute bundle root and adapter/optimizer filesystem paths",
+    "Replace A100 full-model diagnostic with the successful local full-model diagnostic",
+    "Add this amendment to the request-bound files"
+  ],
+  "preserved": [
+    "Frozen protocol and schedule",
+    "Original round-zero A100 samples, completions and rewards",
+    "Initial SFT adapter and separate branch optimizer state",
+    "All optimizer, objective, seed, selection and token-budget settings"
+  ],
+  "hardware_limitation": "Local save/reload is exact within the tested stack; A100 and RTX numerical results are not asserted identical. Round-zero samples were generated on A100. Compare both update branches on the same RTX device and retain per-run measured hardware/cost.",
+  "later_sampling": "Requires separately recorded path/runtime adaptation of the frozen sampler before execution; this amendment only migrates updates."
+}
