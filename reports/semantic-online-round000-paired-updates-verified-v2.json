@@ -1,0 +1,126 @@
+{
+  "archive_receipts": {
+    "archives": {
+      "rloo": {
+        "branch": "rloo",
+        "bytes": 372568530,
+        "completion_sha256": "ef379d36c3477b35cd9bb2354cd38c1a4d209fda0951c0cdcbef48b746de1e75",
+        "path": "/content/semantic-online-round000-rloo-result.tar.gz",
+        "sha256": "bfffe00d286aef8218daf9fe440af71ef1f4db98e3a8a88056e600de8e9b48db"
+      },
+      "success_nll": {
+        "branch": "success_nll",
+        "bytes": 372528521,
+        "completion_sha256": "f3ad00325b9554a8e7b4225d4fa28ddaf51211159868b3612cf2f3329fec6700",
+        "path": "/content/semantic-online-round000-success_nll-result.tar.gz",
+        "sha256": "175613815971e30ce8adf2902a8158bea21fe72f89c9de436ab117001ba8bb18"
+      }
+    },
+    "role": "corrected_initial_update_pair_archived"
+  },
+  "launcher_sha256": "cdd7259735b1dfd7d94c265885d714489febd0a0bee6a5377b2d27b53abd1daf",
+  "note": "First corrected scheduled training round only, not the fixed 32-round endpoint or validation efficacy. Same A100, corrected initialization and reward batch; both branches preserve separate AdamW states. Every checkpoint and optimizer payload is independently checked.",
+  "rloo": {
+    "adapter_parameter_delta_l2": 0.005714057962531961,
+    "branch": "rloo",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "note": "One scheduled training-only round; no validation or efficacy claim. Successful-output control consumes the RL stream using its own optimizer and weights.",
+    "packages": {
+      "accelerate": "1.10.1",
+      "peft": "0.17.1",
+      "transformers": "4.57.1"
+    },
+    "parent_adapter_sha256": "b33e4423f655f47be776e08601ed782256de5c01bd47943bff329d41d3d8d831",
+    "peak_allocated_bytes": 10801745408,
+    "protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+    "request_sha256": "585172dba5d42c28036195c60f503a82aa62815dbc57d231e7a7b94fd033cb7e",
+    "reward_manifest_sha256": "fe075c4abc5114aa525e8e2acc8d4991809530ab5859a06727e6221bb089125b",
+    "role": "online_policy_round_result",
+    "round_index": 0,
+    "sampling_adapter_sha256": "b33e4423f655f47be776e08601ed782256de5c01bd47943bff329d41d3d8d831",
+    "selection": {
+      "eligible_completion_tokens": 9186,
+      "eligible_sequences": 128,
+      "group_categories": {
+        "all_one": 3,
+        "all_zero": 14,
+        "mixed": 15
+      },
+      "groups": 32,
+      "successful_completion_tokens": 979,
+      "successful_sequences": 38
+    },
+    "torch": "2.11.0+cu130",
+    "total_optimizer_steps": 1,
+    "update": {
+      "forward_completion_tokens": 9186,
+      "forward_input_tokens": 191286,
+      "forwarded_sequences": 128,
+      "gradient_completion_tokens": 1830,
+      "gradient_norm_before_clipping": 6.899592876434326,
+      "gradient_sequences": 60,
+      "optimizer_steps": 1,
+      "pre_update_surrogate_loss": -0.9389317706227303,
+      "sequence_denominator": 128,
+      "status": "updated"
+    },
+    "update_seconds": 46.24347136100005
+  },
+  "role": "completed_first_corrected_fresh_online_round",
+  "round_index": 0,
+  "shared_positive_completion_tokens": 979,
+  "shared_positive_sequences": 38,
+  "shared_preupdate_probabilities_exact": true,
+  "success_nll": {
+    "adapter_parameter_delta_l2": 0.005712052190804874,
+    "branch": "success_nll",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "note": "One scheduled training-only round; no validation or efficacy claim. Successful-output control consumes the RL stream using its own optimizer and weights.",
+    "packages": {
+      "accelerate": "1.10.1",
+      "peft": "0.17.1",
+      "transformers": "4.57.1"
+    },
+    "parent_adapter_sha256": "b33e4423f655f47be776e08601ed782256de5c01bd47943bff329d41d3d8d831",
+    "peak_allocated_bytes": 10313666560,
+    "protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+    "request_sha256": "f6d538965a313936cfb501f7fcde41820d33566cfc5b230f886a95186c22d8c3",
+    "reward_manifest_sha256": "fe075c4abc5114aa525e8e2acc8d4991809530ab5859a06727e6221bb089125b",
+    "role": "online_policy_round_result",
+    "round_index": 0,
+    "sampling_adapter_sha256": "b33e4423f655f47be776e08601ed782256de5c01bd47943bff329d41d3d8d831",
+    "selection": {
+      "eligible_completion_tokens": 9186,
+      "eligible_sequences": 128,
+      "group_categories": {
+        "all_one": 3,
+        "all_zero": 14,
+        "mixed": 15
+      },
+      "groups": 32,
+      "successful_completion_tokens": 979,
+      "successful_sequences": 38
+    },
+    "torch": "2.11.0+cu130",
+    "total_optimizer_steps": 1,
+    "update": {
+      "forward_completion_tokens": 979,
+      "forward_input_tokens": 45126,
+      "forwarded_sequences": 38,
+      "gradient_completion_tokens": 979,
+      "gradient_norm_before_clipping": 23.348421096801758,
+      "gradient_sequences": 38,
+      "optimizer_steps": 1,
+      "pre_update_surrogate_loss": 9.749848776496947,
+      "sequence_denominator": 38,
+      "status": "updated"
+    },
+    "update_seconds": 21.48581012900013
+  },
+  "verification_sha256": {
+    "reports/semantic-online-round000-rloo-optimizer-verified-v2.json": "43ff4ce8601a0000bd58b756e8fa53e50d5f75f9a43ae4b9796925dc1a2ef03a",
+    "reports/semantic-online-round000-rloo-verified-v2.json": "77414f7225a593b09fcf86319fe02072df98a7dad8e07af6fef0d532331e5354",
+    "reports/semantic-online-round000-success_nll-optimizer-verified-v2.json": "d6fdd33442c9a76dea81479de0ae85968265d4aa4dc32592de8c7d89c266a888",
+    "reports/semantic-online-round000-success_nll-verified-v2.json": "c1385714a13402ffe93626f04a76fdf2463b3516f2694fd76c65d6e7bdf5f3db"
+  }
+}

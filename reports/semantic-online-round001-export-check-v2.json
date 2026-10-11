@@ -1,0 +1,10 @@
+{
+  "note": "Actual preceding verified corrected checkpoint accepted, actual wrong-round fixture rejected. Sampling has not run.",
+  "prepared_round_index": 1,
+  "rejected_before_output_creation": true,
+  "requests": 128,
+  "role": "corrected_next_online_rollout_export_check",
+  "rollout_manifest_sha256": "b57b53ae4c8f4c2d7153b700c4d4faa6e6ed943b52eb324a4e56b01aa5abcaad",
+  "script_sha256": "3223db3300961ecdcddb3ce7887fe9e60ce0b0741a7c5bb11706cae9c256598a",
+  "wrong_parent_round_rejected": true
+}

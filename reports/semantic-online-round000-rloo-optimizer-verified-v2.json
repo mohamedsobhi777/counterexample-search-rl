@@ -1,0 +1,26 @@
+{
+  "adapter_sha256": "b3737792e504cb7bdc560d938a2a02c2beb2b39cfd1ad94ca7193edbe2ba28fe",
+  "branch": "rloo",
+  "checks": {
+    "complete_moment_coverage": true,
+    "exact_adamw_step_counters": true,
+    "finite_correct_shape_dtype_moments": true,
+    "nonnegative_second_moments": true,
+    "ordered_mapping_matches_actual_adapter": true
+  },
+  "device": "cpu",
+  "note": "CPU deserialization of every saved moment using actual adapter tensors. No optimizer step is performed, and this is not a model efficacy result.",
+  "optimizer_sha256": "1525cd252a5d60aa12c289b75d3e6241ae841553d89dda4b8cabe60b6b03893e",
+  "restoration": {
+    "branch": "rloo",
+    "parameters": 504,
+    "total_steps": 1
+  },
+  "restore_helper_sha256": "f232682e66d8f73f159d5c7d82fb122be174109db2cc28bd2fb76ed7cb20107b",
+  "result_verification_sha256": "77414f7225a593b09fcf86319fe02072df98a7dad8e07af6fef0d532331e5354",
+  "role": "verified_online_optimizer_payload",
+  "round_index": 0,
+  "scalar_trainable_parameters": 33030144,
+  "torch": "2.11.0+cu130",
+  "verifier_sha256": "ff8e7e565c2463c08b6eeb82d28fd6ca1ca75a693406fd3cd2e96fb6ed6a866e"
+}
