@@ -1,0 +1,28 @@
+{
+  "role": "confirmed_colab_runtime_loss",
+  "observed_utc": "2026-10-11T04:52:48.221697+00:00",
+  "server_state": "colab sessions reports no active runtimes; token-control and reasoning sessions no longer accessible",
+  "reasoning": {
+    "preserved_predictions": 67,
+    "predictions_sha256": "f132968e89c3a6defc9464736b23dac4615bb8d2888390be0257ac12c3976667",
+    "metadata_sha256": "3575daf1a9f5506147ee8f6e0d2241d724da2cd1524e3f26a937ccae3285e540",
+    "last_saved_unix": 1791678783.3257918,
+    "generated_tokens": 428060,
+    "generation_seconds": 20797.821210192986,
+    "remaining_unpreserved_work": "unknown; do not count as zero or resample preserved predictions"
+  },
+  "human_full_inference": {
+    "progress_rows": 112,
+    "generated_tokens_from_saved_progress": 4852,
+    "response_artifact_available": false,
+    "measured_generation_seconds_available": false,
+    "history_sha256": "76258412a122bf338b8534e9ee740051e53fd49621652c85362be8c1f66f638a",
+    "recovery": "Full rerun requires a recorded amendment; original outcomes are unavailable and were not judged"
+  },
+  "online_training": {
+    "round_zero_samples": 128,
+    "reward_batch_complete": true,
+    "updates_executed": 0
+  },
+  "note": "Runtime loss confirmed by authoritative server state, not inferred from a CLI timeout. Existing backed-up datasets, adapters, paired source results and complete fresh rewards remain intact."
+}

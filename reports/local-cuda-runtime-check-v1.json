@@ -1,0 +1,24 @@
+{
+  "role": "local_cuda_runtime_check",
+  "torch": "2.11.0+cu130",
+  "cuda_runtime": "13.0",
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "total_device_memory_bytes": 16718168064,
+  "compute_capability": [
+    8,
+    9
+  ],
+  "driver_version": "580.178.04",
+  "bf16_supported": true,
+  "exact_small_bf16_matmul": true,
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "accelerate": "1.10.1",
+    "peft": "0.17.1",
+    "numpy": "2.5.4",
+    "safetensors": "0.8.0"
+  },
+  "check_script_sha256": "f9f85f850a8d98cb76c34c1b159300d28e2f8a7a327e90ce111aa668260904cd",
+  "note": "Environment readiness only. No model, benchmark, optimizer update or cross-hardware equivalence result."
+}
