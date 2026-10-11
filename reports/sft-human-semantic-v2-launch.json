@@ -1,0 +1,17 @@
+{
+  "role": "corrected_sft_launch_observation",
+  "session": "icips-corrected-sft-v2",
+  "server_gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.11.0+cu130",
+  "training_cli_handle": 54260,
+  "freeze_commit": "6030705",
+  "config_sha256": "23e2b0015ed122e5aa34ae8f1525d1df57f2dd39a61e270aef0bbce2ec3f81a6",
+  "request_sha256": "58e017b84b41dbf4b0fd4872547304c8152802614884ce74ea2a65ea928ce9b7",
+  "archive_sha256": "5bee9eb485fd8e41f5172a65996098cf9b47ffeab31f2df43e1b0f44f7160461",
+  "progress_snapshot_sha256": "d357aee8a6d169b971ffad114409a07bb70aef82387be4f8586c1d057b268d32",
+  "included_examples": 438,
+  "excluded_examples": 2,
+  "optimizer_progress_observed": true,
+  "completion_verified": false,
+  "note": "Server-confirmed BUSY and training progress emitted after model loading. Not a completion report or efficacy result. Poll existing session/handle; do not restart solely on observation timeout."
+}
