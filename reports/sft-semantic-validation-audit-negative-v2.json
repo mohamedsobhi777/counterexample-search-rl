@@ -1,0 +1,10 @@
+{
+  "role": "episode_audit_binding_negative_check",
+  "passed": true,
+  "removed_findings": 1,
+  "returncode": 1,
+  "error": "ValueError: Incomplete positive-finding audit coverage",
+  "output_created": false,
+  "fixture_sha256": "6660d656b7810a2ee2e6dbcd24d0e2090780ee96560c16b12515c40b722cffe1",
+  "binder_sha256": "47ea1968c13fa6831c771de4bc6c1662c9e348eb5137ec18dde0e7bfca196cf1"
+}

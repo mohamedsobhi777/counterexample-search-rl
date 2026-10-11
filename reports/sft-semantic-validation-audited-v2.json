@@ -1,0 +1,109 @@
+{
+  "active": 98,
+  "all_positive_findings_audited": true,
+  "audit_sha256": "955f42f966114b07dbb10692f83ff8cedef6c6759eee6cd3fc524ad9515993c6",
+  "audited_findings": 14,
+  "binder_sha256": "47ea1968c13fa6831c771de4bc6c1662c9e348eb5137ec18dde0e7bfca196cf1",
+  "by_problem": {
+    "1030_E": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1053_C": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1107_D": {
+      "eligible": 6,
+      "found": 1
+    },
+    "1129_A2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "1195_D2": {
+      "eligible": 6,
+      "found": 2
+    },
+    "1227_A": {
+      "eligible": 6,
+      "found": 2
+    },
+    "1334_D": {
+      "eligible": 6,
+      "found": 0
+    },
+    "167_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "331_E2": {
+      "eligible": 6,
+      "found": 0
+    },
+    "379_A": {
+      "eligible": 6,
+      "found": 2
+    },
+    "39_H": {
+      "eligible": 6,
+      "found": 1
+    },
+    "425_D": {
+      "eligible": 6,
+      "found": 1
+    },
+    "544_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "662_C": {
+      "eligible": 6,
+      "found": 0
+    },
+    "709_E": {
+      "eligible": 6,
+      "found": 0
+    },
+    "820_A": {
+      "eligible": 6,
+      "found": 3
+    },
+    "915_A": {
+      "eligible": 4,
+      "found": 0
+    },
+    "938_B": {
+      "eligible": 6,
+      "found": 0
+    },
+    "990_E": {
+      "eligible": 6,
+      "found": 0
+    }
+  },
+  "eligible": 112,
+  "executions": {
+    "candidate_runs": 98,
+    "checker_runs": 194,
+    "reference_runs": 196,
+    "validator_runs": 112
+  },
+  "found": 14,
+  "generated_tokens": 3430,
+  "generation_seconds": 344.79791487200146,
+  "judgments_sha256": "222d0f222252bf3331738f11c866571b09b13e18e343cb6b4b617453e04369e6",
+  "note": "Single-seed development evaluation. Every positive has independent constraint/expected-output checks and 20 normal-exit wrong-answer repeats. This does not establish general validator correctness, eliminate pretraining contamination, or demonstrate an improvement over a control.",
+  "prompt_tokens": 132877,
+  "repeats_per_finding": 20,
+  "role": "audited_first_attempt_episode_validation",
+  "round_manifest_sha256": "3e8944b44f17a2c62bb4a24438a379e57396b9035613549e69e0371c149b8772",
+  "rounds_completed": 1,
+  "source_summary_sha256": "b00febd7c2adfc99eb7b10365e3698754f382e41f3abdf07431f049b2b5114b9",
+  "status_counts": {
+    "accepted": 82,
+    "candidate_runtime_error": 2,
+    "invalid_input": 14,
+    "wrong_answer": 14
+  }
+}
