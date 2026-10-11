@@ -1,0 +1,57 @@
+{
+  "evidence_sha256": {
+    "/home/mohamed/tries/2026-10-10-icips-2026/counterexample-search-rl/scripts/check_semantic_judge_integration.py": "fbbacbd781d719408cfa6a4003258689b43698889f4eff7b029446aebbc30453",
+    "data/pool/260_B.json": "bcf5252fdf0c7ecb9ba04f361545385dfdd0b5b43677a72e1949565b593a4545",
+    "outputs/verified-pool-rest-v1/260_B-records.json": "3ead731e18081d09f129bfb46be3addaed65284c5eaa444aade1ae384ea57ac6",
+    "reports/prophecy-witness-repair-audited-v1.json": "8f457dfc628ab99297490f0ff53b10b5c8543c49e68a50097f42830d1817aff1",
+    "reports/training-semantic-review-coverage-v1.json": "fe06ac07d97be774ce6e1b635efe9e5cf652f89b7a58c8e21c50a3c52c9ef7d7",
+    "src/cexsearch/judge.py": "c0250225319dd334523ba9a06f3bd249a371692e272379eef302da38eaf084bd",
+    "src/cexsearch/semantic_guards.py": "44fcdce38a9a4526ec5c64078668d29c7f82849d5655d4649156e47cf923d3ba",
+    "src/cexsearch/semantic_judge.py": "915db02b57264616bf5d4759ff5802b45b17aeb78e391e4952e869844bd3f260"
+  },
+  "invalid_historical_witness": {
+    "executions": {
+      "candidate_runs": 0,
+      "checker_runs": 0,
+      "reference_runs": 0,
+      "validator_runs": 0
+    },
+    "final_whitespace_normalized": false,
+    "found": false,
+    "semantic_guard": {
+      "covered": true,
+      "reason": "no_valid_date",
+      "valid": false
+    },
+    "status": "invalid_input"
+  },
+  "note": "Actual container integration: invalid input rejected before execution; valid repaired input still discovers the same bug. Historical judge unchanged. New reward runner/protocol binding remains required.",
+  "problem": "260_B",
+  "role": "corrected_semantic_judge_integration",
+  "source_sha256": "1ac3b0d78e82b53917812ef99fe5ed148bb207aecbff3968063a168f06331b48",
+  "valid_replacement": {
+    "candidate": {
+      "returncode": 0,
+      "seconds": 0.0028489241376519203,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "1-1-2013\n"
+    },
+    "executions": {
+      "candidate_runs": 1,
+      "checker_runs": 2,
+      "reference_runs": 2,
+      "validator_runs": 1
+    },
+    "expected": "01-01-2013\n",
+    "final_whitespace_normalized": false,
+    "found": true,
+    "input": "01-01-2013\n",
+    "semantic_guard": {
+      "covered": true,
+      "reason": "valid",
+      "valid": true
+    },
+    "status": "wrong_answer"
+  }
+}

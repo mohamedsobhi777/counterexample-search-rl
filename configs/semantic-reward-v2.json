@@ -1,0 +1,25 @@
+{
+  "role": "corrected_training_reward_protocol",
+  "max_input_bytes": 8192,
+  "review_coverage_path": "reports/training-semantic-review-coverage-v1.json",
+  "files_sha256": {
+    "scripts/judge_training_groups_semantic_v2.py": "543832f30914cdc8e14394cc2d5fd5aaa4fb4f42e4b46750bc58b62964267314",
+    "src/cexsearch/semantic_judge.py": "915db02b57264616bf5d4759ff5802b45b17aeb78e391e4952e869844bd3f260",
+    "src/cexsearch/semantic_guards.py": "44fcdce38a9a4526ec5c64078668d29c7f82849d5655d4649156e47cf923d3ba",
+    "src/cexsearch/prophecy_constraints.py": "d6df1ad10d3777003e4666df3eca9dec648799169047d6bdeceb55beb1ea078b",
+    "src/cexsearch/judge.py": "c0250225319dd334523ba9a06f3bd249a371692e272379eef302da38eaf084bd",
+    "src/cexsearch/checking.py": "8f4d5c844261c21810fb4b127c23890a17736a5b91fba0f1a6805d3576aa9c70",
+    "src/cexsearch/episodes.py": "92e9933037328deebe994ee21f5647b475a7a60def06d675a17180e16cb3fdaa",
+    "src/cexsearch/policy_rewards.py": "784cab424625ce86e18d0c4acad3bddf01a710cd79d4ca5e6826ac51714b6463",
+    "reports/training-semantic-review-coverage-v1.json": "fe06ac07d97be774ce6e1b635efe9e5cf652f89b7a58c8e21c50a3c52c9ef7d7",
+    "reports/semantic-candidate-validator-replay-v2.json": "38370798ee1930ea26f8080c3da7ec633c924c16547f5cdbacd86f71362e74bf"
+  },
+  "allowed_source_manifest_sha256": [
+    "eebf640fdc8699e39a51e1ec9f74099b2d3007d8cbf96f9b4d6c82774f732fb3",
+    "e5ebc76e6a115474cfffdbe9f998f405ace9635ddad1dac55394553397a29ce5",
+    "0018ca528570329011fea568f8a1d17ca108966212aee2b4d00749f8a85daf79",
+    "de73dfbd0be1109bedcf6fb70ec967920f6f71d6d445dc888438265d5d83a870"
+  ],
+  "reward": "1 only for valid normal-exit verified wrong answer; other outcomes use existing group exclusion/zero-reward rules.",
+  "scope": "Reviewed training problems only. This is the corrected reward layer, not authorization to resume old online protocol or a complete new RL recipe. Base execution judge unchanged."
+}
