@@ -1,0 +1,826 @@
+{
+  "role": "training_semantic_review_inventory",
+  "problems": 75,
+  "source_export_sha256": "e9866ce96a09bf7dc09ffd6996508f9d2e54defe135e951382d06880033bc21b",
+  "tasks": [
+    {
+      "id": "1007_E",
+      "problem_sha256": "28ebd1bfa2c2c25090427bf1dd4cc72dedacde89a6adf8818cafaff275efd738",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "f4da3204ee7e9d3bcce35a4f2d8352a8023214427c957487507075f6f105ea27",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1012_B",
+      "problem_sha256": "afa9bb3fccf104970aff6224ba7f6f48c379cb2d5b556f8d3b5dd4269588abea",
+      "candidate_constraint_sentences": [
+        "There are several possible solutions.",
+        "Note that after purchasing one element marked as red it's still not possible to immidiately produce the middle element in the bottom row (marked as 4)."
+      ],
+      "validator_sha256": "82809f24873baa09af370014d930e8f7dbfe51c580a47c31afe351376d3296ec",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1037_B",
+      "problem_sha256": "518d8b8962f9c7f439d69df1a9b961ca2459ad2eef5091b9fab1faa8f76fb86b",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that n is odd.",
+        "It is guaranteed that n is odd."
+      ],
+      "validator_sha256": "5110d08a44e92d3454ef2c0d34a04ac404b677241f0c37dcf7732e299c05f2eb",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1065_F",
+      "problem_sha256": "1271a1dc3aa545469019f4a3fe1624005f4f3ff479f6e23b2efe74860ac16a78",
+      "candidate_constraint_sentences": [
+        "Let's assume current vertex of token is v, then you make any of the following two possible moves:",
+        "It is guaranteed that the input represents a valid tree, rooted at 1.",
+        "Print one integer \u2014 the maximum possible number of different leaves you can visit."
+      ],
+      "validator_sha256": "df8690427459e980e83b51305d74a3d03fddf9e59716116ba73a378558269445",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1081_D",
+      "problem_sha256": "c06c7e41a8045a64efeba424bdc35f178697439fbf539c493078815d045e9d5c",
+      "candidate_constraint_sentences": [
+        "You are given a connected undirected graph with n vertices and m weighted edges.",
+        "the corresponding distance is maximum possible) and output the distance between them.",
+        "The second line contains k distinct integers x_1, x_2, \u2026, x_k (1 \u2264 x_i \u2264 n).",
+        "It is guaranteed, that the graph is connected."
+      ],
+      "validator_sha256": "27062fd8ff1e2cbd052cdd3acb21b0af3562ba92460ee573276e66cc2b71d596",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1081_G",
+      "problem_sha256": "6e9500fc94ea6ecd8a07a4a7a8258b65f9a7849e4af06d3ba1c8239db7a048f8",
+      "candidate_constraint_sentences": [
+        "It can be proved that such r exists and is unique.",
+        "In the first example, all possible permutations are [1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1].",
+        "In the second example, all possible permutations are [1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1] and the corresponding outputs of MergeSort(a, 1, n, k) are [1,2,3],[1,2,3],[2,1,3],[1,2,3],[2,3,1],[1,3,2] respectively."
+      ],
+      "validator_sha256": "51cc712a14048eb95557d072a2056646be2f4c74ed27d9f565ded80a2af964ae",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1096_E",
+      "problem_sha256": "f80372b383c659eaba3f1339a9f05032942d2a158d24cdfe6eb29942f60c5316",
+      "candidate_constraint_sentences": [
+        "According to the available data, he knows that his score is at least r and sum of the scores is s.",
+        "Two states are considered different if there exists some position i such that the value of a_i differs in these states."
+      ],
+      "validator_sha256": "ec4c73382583737d5aa28b0cf0ddc2dcc6b9f2dddd745e367ec182649b86966e",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1101_A",
+      "problem_sha256": "7b09aa0641186924653cbb01f3ccf80e8a1a68878a0cc8fecd0f24acc036f4a0",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "f6bfac3d485ad20c5177be9f4559041320410071d10f2baa46385b49d84a125d",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1129_D",
+      "problem_sha256": "ed4cf6e0884d459072dd4f053594dc15055adbc00656ee78255644e5790acfa4",
+      "candidate_constraint_sentences": [
+        "Find the number of ways to divide an array a of n integers into any number of disjoint non-empty segments so that, in each segment, there exist at most k distinct integers that appear exactly once.",
+        "In the first sample, the three possible divisions are as follows.",
+        "Division [[1], [1, 2]] is not possible because two distinct integers appear exactly once in the second segment [1, 2]."
+      ],
+      "validator_sha256": "b9886dd5548f300807b2c111d7e2a15aa8273d20f5500dfd075a6886068e9a96",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1136_D",
+      "problem_sha256": "992bde998fa2296f7ea91043d7dfdcac4382809c085d99925e9fa783059db09a",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that if i \u2260 j, than v_i \u2260 v_j or u_i \u2260 u_j.",
+        "Note that it is possible that in some pairs both pupils agree to change places with each other."
+      ],
+      "validator_sha256": "f70e870ce76aac25096671a96129ad6e1998c800a292c0339befeb46cbf5edc8",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1144_B",
+      "problem_sha256": "adb18f57523387418c0463bcc073ad15fd1a376126520972e043ca7f3c944bd2",
+      "candidate_constraint_sentences": [
+        "Print one integer \u2014 the minimum possible sum of non-deleted elements of the array after end of the game."
+      ],
+      "validator_sha256": "4313d93040eb8764cbfa6e8202230af1228c6a33c8d420fe3671408aa588c245",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1165_A",
+      "problem_sha256": "e3be077f71ae75a7e71adb1dd7dd60fb3dd2c45d9b91db26ff58612e6d034268",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that this number has no leading zeros.",
+        "It is possible that after some operation you can obtain a number with leading zeroes, but it does not matter for this problem.",
+        "It is guaranteed that the first digit of the number is 1."
+      ],
+      "validator_sha256": "f617e4a3360750939b051edd72f2203cc65879d2dd7eb0ce3c18d0ec256a470f",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1176_F",
+      "problem_sha256": "63cc771476d44fcad7d3d32879c598065cd338a38f97e5ccf1c8862fe972d723",
+      "candidate_constraint_sentences": [
+        "What is the maximum possible damage you can deal during n turns?",
+        "It is guaranteed that \u2211 _{i = 1}^{n} k_i \u2264 2 \u22c5 10^5."
+      ],
+      "validator_sha256": "925db73a66016cb6d4bf598dc1029428b256f29afebcdf2e28c0d2189dbdb845",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1184_B3",
+      "problem_sha256": "6872c66b49920eebc5eb1bc9cc6b73b351ed2106208389a7dece89026deea124",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "25a632ba25a44287b7ff54ec5edfc4aba2fb2e2db6133b2f7c07d0c8d8c64029",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1208_A",
+      "problem_sha256": "ca0fed5d9184bb11f7d15175cf42c75d00fa03278085e3a0e6b662ff64416026",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "9acc4fc77deacae3054c6cdf8ec6351d48949f98945a7f848b93f67bdf71616d",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1219_H",
+      "problem_sha256": "a6cf1e8fbee55e2934a78cb36f1986711f91450462e9f61804766cfe6ec5c9ed",
+      "candidate_constraint_sentences": [
+        "For each query determine how many x exist such that F(x,m) = y."
+      ],
+      "validator_sha256": "80180736c0f67967fd1d803148d80d6e7437b076ff719ed80d928cb304a893b5",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1236_A",
+      "problem_sha256": "721de9555b793af7ff93e796dd6ce245d5c95e8bd979fd66d1d795df5f372352",
+      "candidate_constraint_sentences": [
+        "take one stone from the first heap and two stones from the second heap (this operation can be done only if the first heap contains at least one stone and the second heap contains at least two stones);",
+        "take one stone from the second heap and two stones from the third heap (this operation can be done only if the second heap contains at least one stone and the third heap contains at least two stones).",
+        "The answer to the test case is the integer \u2014 the maximum possible number of stones that Alice can take after making some operations.",
+        "It is impossible to make some operations to take more than 9 stones, so the answer is 9."
+      ],
+      "validator_sha256": "4c97bafb235105fbbf65a8441c002c0f8019165775d957718b2c48f8f91b2b08",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1253_F",
+      "problem_sha256": "cc7624bb656e33233f885b777108738d654ea9a57c28777532990fba302e72ef",
+      "candidate_constraint_sentences": [
+        "You're given a simple, undirected, connected, weighted graph with n nodes and m edges.",
+        "Traversing an edge of weight w_i is possible only if x \u2265 w_i, and costs w_i energy points (x := x - w_i).",
+        "It is guaranteed that the given graph is simple (there is no self-loop, and there is at most one edge between every pair of nodes) and connected.",
+        "For the mission (2, 3), there is only one simple path possible."
+      ],
+      "validator_sha256": "d868a0e04e132d4f8196d0f790c8b288335a359d585fe63541d8c3ae0658328c",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1269_B",
+      "problem_sha256": "93e4cb7bcbff8138279070ff04d20f70a8a3a5df22d1a9463caf3c4f75844abe",
+      "candidate_constraint_sentences": [
+        "you want to change a_i to (a_i + x) mod m), so it would be possible to rearrange elements of a to make it equal b, among them you need to find the smallest possible x.",
+        "In other words, you need to find the smallest non-negative integer x, for which it is possible to find some permutation p=[p_1, p_2, \u2026, p_n], such that for all 1 \u2264 i \u2264 n, (a_i + x) mod m = b_{p_i}, where y mod m \u2014 remainder of division of y by m.",
+        "It is guaranteed that there exists some non-negative integer x, such that it would be possible to find some permutation p_1, p_2, \u2026, p_n such that (a_i + x) mod m = b_{p_i}.",
+        "Print one integer, the smallest non-negative integer x, such that it would be possible to find some permutation p_1, p_2, \u2026, p_n such that (a_i + x) mod m = b_{p_i} for all 1 \u2264 i \u2264 n."
+      ],
+      "validator_sha256": "aff51a281017be1116219b10d6a297a9efbce20d17f522758676a005835a90b9",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1277_E",
+      "problem_sha256": "381263fa924fe83825713228ce8f34a214758e5a0c02c2db80e3e9e08749d98f",
+      "candidate_constraint_sentences": [
+        "There are n cities in Berland and some pairs of them are connected by two-way roads.",
+        "It is guaranteed that you can pass from any city to any other, moving along the roads.",
+        "Each of road description contains a pair of integers u_i, v_i (1 \u2264 u_i, v_i \u2264 n, u_i \u2260 v_i) \u2014 numbers of cities connected by the road.",
+        "It is guaranteed that from any city you can pass to any other by roads."
+      ],
+      "validator_sha256": "108376adc8cff072afe67e7daed4a67bb2d6af18bc840a11132f3f6edf8662f7",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1311_C",
+      "problem_sha256": "eeee90f4a358088eec45591f69ad97dbf1253cff1cee4b25230d9eb8c312ffcc",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that during the m+1-th try you press all buttons right and finally perform the combo.",
+        "It is guaranteed that the sum of n and the sum of m both does not exceed 2 \u22c5 10^5 (\u2211 n \u2264 2 \u22c5 10^5, \u2211 m \u2264 2 \u22c5 10^5).",
+        "It is guaranteed that the answer for each letter does not exceed 2 \u22c5 10^9."
+      ],
+      "validator_sha256": "e652ee4bc97677824a553e27e240dd273900c38f0f6c02f10172f6b8d5243149",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1328_F",
+      "problem_sha256": "5ad41a1528a59ac839b9c48473be011662ec8a47ea4a6868083448f105a8b749",
+      "candidate_constraint_sentences": [
+        "You want to obtain at least k equal elements in the array a.",
+        "Your task is to calculate the minimum number of moves required to obtain at least k equal elements in the array.",
+        "Print one integer \u2014 the minimum number of moves required to obtain at least k equal elements in the array."
+      ],
+      "validator_sha256": "324c39616671115cc2385e14812dde6724f62c3c78013d48d9fe7028969a61c7",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "133_D",
+      "problem_sha256": "98c0cea7fe102cb3c3996f922c8837a0c96060832995c735cd4de9c6dca9cfae",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that all connected groups of colored pixels of the same color will form rectangular blocks.",
+        "This way BP will never point to a black block (it is guaranteed that top-left pixel of the program will not be black)."
+      ],
+      "validator_sha256": "e5ac64fe7518f4c972a7efa40b9de4bf7a195ba512828bb51c9b7e2999bd2e70",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1361_E",
+      "problem_sha256": "df57e955a093b8b837748b2a04a181a5aa8972f4b3d96a37af27b913456cfba3",
+      "candidate_constraint_sentences": [
+        "There are some cities and directed roads between them, such that it is possible to travel between any two cities using these roads.",
+        "By a simple path, we understand a sequence of distinct cities, such that for every two neighboring cities, there exists a directed road from the first to the second city.",
+        "Print k distinct integers in increasing order \u2014 the indices of interesting cities."
+      ],
+      "validator_sha256": "7816c482a66faa02c7334f0d10d03097b2ccfced981940f4efa2a17aa6858e6a",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1369_D",
+      "problem_sha256": "0bea7f0bb0e475422163becd175f6ecae99c230bab764c52371d3ae88567f3fb",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "5b28edc6ebd81a7a074ad91f45a2af66b0742aa57925909de59f6be46458257d",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1374_E1",
+      "problem_sha256": "941df4874e5750fc0b2df64b9b33b1fcec85cd2519480ab790b848a133090bc6",
+      "candidate_constraint_sentences": [
+        "* Alice likes at least k books from the chosen set and Bob likes at least k books from the chosen set;",
+        "* the total reading time of these books is minimized (they are children and want to play and joy as soon a possible).",
+        "Your task is to help them and find any suitable set of books or determine that it is impossible to find such a set."
+      ],
+      "validator_sha256": "159b51c4062c1f577839b3c913ce8a44b99a7864e42c37c331e66315cc8f836f",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1391_C",
+      "problem_sha256": "d09c4221bb42d6d6080d79bbf56fa325676519ba6a50c1c44d7f4708b8590b68",
+      "candidate_constraint_sentences": [
+        "A permutation of length n is an array consisting of n distinct integers from 1 to n in arbitrary order.",
+        "In cases where no such j exists, we make no edges.",
+        "A permutation p is cyclic if the graph built using p has at least one simple cycle."
+      ],
+      "validator_sha256": "f1e06719a226b8331525629db7858ce017d43615a3aefcb62cfd69d3a6bebf10",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1413_F",
+      "problem_sha256": "b3508a7e67f8de3680a24e576d99fb6ce882dc03515f5c7858c9226b1ef519f8",
+      "candidate_constraint_sentences": [
+        "Since they both like traveling, they choose any longest possible path.",
+        "After every renovation find the maximal possible length of a path (that is, the number of roads in it) they can follow.",
+        "The first two numbers denote the villages connected by the road, and the third denotes the initial type of the road: 0 for the sand one and 1 for the stone one.",
+        "It is guaranteed that there is a road path between any pair of villages.",
+        "In the i-th of them print the only integer denoting the maximal possible length of any valid path on the i-th day."
+      ],
+      "validator_sha256": "15395dfb7ff000366dbbb5eafea593a93862296e4988e8c20899dd4dcd91165b",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1420_D",
+      "problem_sha256": "ea75f4cc20db160bae4881afa3ca420d63355ef1e5945c4254bdf553bde47fbd",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "3cf04dd8d76d0a6e43983faf919f1d81eb5fb5e55b1a06b674d2505daecaf3ea",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1439_C",
+      "problem_sha256": "6589369e201d0a645b0920b8dc1b6d297e50f75efa2ac74eaed827fd13e610ff",
+      "candidate_constraint_sentences": [
+        "The man can buy a meal in the shop i if he has at least a_i money, and after it his money decreases by a_i.",
+        "It is guaranteed, that a_1 \u2265 a_2 \u2265 \u2026 \u2265 a_n.",
+        "It is guaranteed that there exists at least one query of type 2."
+      ],
+      "validator_sha256": "cdc1f710ef118a51cbfbfd9caaaead947637f41616af9c67741dfb78c49e5382",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1446_D2",
+      "problem_sha256": "c4ef63f4bd8fd23d6d9f6acefed22c6cce9fb6f5be081957ed73856a12e6d6d1",
+      "candidate_constraint_sentences": [
+        "Your goal is to find the length of the longest subarray of this array such that the most frequent value in it is not unique.",
+        "In other words, you are looking for a subarray such that if the most frequent value occurs f times in this subarray, then at least 2 different values should occur exactly f times.",
+        "You should output exactly one integer \u2014 the length of the longest subarray of the array whose most frequent value is not unique."
+      ],
+      "validator_sha256": "26379ae550099230f8c3a26d2f071cf183402a06bb3b7e4f9bd8beacedbad083",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1455_F",
+      "problem_sha256": "784e1c82f6c7713a4c42785f2ad69e0333874a02804d13c338db5d091df4c499",
+      "candidate_constraint_sentences": [
+        "* swap it with the previous character in the string (if it exists).",
+        "* swap it with the next character in the string (if it exists)."
+      ],
+      "validator_sha256": "df32deb9aa4688208ba97dab8776a4d3e063543e058bce2b8fa5d51aa90eefe8",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1466_C",
+      "problem_sha256": "97047bb2cf9b699dd33f559d235c91231e7cc55eacded5e6c538fb4c5fd90d4c",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "2f869f1281585c165b9664be025bbaa2b59ba438d43f8eed378baa3b9733942e",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1466_F",
+      "problem_sha256": "2a3bb0d79529f57c0173294347c396d5f68a1db8deb507e3553781b39f7daeec",
+      "candidate_constraint_sentences": [
+        "A is lexicographically smaller than B iff there exists such i that a_j = b_j for all j < i and a_i < b_i.",
+        "In each of them there is an integer k (1 \u2264 k \u2264 2) and then follow k distinct integers x_1, ..."
+      ],
+      "validator_sha256": "dacf9469bbb7dfc23487b1fd04aad18a25bbc226f65994f57550c17ae59807c9",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "147_B",
+      "problem_sha256": "f8171476406123005d44e412eb8230b00abcedcb9d340338d7cda404cbaf964b",
+      "candidate_constraint_sentences": [
+        "Some of the rooms are connected by doors.",
+        "For each two rooms (number i and j), which are connected by a door, Petya knows their value cij \u2014 the value which is being added to his mood when he moves from room i to room j.",
+        "It is guaranteed that no more than one door connects any two rooms.",
+        "If such cycle does not exist, print number 0.",
+        "Cycle is such a sequence of rooms a1, a2, ..., ak, that a1 is connected with a2, a2 is connected with a3, ..., ak - 1 is connected with ak, ak is connected with a1.",
+        "Note that the minimum possible length equals two."
+      ],
+      "validator_sha256": "dc4bbcbea1346171bba00253eb7c3768f900777b6cea7085f08679ea38daa66b",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1490_D",
+      "problem_sha256": "bac744e785409784a8e3f62c4d1694312d4a5f734e44dbea1e09e0539284db65",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "68981943aac5ebdd4de9c62a870eeab6b839ccfb58666b0d0fef5a3d27fa96b7",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1497_D",
+      "problem_sha256": "59914d06a89ae634a09cfe84e87103e811dee768f732b9378a7455ee87c98f74",
+      "candidate_constraint_sentences": [
+        "It's guaranteed that sum of n over all test cases does not exceed 5000."
+      ],
+      "validator_sha256": "e5c5b1b1690429756a591712125fc277c875443cb171748412931a497f12caf7",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1506_F",
+      "problem_sha256": "d642b3829598b89318e1dae84225391c4dc694c7a50b60b7c5e059002f4ae200",
+      "candidate_constraint_sentences": [
+        "From the point (r_1, c_1) it is possible to reach the point (r_2, c_2), if there is a path between them only from activated edges.",
+        "It is guaranteed that all n points are distinct.",
+        "It is guaranteed that there is always at least one way to traverse all n points.",
+        "It is guaranteed that the sum of n over all test cases does not exceed 2 \u22c5 10^5."
+      ],
+      "validator_sha256": "fb97eefb9dcc6264c13f418d8b9b5f869bcd6302f179ccba2e423a77b6b2daf1",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1512_G",
+      "problem_sha256": "5bc88bb7cf0c3602e320522ff7ddf30cbe72a0ff79705a3dc1d0df0737fad201",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "a9cf08bab5033caa87f5d9776d04fb06e3c86e19580b6417f75fe20306adc6db",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1513_C",
+      "problem_sha256": "b445b8309dd1c59404a2743452f3bc7b901e83b57f0bf50be672c9137771beff",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "c8c5a14755d74b5fc2a4133fdc13d5422fb0e773f441cffd1fc10b0ff35b4a26",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "1540_C1",
+      "problem_sha256": "d5a3f4a04eef10e8b1b4e997c24860e76c3353e70f5f4d5774f6e1d7efdfe3f6",
+      "candidate_constraint_sentences": [
+        "for each i there exists a limit a_i converges to.",
+        "One possible good array a is [0, 2, 4].",
+        "Another possible good array a is [0, 1, 4]."
+      ],
+      "validator_sha256": "e8b2703eff767c6597536eca9bf64216f86969febfe77f9428beaca11671b122",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "168_A",
+      "problem_sha256": "1a5b52d322983bc0f8d540aa130c7591d5548d139b40bc59d6ff7970e8c16b0e",
+      "candidate_constraint_sentences": [
+        "We know that the city administration will react only to the demonstration involving at least y percent of the city people.",
+        "In the first sample it is necessary that at least 14% of 10 people came to the demonstration.",
+        "As the number of people should be integer, then at least two people should come."
+      ],
+      "validator_sha256": "22e26d1aa7f456c95c3a3053ce674c6cc433baf1250afdc9da757462311fcb49",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "174_E",
+      "problem_sha256": "7f8c399ccbbdc00126ed2cbc65226e0b0103c73457348007271d94e39eacda29",
+      "candidate_constraint_sentences": [
+        "Help Polycarpus \u2014 find the maximum possible length of the desired substring (subsequence) if the first and the second circles are broken optimally.",
+        "It is guaranteed that the first circle doesn't contain a hieroglyph, which occurs twice.",
+        "If at any way of breaking the circles it does not exist, print 0."
+      ],
+      "validator_sha256": "f17e315dd5fec4d60e48ae562580a898e2e23484ec8edb7fb73685f053adaa75",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "195_A",
+      "problem_sha256": "9b8d4488b2fbc859bea0d0045b293ea123a8429dc024cb7fda8abae4c098c3c4",
+      "candidate_constraint_sentences": [
+        "They want to start watching as soon as possible but the connection speed is too low.",
+        "Of course, the guys want to wait as little as possible, so your task is to find the minimum integer number of seconds to wait before turning the video on."
+      ],
+      "validator_sha256": "24ba2d3b8afc8fd1494e40283dc392fd8b16daf7593247fa744067c88056f06f",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "235_A",
+      "problem_sha256": "530e68c5baaf8882b8fe702961242996a81628cef8b1414ad6a3dd0b1a279613",
+      "candidate_constraint_sentences": [
+        "But I also don't want to use many numbers, so I'll choose three positive integers (they don't have to be distinct) which are not greater than n.",
+        "Can you help me to find the maximum possible least common multiple of these three integers?",
+        "Print a single integer \u2014 the maximum possible LCM of three not necessarily distinct positive integers that are not greater than n."
+      ],
+      "validator_sha256": "675283eaa122d7652144be0ca3f1ba3ae086be5eda84e4f703624c88ec6f650f",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "260_B",
+      "problem_sha256": "bcf5252fdf0c7ecb9ba04f361545385dfdd0b5b43677a72e1949565b593a4545",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that such date exists and is unique."
+      ],
+      "validator_sha256": "d6ea28d51f16daff084dc251b6316fdb8853fd0980b12bd549b493b3f65d9698",
+      "status": "known_omission_and_audited_repair",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "283_D",
+      "problem_sha256": "2ab1e0a561e989f6de18f7094474cecb571634088b82feca0895b862adddc92c",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "83e68a688dcb89532ee719220287ab7306a62ff92bb71f3d9d95a0b9b2c9bbe5",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "306_C",
+      "problem_sha256": "081b4168d6eb999ea1aea6b9c3cbc90f4b376c8fc55253b59c4d8385bc366c28",
+      "candidate_constraint_sentences": [
+        "At least one event is going to take place during each day.",
+        "What is the number of distinct ways this scenario can develop over the next n days if Polycarpus is in for a white stripe (a stripe that has good events only, the stripe's length is at least 1 day), the a black stripe (a stripe that has not-so-good events only, the stripe's length is at least 1 day) and a white stripe again (a stripe that has good events only, the stripe's length is at least 1 day).",
+        "Note that even the events of the same type are distinct from each other.",
+        "Write a code that prints the number of possible configurations to sort the events into days.",
+        "See the samples for clarifications on which scenarios should be considered distinct.",
+        "It is guaranteed that w + b \u2265 n.",
+        "In the first sample the possible ways are: \"1|a|2\" and \"2|a|1\".",
+        "In the second sample the possible ways are: \"1|a|b|2\", \"2|a|b|1\", \"1|b|a|2\" and \"2|b|a|1\".",
+        "In the third sample the possible ways are: \"1|ab|2\", \"2|ab|1\", \"1|ba|2\" and \"2|ba|1\"."
+      ],
+      "validator_sha256": "a1deae584bcca340d8e4d758cc3e847ba157dc0a77c7fa37b35b8d734d77c821",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "316_B2",
+      "problem_sha256": "d756cb3d0a6b2296e0c7edeb8e6eda93b3435734bb87f09b0341d81965591c98",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that values ai are correct.",
+        "* It is guaranteed that the number of zero elements ai doesn't exceed 20.",
+        "Print all possible positions of the Smart Beaver in the line in the increasing order."
+      ],
+      "validator_sha256": "653045c7859aa7916983e52b09f989f19208b7059882c5fecc481b2119c7b1d1",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "331_D2",
+      "problem_sha256": "f74e5b6c98e00e6f23528d2bd43636e4165b87cfca24214bac04b0cb4223e96c",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that all arrows are parallel to the coordinate axes and have no common points."
+      ],
+      "validator_sha256": "b242e8b1f57543405110ec6616280235c577c32076ea73bcd6fe3f8302c1ffa4",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "385_A",
+      "problem_sha256": "a0105695021ccc2b137102634e53b4f48927dd7e538bf54dd59af7020b84a4ff",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "a5ea136cbd1881e5f80b90f35f8d178f27fc690d2cf09c2763fcc9b11968de97",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "39_E",
+      "problem_sha256": "c5cc05b31f2f99d15635c6a9d6479d999887126a21d9ce38ebd269acc38f7242",
+      "candidate_constraint_sentences": [
+        "You all know the Dirichlet principle, the point of which is that if n boxes have no less than n + 1 items, that leads to the existence of a box in which there are at least two items.",
+        "Guaranteed that the initial number of ways is strictly less than n."
+      ],
+      "validator_sha256": "e3755a4a401b13f90ecb302e9fc95cf15048d910ef3674e833ff46a4e487c5cb",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "425_A",
+      "problem_sha256": "1e1040d1941457e6eb39c9b95144c88ca8f71004c414364806dbdcaac0c2005c",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "97d520b86ff653f22f84d8279e08a5ba1940fa05b7d350b22d1fa917cffeff03",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "449_D",
+      "problem_sha256": "84e591115751630a8a0c8a313a2f2163a6076237ae1a4e6a2dda8100374b507b",
+      "candidate_constraint_sentences": [
+        "Jzzhu wonders, how many groups exists such that ai1 & ai2 & ..."
+      ],
+      "validator_sha256": "8b73d66559f837efcd7fb53fc56ac9d6172121146b23bda214d4dffb080bded2",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "455_C",
+      "problem_sha256": "8d2c055382c53d2072a6847940a8d9d1ee912a1d0e0ed4372bb2b04caa12c530",
+      "candidate_constraint_sentences": [
+        "Between any pair of cities there either is a single (unique) path, or there is no path at all.",
+        "A path is such a sequence of distinct cities v1, v2, ..., vk, that there is a road between any contiguous cities vi and vi + 1 (1 \u2264 i < k)."
+      ],
+      "validator_sha256": "c2406c3626412de1c7a5f0d7dbd97506a538431ebc34d221b6042be844bf318f",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "500_C",
+      "problem_sha256": "2f944d473f95a030f8421b3dacff0aaa6f605ad6b30035720749e9c54ecace7f",
+      "candidate_constraint_sentences": [
+        "It is possible that he decides to re-read the same book several times.",
+        "You may assume that books can be stacked in any possible order."
+      ],
+      "validator_sha256": "5ba792db95f29a3a163d603404e0f8e07c212cc183719d1d342933b51ccbcf37",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "519_B",
+      "problem_sha256": "335e24443e9f926e26462412c1778db98b5d2861d8d48df75f0e7504c381bb24",
+      "candidate_constraint_sentences": [
+        "It is guaranteed that the sequence in the third line contains all numbers of the second string except for exactly one.",
+        "It is guaranteed that the sequence in the fourth line contains all numbers of the third line except for exactly one."
+      ],
+      "validator_sha256": "2f8fe399ae4bac65269c3b6470b360db183239b209e41f54d33f71864ed56a34",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "526_A",
+      "problem_sha256": "75a8303a26259e933cccddaa59b6f3e9e422f86f17dc58d2e14366f8d36b5176",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "1c4639eaeaaf4c8c704d55f3f85093f1088f43b5a49967092b05347b11b90c42",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "545_C",
+      "problem_sha256": "7255fcc8a9333d3bfc223ad2bad0e6900903367c485ed6b60d698f74ccd165ec",
+      "candidate_constraint_sentences": [
+        "The woodcutters want to process as many trees as possible, so Susie wonders, what is the maximum number of trees to fell."
+      ],
+      "validator_sha256": "8c3e5f7d506938e8fa5831e372cd951a579c43b013b19dae4fa253c3d56f67e5",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "571_B",
+      "problem_sha256": "ad288a0a6012c9fe223384bd478950ab869757eee1bdc18b4f3ae70c8bc0d840",
+      "candidate_constraint_sentences": [
+        "<image> became minimal possible.",
+        "Print the minimum possible value of the sum described in the statement."
+      ],
+      "validator_sha256": "16aa9719471740b532694e515d5b77cff464914a4fbbd810f15b7f3ee15dd0b3",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "571_E",
+      "problem_sha256": "cbec4e50e81b9f1a3fed8b8cabb15611aae70788766bf2a4578031fb87051367",
+      "candidate_constraint_sentences": [
+        "Your task is to find the smallest integer x, that is the element of all the given progressions, or else state that such integer does not exist."
+      ],
+      "validator_sha256": "e2574099ab63e16334cb70e579da96e09e6dad8f3ea6d7ae386ca4b0642fcd6d",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "592_E",
+      "problem_sha256": "28c43d0023b485455a50ac2626b8835245fc1a24d44fd885ae1ce4910d5754b7",
+      "candidate_constraint_sentences": [
+        "Blenda doesn\u2019t like fights in teams, so she thinks that a team consisting of three distinct students i, j and k is good if i overwhelms j, j overwhelms k, and k overwhelms i.",
+        "Two teams are considered to be different if there is at least one student that is present in one team but is not present in the other."
+      ],
+      "validator_sha256": "7a984b0aacc352dd578a359cbc62ffc4e8ff2a7e5e3cfb50cad255f603b09711",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "634_C",
+      "problem_sha256": "da233d13c9b5cbfb6eb4288d013a67314a0e834b083bd7335de8f3f4a9df6be7",
+      "candidate_constraint_sentences": [
+        "It's guaranteed that the input will contain at least one query of the second type."
+      ],
+      "validator_sha256": "b30276bc10d56d06d6ecce666aa3e7f2ed61694ec8fcc057440c49666040351b",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "670_B",
+      "problem_sha256": "10b4b25050e49fb2a6dd81394a0d0783bf4e55081bcdd5bf8a104d99062ad686",
+      "candidate_constraint_sentences": [
+        "Each robot has a unique identifier \u2014 an integer from 1 to 109.",
+        "It is guaranteed that all identifiers are different."
+      ],
+      "validator_sha256": "43ee05c14c74f5f5367380d3db55e1239ef028fae303606aa79706664e4d9ddc",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "687_D",
+      "problem_sha256": "a52788ec10bd0d3d41ae5e866fdc0db05ad8a7907928146b229b501dcd0218b9",
+      "candidate_constraint_sentences": [
+        "Given these data, for each guess li and ri print the minimum possible hardness of the division of the kingdom.",
+        "It's guaranteed that no road connects the city to itself and no pair of cities is connected by more than one road.",
+        "For each guess print the minimum possible hardness of the division in described scenario."
+      ],
+      "validator_sha256": "36d2aecffe0ca9423f4188e41c8db6d161b309135502c7a8b04dcdef3af43966",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "730_G",
+      "problem_sha256": "8768b8c70ed2331ac7392748464d3f2eb6f0159792192cea6808afe57303ba5c",
+      "candidate_constraint_sentences": [
+        "It is possible that the day x when repair is scheduled to start will be less than si."
+      ],
+      "validator_sha256": "d646a6c68ddd1488e33e50ba8df55aaa3d5bd61498d5fe5501abd9de686ee1c2",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "730_J",
+      "problem_sha256": "a9d9b3fbd74d01dacb8bca940b00d7cbc1fe876772e1d7ee9f6d30cefeb781b3",
+      "candidate_constraint_sentences": [
+        "Nick has decided to pour all remaining soda into minimal number of bottles, moreover he has to do it as soon as possible.",
+        "It is guaranteed that ai \u2264 bi for any i."
+      ],
+      "validator_sha256": "f37a2efe43b4a8f985528c52d661194f6673b05de37dc4d42d3faf9f13fa0f8b",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "737_A",
+      "problem_sha256": "08c4e5ffb6b2646da2e8b2516a78ac46f896e6f564dc1f4a8edd9dd5d01d189b",
+      "candidate_constraint_sentences": [
+        "The next line contains k distinct integers g1, g2, ..., gk (1 \u2264 gi \u2264 s - 1) \u2014 the positions of the gas stations on the road in arbitrary order."
+      ],
+      "validator_sha256": "f83bd2f577070434f44e9e3bbbbfeb0baca152b74d0ce9d01402f000f3d24aed",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "760_F",
+      "problem_sha256": "3dd9fc2b6eeccd1fae328c15260c6363e20d91013e99971432b0031782c73c17",
+      "candidate_constraint_sentences": [
+        "Julia is now wondering how many different configurations of bacteria in the testtube she can obtain after a sequence of attacks takes place (it is possible that no attacks will happen at all).",
+        "In the second sample three configurations are possible: \"ab\" (no attacks), \"aa\" (the first colony conquers the second colony), and \"bb\" (the second colony conquers the first colony)."
+      ],
+      "validator_sha256": "7195ad2973053c1d528ae823dff5d86d8d5f3b768178946d0edb622cdc0eacdb",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "79_D",
+      "problem_sha256": "f519c6320b2e86b54b63ed382ce451e82efe5a9e6cda5ef1639742c5379b0b43",
+      "candidate_constraint_sentences": [
+        "It is possible that some elements of the array ai are equal value.",
+        "If it's impossible, print -1.",
+        "One possible way to type the password in the first example is following: In the first move, choose 1st, 2nd, 3rd panels and flip those panels."
+      ],
+      "validator_sha256": "bcaae47a3e34c8af1da35d2984efe41085906c78ef4123e905bb4a6373789a95",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "875_D",
+      "problem_sha256": "69536d643dbba082e51990abf3235ade7bcdef50571ba2e1dece4794de58b043",
+      "candidate_constraint_sentences": [],
+      "validator_sha256": "474d6b151c0528649c8a0f2fae15214c45fe81c55198300218ab1b242a77ffbe",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "89_C",
+      "problem_sha256": "f0d02d94d915514f3089711bc17942fef935ff76c1b3b8e635dcefd17d8d6255",
+      "candidate_constraint_sentences": [
+        "If there is at least one chip then the closest of them is marked as the new current chip and the former current chip is removed from the field.",
+        "It is guaranteed that a field has at least one chip."
+      ],
+      "validator_sha256": "65c3b15f1ef28e2efdcb8039dc797e0e488ea781a6468d608b548c2d6f1cf5fd",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "920_E",
+      "problem_sha256": "0572c6051e2dd84beac7864c4e3cd3f183b82737fb4df18c78228876cecc039a",
+      "candidate_constraint_sentences": [
+        "Instead of giving you the edges that exist in the graph, we give you m unordered pairs (x, y) such that there is no edge between x and y, and if some pair of vertices is not listed in the input, then there is an edge between these vertices.",
+        "You have to find the number of connected components in the graph and the size of each component.",
+        "A connected component is a set of vertices X such that for every two vertices from this set there exists at least one path in the graph connecting these vertices, but adding any other vertex to X violates this rule.",
+        "If some pair of vertices is not listed in the input, then there exists an edge between those vertices.",
+        "Firstly print k \u2014 the number of connected components in this graph."
+      ],
+      "validator_sha256": "23b31aaab5831ba2b0445964856d1c98d8b94540ff80f36188bc3787478a51ed",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "962_F",
+      "problem_sha256": "dcbc81493cf3a318b9bebe33bc8d2269c5b6baa4ec23b048d1499ac4de21b1c2",
+      "candidate_constraint_sentences": [
+        "The graph does not necessarily connected.",
+        "Guaranteed, that the graph does not contain multiple edges (more than one edges between a pair of vertices) or loops (edges from a vertex to itself)."
+      ],
+      "validator_sha256": "c27eecaff795fb1593195cb6eca36d0236cda4c4668b3dcaffa5b7c62203ed4c",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    },
+    {
+      "id": "990_B",
+      "problem_sha256": "fa012bb9a8e106e42fc125fefb0c44b61181d7ef0ceb386489f279be0e00cd89",
+      "candidate_constraint_sentences": [
+        "The one of possible sequences of swallows is: [101, 53, 42, 102, \\underline{101}, 55, 54] \u2192 [101, \\underline{53}, 42, 102, 55, 54] \u2192 [\\underline{101}, 42, 102, 55, 54] \u2192 [42, 102, 55, \\underline{54}] \u2192 [42, 102, 55].",
+        "Since you don't have a microscope, you can only guess, what the minimal possible number of bacteria can remain in your Petri dish when you finally will find any microscope.",
+        "Print the only integer \u2014 minimal possible number of bacteria can remain.",
+        "In the second example an optimal possible sequence of swallows is: [20, 15, 10, 15, \\underline{20}, 25] \u2192 [20, 15, 10, \\underline{15}, 25] \u2192 [20, 15, \\underline{10}, 25] \u2192 [20, \\underline{15}, 25] \u2192 [\\underline{20}, 25] \u2192 [25]."
+      ],
+      "validator_sha256": "10358dba848d7c5579af3a6ab2bb2e96d94179482b8d692de5b3430dae52069c",
+      "status": "requires_statement_validator_review",
+      "note": "Keyword extraction is a review aid, not an exhaustive constraint list or a correctness check."
+    }
+  ],
+  "scope": "Training problems only; no final-test execution. Inventory does not assert conformance or completeness."
+}

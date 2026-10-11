@@ -1,0 +1,22 @@
+{
+  "role": "completed_online_sampling",
+  "round_index": 1,
+  "samples": 128,
+  "groups": 32,
+  "generated_tokens": 9549,
+  "prompt_tokens": 150608,
+  "generation_seconds": 334.3033939083107,
+  "capped_actions": 1,
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "torch": "2.11.0+cu130",
+  "adapter_sha256": "4ba00abd9b5357a91d8780e080f5904fea3fb6de3effc9befa40603c787dd69e",
+  "request_sha256": "7a5e89537074b9191b4241221cd0234e00a81faaf480e4ae262b4b5699371bc2",
+  "metadata_sha256": "320eaae7f7415747e237a96842643112739ef21c7477aa743ea309f38af93d6f",
+  "completion": {
+    "requests": 128,
+    "groups": 32,
+    "samples_sha256": "839fa7d7b6625a05089f9b0a9ba7bc0d5ec5c543e3e46dcfbf684d04777dc988"
+  },
+  "archive_sha256": "c586ccd04e135fbb0293fac9001dc3fd30d66aa55fc0be48b36e30d2aad34561",
+  "note": "Transport and request identity verified; local token verification and program rewards remain separate. First local fresh sampling round, after the verified round-zero RLOO update."
+}

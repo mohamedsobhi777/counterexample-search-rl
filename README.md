@@ -2,6 +2,8 @@
 
 **Status:** verified data construction, supervised fine-tuning, and initial development comparisons completed. A first one-step RLOO training check is verified. Execution-feedback controls are underway; RL efficacy, extended training, and final-test evaluation remain unfinished. See [current status](docs/status.md).
 
+**Data correction (2026-10-11):** a statement-level audit found one invalid human training witness on 260B that the supplied validator and agreeing references accepted. It appears in the trained human conditions. Preserve existing results as development diagnostics; further online updates are held while semantic checks, corrected data and replication are prepared. Independently audited validation discoveries are not silently removed or relabeled.
+
 ## Research question
 
 Can execution-guided training improve counterexample discovery on unseen human programs under matched inference and execution budgets?

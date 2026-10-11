@@ -1,0 +1,196 @@
+{
+  "constraints_checked": true,
+  "independent_expected_tokens": [
+    "01-01-2013"
+  ],
+  "initial_judgment": {
+    "candidate": {
+      "returncode": 0,
+      "seconds": 0.0025199158117175102,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "1-1-2013\n"
+    },
+    "executions": {
+      "candidate_runs": 1,
+      "checker_runs": 2,
+      "reference_runs": 2,
+      "validator_runs": 1
+    },
+    "expected": "01-01-2013\n",
+    "final_whitespace_normalized": false,
+    "found": true,
+    "input": "01-01-2013\n",
+    "status": "wrong_answer"
+  },
+  "note": "Valid replacement for one invalid training witness. A corrected export, broader semantic audit and new training protocols are still required; no historical dataset or checkpoint is overwritten.",
+  "original_input": "32--020120\n",
+  "original_records_sha256": "3ead731e18081d09f129bfb46be3addaed65284c5eaa444aade1ae384ea57ac6",
+  "proposal_sha256": "4272522cd7bdab5a6a8c073809a5e513506329a74f2f801850c4202727942834",
+  "repeat_events": [
+    {
+      "repeat": 1,
+      "returncode": 0,
+      "seconds": 0.0024574818089604378,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 2,
+      "returncode": 0,
+      "seconds": 0.002372165210545063,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 3,
+      "returncode": 0,
+      "seconds": 0.0024073482491075993,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 4,
+      "returncode": 0,
+      "seconds": 0.002482193987816572,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 5,
+      "returncode": 0,
+      "seconds": 0.00254575302824378,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 6,
+      "returncode": 0,
+      "seconds": 0.0023951451294124126,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 7,
+      "returncode": 0,
+      "seconds": 0.002486037090420723,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 8,
+      "returncode": 0,
+      "seconds": 0.002494135405868292,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 9,
+      "returncode": 0,
+      "seconds": 0.0024475976824760437,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 10,
+      "returncode": 0,
+      "seconds": 0.0025400337763130665,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 11,
+      "returncode": 0,
+      "seconds": 0.002357110381126404,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 12,
+      "returncode": 0,
+      "seconds": 0.0027356198988854885,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 13,
+      "returncode": 0,
+      "seconds": 0.002489500679075718,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 14,
+      "returncode": 0,
+      "seconds": 0.0023451517336070538,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 15,
+      "returncode": 0,
+      "seconds": 0.0024093962274491787,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 16,
+      "returncode": 0,
+      "seconds": 0.0025252429768443108,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 17,
+      "returncode": 0,
+      "seconds": 0.002474042121320963,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 18,
+      "returncode": 0,
+      "seconds": 0.002514082007110119,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 19,
+      "returncode": 0,
+      "seconds": 0.0024770358577370644,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    },
+    {
+      "repeat": 20,
+      "returncode": 0,
+      "seconds": 0.002579044084995985,
+      "status": "ok",
+      "stdout": "1-1-2013\n",
+      "wrong_tokens": true
+    }
+  ],
+  "repeat_wrong_answers": 20,
+  "replacement_input": "01-01-2013\n",
+  "role": "audited_prophecy_witness_repair",
+  "source_sha256": "1ac3b0d78e82b53917812ef99fe5ed148bb207aecbff3968063a168f06331b48"
+}

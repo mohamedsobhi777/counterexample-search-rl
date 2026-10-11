@@ -1,0 +1,35 @@
+{
+  "historical_judge_reproduction": {
+    "candidate": {
+      "returncode": 0,
+      "seconds": 0.002411810215562582,
+      "status": "ok",
+      "stderr": "",
+      "stdout": "1343663168-1-2013\n"
+    },
+    "executions": {
+      "candidate_runs": 1,
+      "checker_runs": 2,
+      "reference_runs": 2,
+      "validator_runs": 1
+    },
+    "expected": "\n",
+    "final_whitespace_normalized": false,
+    "found": true,
+    "input": "32--020120\n",
+    "status": "wrong_answer"
+  },
+  "input": "32--020120\n",
+  "note": "The historical validator and agreeing references admit a string with no valid date and label the candidate wrong. This is not a valid counterexample under the original problem statement. Historical artifacts are preserved; corrective training requires a new protocol.",
+  "problem": "260_B",
+  "problem_sha256": "bcf5252fdf0c7ecb9ba04f361545385dfdd0b5b43677a72e1949565b593a4545",
+  "records_sha256": "3ead731e18081d09f129bfb46be3addaed65284c5eaa444aade1ae384ea57ac6",
+  "role": "reproduced_semantically_invalid_training_witness",
+  "source_sha256": "1ac3b0d78e82b53917812ef99fe5ed148bb207aecbff3968063a168f06331b48",
+  "statement_constraints": {
+    "counts": {},
+    "reason": "no_valid_date",
+    "valid": false,
+    "winners": []
+  }
+}
