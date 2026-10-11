@@ -1,0 +1,30 @@
+{
+  "epochs": 3,
+  "expected_dataset_sha256": "e31155aa392bb38b55c75bf7b8920b4c7a83232763c68b84aa9b34dca9de1433",
+  "expected_manifest_sha256": "eebf640fdc8699e39a51e1ec9f74099b2d3007d8cbf96f9b4d6c82774f732fb3",
+  "gradient_accumulation": 4,
+  "learning_rate": 0.0001,
+  "lora_alpha": 32,
+  "lora_rank": 16,
+  "max_length": 8192,
+  "max_steps": -1,
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "role": "supervised_baseline_semantically_corrected_development",
+  "save_strategy": "epoch",
+  "seed": 20261010,
+  "selection_rule": "Final three-epoch checkpoint. Same original SFT recipe and seed, corrected human witness targets. Independent development validation required; final test remains sealed.",
+  "expected_included_examples": 438,
+  "expected_excluded_examples": 2,
+  "expected_training_exposure": {
+    "forwards": 1314,
+    "examples": 1314,
+    "input_tokens": 1880442,
+    "target_tokens": 177996
+  },
+  "initialization": "Fresh pinned base model and fresh LoRA; no historical adapter or optimizer reuse.",
+  "trainer_sha256": "48771ea88559bd360d0eb8059de89936de8f97af16235e7c853a9ac3d1d17707",
+  "required_gpu": "A100",
+  "data_gate_report_sha256": "09ad2611304f2fb433f85f2b9b2db251110c9777c5e33d563b5041b7cf69a9ad",
+  "expected_optimizer_steps": 330
+}

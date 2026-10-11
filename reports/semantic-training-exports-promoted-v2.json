@@ -1,0 +1,33 @@
+{
+  "exports": {
+    "human-full": {
+      "dataset_sha256": "e31155aa392bb38b55c75bf7b8920b4c7a83232763c68b84aa9b34dca9de1433",
+      "examples": 440,
+      "manifest_sha256": "eebf640fdc8699e39a51e1ec9f74099b2d3007d8cbf96f9b4d6c82774f732fb3",
+      "problems": 75
+    },
+    "human-matched": {
+      "dataset_sha256": "cce4fb29776aabb934b2113e4318062329fd20b57d35ea07867ca1856750a26c",
+      "examples": 221,
+      "manifest_sha256": "e5ebc76e6a115474cfffdbe9f998f405ace9635ddad1dac55394553397a29ce5",
+      "problems": 59
+    },
+    "mutation-full": {
+      "dataset_sha256": "2f28621c377a5f2dc46c1f003173971e3577f7db6ee509491b6b3ac89b693126",
+      "examples": 223,
+      "manifest_sha256": "0018ca528570329011fea568f8a1d17ca108966212aee2b4d00749f8a85daf79",
+      "problems": 59
+    },
+    "mutation-matched": {
+      "dataset_sha256": "e3469c9d8ede56b16f591a21bae416f79cc9e8be54d3c81420e59c6852d68545",
+      "examples": 221,
+      "manifest_sha256": "de73dfbd0be1109bedcf6fb70ec967920f6f71d6d445dc888438265d5d83a870",
+      "problems": 59
+    }
+  },
+  "note": "Data gates complete. Not a training completion or permission to reuse historical RL protocol.",
+  "review_coverage_sha256": "fe06ac07d97be774ce6e1b635efe9e5cf652f89b7a58c8e21c50a3c52c9ef7d7",
+  "role": "corrected_supervised_exports_promoted",
+  "script_sha256": "4e72f44319f202f823fa130c63887fe4f95598dcac5dd1466964ef19de798137",
+  "validator_replay_sha256": "38370798ee1930ea26f8080c3da7ec633c924c16547f5cdbacd86f71362e74bf"
+}
