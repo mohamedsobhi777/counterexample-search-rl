@@ -1,0 +1,26 @@
+{
+  "role": "online_local_sampling_execution_amendment",
+  "protocol_sha256": "46db9b4d70e00097e5c2f361328ab9e6fe596ad8f481f12c95644152d309e268",
+  "source_sampler_sha256": "572090c6259eb89d1a9cbe885efbfa580b98d0de93ac432c1b2e27b53981f65f",
+  "reason": "Continue the frozen fresh-round schedule after authoritative Colab runtime loss using verified local RLOO endpoints.",
+  "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+  "torch": "2.11.0+cu130",
+  "packages": {
+    "transformers": "4.57.1",
+    "accelerate": "1.10.1",
+    "peft": "0.17.1"
+  },
+  "allowed_changes": [
+    "Replace absolute input/output root and adapter path",
+    "Replace runtime pip install with strict installed-version checks"
+  ],
+  "preserved": [
+    "Pinned model and checkpoint identity",
+    "All prompts, training-only requests, seeds and schedule ordering",
+    "BF16 base, SDPA attention, no quantization",
+    "Full-softmax sampling and EOS handling",
+    "Context/action limits and per-action token/runtime accounting"
+  ],
+  "limitation": "Numerical equivalence between A100 and RTX is not asserted. Round zero was sampled on A100; subsequent local rounds record their actual hardware. No selective reruns or outcome-based seed selection.",
+  "durability": "Each completed action is flushed to a local samples.jsonl. Complete artifacts will also be archived in private W&B; incomplete runs require an explicit prefix-preserving recovery amendment."
+}
