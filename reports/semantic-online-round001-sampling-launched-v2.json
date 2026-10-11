@@ -1,0 +1,25 @@
+{
+  "launch": {
+    "archive_sha256": "ac8c2090169abd07506a99bb6918a8ca78fe7d2d8321c5367d6b6d83e75b0d3e",
+    "previous_rollout_manifest_sha256": "5616a82d4425ca55d04c124b8928a2bc566a6a3eba98f08da11d1068c7e277ac",
+    "previous_sampling_completion_sha256": "23c9f1dbfcd819fe06fd5223116353dafea9fc30201ed07e1bc1dccdac97dcfa",
+    "request_sha256": "f8d292b9f6a212202d0d7b0db835a1a65fbc378f52c98e560fdde41115115e93",
+    "role": "corrected_next_online_sampling_launch",
+    "round_index": 1,
+    "runner_sha256": "e71869eb285972fc2aaac3723ac7132a2432512483ed1583ac619b05cb7b5d17"
+  },
+  "launcher_sha256": "ef24b555ad2b73a03f206cc5b831f6738015c42e39da7071267b8dbae6cfeb84",
+  "note": "First CLI launch encountered DNS failure during bootstrap; read-only download confirmed no worker log. Guarded retry started the only observed sampler, whose exclusive log prevents duplicate launches. Two completed actions observed; no round-one rewards or update yet.",
+  "observation_sha256": "aa5b9ff0ae9f980ef55eea664bd45e11f2f0bf39a9568c5ef6e9587dd0dc7b46",
+  "observed_completed_actions": 2,
+  "observed_total_actions": 128,
+  "original_sft_adapter_rejected_before_output_creation": true,
+  "role": "corrected_next_online_sampling_launched",
+  "round_index": 1,
+  "worker": {
+    "log": "/content/semantic-online-round001-sampling.log",
+    "pid": 13488,
+    "role": "corrected_next_sampling_worker_launched",
+    "round_index": 1
+  }
+}

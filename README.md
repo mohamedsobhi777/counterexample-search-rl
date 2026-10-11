@@ -1,6 +1,6 @@
 # Learning Efficient Counterexample Search with Execution Feedback
 
-**Status:** corrected supervised fine-tuning and its independently audited development baseline are complete (14/112 first-attempt discoveries). A fresh 32-round RL protocol and matched-success control are frozen; full-model optimizer-resume checks pass, and the first 128-action batch is sampled and judged (38 training rewards). Corrected RL efficacy and final-test evaluation remain unfinished. See [current status](docs/status.md).
+**Status:** corrected supervised fine-tuning and its independently audited development baseline are complete (14/112 first-attempt discoveries). A fresh 32-round RL protocol and matched-success control are frozen; full-model optimizer-resume checks pass, and the first 128-action batch yielded 38 training rewards, both initial optimizer updates are independently verified, and the next fresh batch is sampling. Corrected RL efficacy and final-test evaluation remain unfinished. See [current status](docs/status.md).
 
 **Data correction (2026-10-11):** focused review of all 75 training problems led to four human-witness repairs and one mutation-witness repair on 260B and 1236A, preserving program identities. All 663 corrected candidate inputs pass the supplied validators plus applicable semantic supplements. New runs use separately versioned corrected exports; earlier runs remain development diagnostics. Further updates under the historical online protocol remain held.
 

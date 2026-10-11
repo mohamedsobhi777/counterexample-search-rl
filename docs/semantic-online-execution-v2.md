@@ -40,5 +40,4 @@ refusal to repeat completed work, failed-state preservation and request-tamper
 rejection. Together with the existing semantic provenance and judge tests, 22
 targeted tests pass. These CPU tests do not establish GPU update completion.
 Downloaded GPU results still require the unchanged checkpoint and optimizer
-verifiers, matched initial log-probability checks and W&B archival. Later-round
-export and execution need their own corrected-protocol binding before use.
+verifiers, matched initial log-probability checks and W&B archival. The later-round exporter and sampling preparer now enforce corrected protocol and preceding-checkpoint bindings; actual wrong-round and wrong-adapter fixtures reject before output creation. The next sampler runs in a detached process, preserves the complete preceding sampling root, and refuses repeated launches through an exclusive per-round log. Later-round optimizer execution still requires packaging and verification of each new reward batch.
