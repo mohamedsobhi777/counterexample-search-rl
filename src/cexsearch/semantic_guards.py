@@ -53,6 +53,15 @@ def check_supplement(problem_id, text):
     if problem_id == '260_B':
         result = inspect_prophecy(text)
         return dict(covered=True, valid=result['valid'], reason=result['reason'])
+    if problem_id == '1236_A':
+        # The general contest domain allows multiple cases; submitted hacks do
+        # not. Corrected counterexample protocols use the stated hack domain.
+        try:
+            count, a, b, c = map(int, text.split())
+        except (ValueError, TypeError):
+            return dict(covered=True, valid=False, reason='expected_one_stones_case')
+        return dict(covered=True, valid=count == 1 and all(0 <= x <= 100 for x in (a, b, c)),
+                    reason='single_case_hack_domain')
     if problem_id == '1506_F':
         try:
             check_triangular_input(text)

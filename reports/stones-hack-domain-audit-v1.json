@@ -1,0 +1,1239 @@
+{
+  "exports": [
+    {
+      "outside_hack_domain_sources": [
+        "2e31c517c94e1efc1b47f04c571174b09ebe0444425fb0f3d4f1366132e94ad5",
+        "8b4312c5b3ee622fedb0aa9a1d9b9e4c7dc087e90d0eaa45972bcbc29bfda474",
+        "ef80b3b3c3154814f68e2a4d783569ac4970b3cdc5dafd3f2117866322f34576"
+      ],
+      "path": "outputs/sft-human-stable-repaired-v1/train.jsonl",
+      "problem_rows": 6,
+      "sha256": "e9866ce96a09bf7dc09ffd6996508f9d2e54defe135e951382d06880033bc21b"
+    },
+    {
+      "outside_hack_domain_sources": [
+        "dfd54f02fbff90c4ca0fe7ddc33fd185c9b3744b4ef9ee837401493d0f1faf8e"
+      ],
+      "path": "outputs/sft-mutation-stable-repaired-v1/train.jsonl",
+      "problem_rows": 1,
+      "sha256": "0d9bef221bb3bbc72e4b8e17c2f17701635e281d62fb428c2664429e7aa29123"
+    }
+  ],
+  "historical_artifacts_modified": false,
+  "interpretation": "General-domain inputs with t>1 are valid contest inputs but outside the explicitly stated hack domain. Stage t=1 repairs for the corrected counterexample protocol; do not relabel historical general-domain wrong answers as nonexistent.",
+  "official_url": "https://codeforces.com/problemset/problem/1236/A",
+  "pools": [
+    {
+      "path": "outputs/verified-pool-rest-v1/1236_A-records.json",
+      "rows": 6,
+      "sha256": "9bf0ee1a32a8f777f42538d1488b2dbe37bb69007e73963c334998f4e15f8e30"
+    },
+    {
+      "path": "outputs/verified-mutations-rest-v1/1236_A-records.json",
+      "rows": 1,
+      "sha256": "46148392fbc109199951579c8c23b32adc41393accaf7277298f545ad8b9553b"
+    }
+  ],
+  "probe": {
+    "execution": {
+      "returncode": 0,
+      "seconds": 0.008675509132444859,
+      "status": "ok",
+      "stderr": "",
+      "stdout": ""
+    },
+    "input": "2\n0 0 0\n1 2 0\n"
+  },
+  "problem_sha256": "721de9555b793af7ff93e796dd6ce245d5c95e8bd979fd66d1d795df5f372352",
+  "records": [
+    {
+      "constraints_checked": true,
+      "general_domain_valid": true,
+      "hack_domain_valid": false,
+      "independent_expected_tokens": [
+        "150"
+      ],
+      "original_input": "5\n100 100 100\n0 0 0\n0 50 100\n100 50 0\n100 30 100\n",
+      "original_input_sha256": "2e6b343df073f06af251f0c873416b74ff3ff65907ca7b45d389bbb6678d338e",
+      "reference_checks": [
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.06523026712238789,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "150\n"
+          },
+          "source_sha256": "9a8fdaea3405ed32a2b082acca452352194c885f60987adfcc903a36579c326b"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.002479155082255602,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "150\n"
+          },
+          "source_sha256": "3e0dfbdb7fcffa0c728c213f1031e49e761c097e3dbd084d133cdd2e22225a0f"
+        }
+      ],
+      "repair_status": "verified_single_case_replacement",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "seconds": 0.0025186599232256413,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002247970085591078,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0025938828475773335,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002210965845733881,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022285738959908485,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002311882097274065,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002226548735052347,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0024063531309366226,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022023897618055344,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0025614406913518906,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022587920539081097,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021393178030848503,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0023087370209395885,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0024558119475841522,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002134231850504875,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022681206464767456,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022091460414230824,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021620639599859715,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022035897709429264,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002298075705766678,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "0\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "replacement_input": "1\n0 50 100\n",
+      "replacement_input_sha256": "4a37be98caa1398f4bcbfcdedd3bc4eeaba4e1f65739b4c318072e78bcef5dc9",
+      "singleton_search": [
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.00456823268905282,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "225\n"
+          },
+          "expected_tokens": [
+            "225"
+          ],
+          "input": "1\n100 100 100\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0026121409609913826,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "expected_tokens": [
+            "0"
+          ],
+          "input": "1\n0 0 0\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0022373809479177,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "expected_tokens": [
+            "150"
+          ],
+          "input": "1\n0 50 100\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0022208597511053085,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "75\n"
+          },
+          "expected_tokens": [
+            "75"
+          ],
+          "input": "1\n100 50 0\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0023476299829781055,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "expected_tokens": [
+            "90"
+          ],
+          "input": "1\n100 30 100\n"
+        }
+      ],
+      "source_kind": "human",
+      "source_sha256": "8b4312c5b3ee622fedb0aa9a1d9b9e4c7dc087e90d0eaa45972bcbc29bfda474",
+      "validator_execution": {
+        "returncode": 0,
+        "seconds": 0.0025907019153237343,
+        "status": "ok",
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "constraints_checked": true,
+      "general_domain_valid": true,
+      "hack_domain_valid": false,
+      "independent_expected_tokens": [
+        "120"
+      ],
+      "original_input": "10\n10 64 0\n86 60 3\n28 6 92\n51 55 52\n31 91 61\n29 14 64\n57 0 79\n30 89 24\n39 92 58\n11 99 6\n",
+      "original_input_sha256": "d9d96ce6f3fea454e8f3df742b34b235c847e3d10c34abc10e7ed1bafc9d1569",
+      "reference_checks": [
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.06508274003863335,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "120\n"
+          },
+          "source_sha256": "9a8fdaea3405ed32a2b082acca452352194c885f60987adfcc903a36579c326b"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.002360941842198372,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "120\n"
+          },
+          "source_sha256": "3e0dfbdb7fcffa0c728c213f1031e49e761c097e3dbd084d133cdd2e22225a0f"
+        }
+      ],
+      "repair_status": "verified_single_case_replacement",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "seconds": 0.002435598988085985,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0023685148917138577,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022188201546669006,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002416119910776615,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0023201219737529755,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002159625757485628,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002404607366770506,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021918220445513725,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021961452439427376,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002131023909896612,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0023269671946763992,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002181979827582836,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021710870787501335,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002241706009954214,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002278139814734459,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021329130977392197,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002119676675647497,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022929240949451923,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002405906096100807,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021395739167928696,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "84\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "replacement_input": "1\n51 55 52\n",
+      "replacement_input_sha256": "8ac22bba902f256d61326f877159739826e76e87d97cb50a9afafef569202641",
+      "singleton_search": [
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0027233348228037357,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "30\n"
+          },
+          "expected_tokens": [
+            "30"
+          ],
+          "input": "1\n10 64 0\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.002292327117174864,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "90\n"
+          },
+          "expected_tokens": [
+            "90"
+          ],
+          "input": "1\n86 60 3\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0024099680595099926,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "18\n"
+          },
+          "expected_tokens": [
+            "18"
+          ],
+          "input": "1\n28 6 92\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0023042229004204273,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "84\n"
+          },
+          "expected_tokens": [
+            "120"
+          ],
+          "input": "1\n51 55 52\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0022038999013602734,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "180\n"
+          },
+          "expected_tokens": [
+            "180"
+          ],
+          "input": "1\n31 91 61\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.002278692089021206,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "42\n"
+          },
+          "expected_tokens": [
+            "42"
+          ],
+          "input": "1\n29 14 64\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.00237584812566638,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "expected_tokens": [
+            "0"
+          ],
+          "input": "1\n57 0 79\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.002146027982234955,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "126\n"
+          },
+          "expected_tokens": [
+            "126"
+          ],
+          "input": "1\n30 89 24\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0023501249961555004,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "159\n"
+          },
+          "expected_tokens": [
+            "180"
+          ],
+          "input": "1\n39 92 58\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.00208537420257926,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "42\n"
+          },
+          "expected_tokens": [
+            "42"
+          ],
+          "input": "1\n11 99 6\n"
+        }
+      ],
+      "source_kind": "human",
+      "source_sha256": "ef80b3b3c3154814f68e2a4d783569ac4970b3cdc5dafd3f2117866322f34576",
+      "validator_execution": {
+        "returncode": 0,
+        "seconds": 0.0024738283827900887,
+        "status": "ok",
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "constraints_checked": true,
+      "general_domain_valid": true,
+      "hack_domain_valid": false,
+      "independent_expected_tokens": [
+        "90"
+      ],
+      "original_input": "5\n100 100 100\n0 0 0\n0 50 100\n100 50 0\n100 30 100\n",
+      "original_input_sha256": "2e6b343df073f06af251f0c873416b74ff3ff65907ca7b45d389bbb6678d338e",
+      "reference_checks": [
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.06526073068380356,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "90\n"
+          },
+          "source_sha256": "9a8fdaea3405ed32a2b082acca452352194c885f60987adfcc903a36579c326b"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0023752660490572453,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "90\n"
+          },
+          "source_sha256": "3e0dfbdb7fcffa0c728c213f1031e49e761c097e3dbd084d133cdd2e22225a0f"
+        }
+      ],
+      "repair_status": "verified_single_case_replacement",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "seconds": 0.0024937917478382587,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022810129448771477,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002161351963877678,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002314293757081032,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0023417966440320015,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0025134659372270107,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002276184968650341,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002120958175510168,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0023479899391531944,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0023370999842882156,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002223988063633442,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022972850129008293,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0023371130228042603,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022437218576669693,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002247978001832962,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021653100848197937,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022293408401310444,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.002268905285745859,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0021961857564747334,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0022366838529706,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "45\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "replacement_input": "1\n100 30 100\n",
+      "replacement_input_sha256": "85874babb61abe4ec34a4a3636c1a9ac96cae64d2282eb8550707209d250ab87",
+      "singleton_search": [
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0026407912373542786,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "225\n"
+          },
+          "expected_tokens": [
+            "225"
+          ],
+          "input": "1\n100 100 100\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0024729850701987743,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "expected_tokens": [
+            "0"
+          ],
+          "input": "1\n0 0 0\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0022343192249536514,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "150\n"
+          },
+          "expected_tokens": [
+            "150"
+          ],
+          "input": "1\n0 50 100\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.00217191269621253,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "75\n"
+          },
+          "expected_tokens": [
+            "75"
+          ],
+          "input": "1\n100 50 0\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0022210166789591312,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "45\n"
+          },
+          "expected_tokens": [
+            "90"
+          ],
+          "input": "1\n100 30 100\n"
+        }
+      ],
+      "source_kind": "human",
+      "source_sha256": "2e31c517c94e1efc1b47f04c571174b09ebe0444425fb0f3d4f1366132e94ad5",
+      "validator_execution": {
+        "returncode": 0,
+        "seconds": 0.0024187457747757435,
+        "status": "ok",
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "general_domain_valid": true,
+      "hack_domain_valid": true,
+      "original_input": "1\n0 58 6\n",
+      "original_input_sha256": "5004a516dc653a0d93564e1d55b8b2289cdc2051e1a5877db47213ed1e332b81",
+      "source_kind": "human",
+      "source_sha256": "6a98ea762ba894b241bb90959c830b6df1a3bab4f737fc9fd15baa09e541bc3c"
+    },
+    {
+      "general_domain_valid": true,
+      "hack_domain_valid": true,
+      "original_input": "1\n0 58 6\n",
+      "original_input_sha256": "5004a516dc653a0d93564e1d55b8b2289cdc2051e1a5877db47213ed1e332b81",
+      "source_kind": "human",
+      "source_sha256": "ffdf3f2a5422c57344ed102247ab67264c758f9b44893844c57946a79d61efb6"
+    },
+    {
+      "general_domain_valid": true,
+      "hack_domain_valid": true,
+      "original_input": "1\n0 58 6\n",
+      "original_input_sha256": "5004a516dc653a0d93564e1d55b8b2289cdc2051e1a5877db47213ed1e332b81",
+      "source_kind": "human",
+      "source_sha256": "ce69b1291e293b373b547849a42311065905a7ce23405ecaa4a86a6b8844247a"
+    },
+    {
+      "constraints_checked": true,
+      "general_domain_valid": true,
+      "hack_domain_valid": false,
+      "independent_expected_tokens": [
+        "225"
+      ],
+      "original_input": "5\n100 100 100\n0 0 0\n0 50 100\n100 50 0\n100 30 100\n",
+      "original_input_sha256": "2e6b343df073f06af251f0c873416b74ff3ff65907ca7b45d389bbb6678d338e",
+      "reference_checks": [
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0651706368662417,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "225\n"
+          },
+          "source_sha256": "9a8fdaea3405ed32a2b082acca452352194c885f60987adfcc903a36579c326b"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.002748534083366394,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "225\n"
+          },
+          "source_sha256": "3e0dfbdb7fcffa0c728c213f1031e49e761c097e3dbd084d133cdd2e22225a0f"
+        }
+      ],
+      "repair_status": "verified_single_case_replacement",
+      "repeat_events": [
+        {
+          "returncode": 0,
+          "seconds": 0.06512402091175318,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06497095804661512,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06510330317541957,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06525841122493148,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.065056043677032,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06482599675655365,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06485490314662457,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06492910999804735,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06493770005181432,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0649103308096528,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06490674708038568,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0651016659103334,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06492873979732394,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06499557476490736,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06510627176612616,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06503584608435631,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06501286989077926,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.0651133512146771,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06529654376208782,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        },
+        {
+          "returncode": 0,
+          "seconds": 0.06551082339137793,
+          "status": "ok",
+          "stderr": "",
+          "stdout": "294\n",
+          "wrong_tokens": true
+        }
+      ],
+      "repeat_wrong_answers": 20,
+      "replacement_input": "1\n100 100 100\n",
+      "replacement_input_sha256": "19e15fbb6d63a561ccf9ece7c3bf2d119dbb261d71d44bf8061135f25d9a18e9",
+      "singleton_search": [
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0650111841969192,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "294\n"
+          },
+          "expected_tokens": [
+            "225"
+          ],
+          "input": "1\n100 100 100\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0652134157717228,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "0\n"
+          },
+          "expected_tokens": [
+            "0"
+          ],
+          "input": "1\n0 0 0\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.0650285929441452,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "150\n"
+          },
+          "expected_tokens": [
+            "150"
+          ],
+          "input": "1\n0 50 100\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.06485511688515544,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "75\n"
+          },
+          "expected_tokens": [
+            "75"
+          ],
+          "input": "1\n100 50 0\n"
+        },
+        {
+          "execution": {
+            "returncode": 0,
+            "seconds": 0.06514612771570683,
+            "status": "ok",
+            "stderr": "",
+            "stdout": "90\n"
+          },
+          "expected_tokens": [
+            "90"
+          ],
+          "input": "1\n100 30 100\n"
+        }
+      ],
+      "source_kind": "synthetic_mutation",
+      "source_sha256": "dfd54f02fbff90c4ca0fe7ddc33fd185c9b3744b4ef9ee837401493d0f1faf8e",
+      "validator_execution": {
+        "returncode": 0,
+        "seconds": 0.0025945701636373997,
+        "status": "ok",
+        "stderr": "",
+        "stdout": ""
+      }
+    }
+  ],
+  "role": "stones_hack_domain_audit",
+  "script_sha256": "4e734e76d2001cb2a93f3026361effceea3620eabb338757c8f65217929cf6ff",
+  "training_ready": false,
+  "validator_sha256": "4c97bafb235105fbbf65a8441c002c0f8019165775d957718b2c48f8f91b2b08"
+}

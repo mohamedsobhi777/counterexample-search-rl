@@ -1,0 +1,137 @@
+{
+  "role": "statement_validator_static_review",
+  "problems_reviewed": 18,
+  "tasks": [
+    {
+      "id": "1007_E",
+      "problem_sha256": "28ebd1bfa2c2c25090427bf1dd4cc72dedacde89a6adf8818cafaff275efd738",
+      "validator_sha256": "f4da3204ee7e9d3bcce35a4f2d8352a8023214427c957487507075f6f105ea27",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n,t<=200, positive capacity, and max(a_i,b_i)<=c_i<=1e9. No additional input feasibility guarantee is stated."
+    },
+    {
+      "id": "1012_B",
+      "problem_sha256": "afa9bb3fccf104970aff6224ba7f6f48c379cb2d5b556f8d3b5dd4269588abea",
+      "validator_sha256": "82809f24873baa09af370014d930e8f7dbfe51c580a47c31afe351376d3296ec",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks cell uniqueness, row/column bounds and q<=min(n*m,200000) using 64-bit product."
+    },
+    {
+      "id": "1037_B",
+      "problem_sha256": "518d8b8962f9c7f439d69df1a9b961ca2459ad2eef5091b9fab1faa8f76fb86b",
+      "validator_sha256": "5110d08a44e92d3454ef2c0d34a04ac404b677241f0c37dcf7732e299c05f2eb",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks odd n<=199999 and positive s,array values bounded by1e9."
+    },
+    {
+      "id": "1081_G",
+      "problem_sha256": "6e9500fc94ea6ecd8a07a4a7a8258b65f9a7849e4af06d3ba1c8239db7a048f8",
+      "validator_sha256": "51cc712a14048eb95557d072a2056646be2f4c74ed27d9f565ded80a2af964ae",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n,k bounds and primality of q by trial division through floor(sqrt(q)); q<=1e9 fits int and sqrt double has ample precision here. Algorithm image concerns output semantics, not an omitted input constraint."
+    },
+    {
+      "id": "1096_E",
+      "problem_sha256": "f80372b383c659eaba3f1339a9f05032942d2a158d24cdfe6eb29942f60c5316",
+      "validator_sha256": "ec4c73382583737d5aa28b0cf0ddc2dcc6b9f2dddd745e367ec182649b86966e",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks 1<=p<=100 and 0<=r<=s<=5000."
+    },
+    {
+      "id": "1101_A",
+      "problem_sha256": "7b09aa0641186924653cbb01f3ccf80e8a1a68878a0cc8fecd0f24acc036f4a0",
+      "validator_sha256": "f6bfac3d485ad20c5177be9f4559041320410071d10f2baa46385b49d84a125d",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks query count and 1<=l<=r<=1e9, positive bounded divisor."
+    },
+    {
+      "id": "1129_D",
+      "problem_sha256": "ed4cf6e0884d459072dd4f053594dc15055adbc00656ee78255644e5790acfa4",
+      "validator_sha256": "b9886dd5548f300807b2c111d7e2a15aa8273d20f5500dfd075a6886068e9a96",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks 1<=k<=n<=100000 and length-n array in1..n."
+    },
+    {
+      "id": "1144_B",
+      "problem_sha256": "adb18f57523387418c0463bcc073ad15fd1a376126520972e043ca7f3c944bd2",
+      "validator_sha256": "4313d93040eb8764cbfa6e8202230af1228c6a33c8d420fe3671408aa588c245",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks 1<=n<=2000 and array values0..1e6."
+    },
+    {
+      "id": "1165_A",
+      "problem_sha256": "e3be077f71ae75a7e71adb1dd7dd60fb3dd2c45d9b91db26ff58612e6d034268",
+      "validator_sha256": "f617e4a3360750939b051edd72f2203cc65879d2dd7eb0ce3c18d0ec256a470f",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks 0<=y<x<n<=200000 and exactly n binary digits with initial1."
+    },
+    {
+      "id": "1184_B3",
+      "problem_sha256": "6872c66b49920eebc5eb1bc9cc6b73b351ed2106208389a7dece89026deea124",
+      "validator_sha256": "25a632ba25a44287b7ff54ec5edfc4aba2fb2e2db6133b2f7c07d0c8d8c64029",
+      "selected_guarantee_review": "enforced_with_interpretation",
+      "note": "Checks all numeric bounds and index ranges. Do not impose simple graph, distinct locations or acyclic dependencies: no such restrictions appear in Input; official sample includes a self-loop and ship/base colocation, and s,b may exceed n. The narrative phrase different planets is not interpreted as pairwise location uniqueness."
+    },
+    {
+      "id": "1208_A",
+      "problem_sha256": "ca0fed5d9184bb11f7d15175cf42c75d00fa03278085e3a0e6b662ff64416026",
+      "validator_sha256": "9acc4fc77deacae3054c6cdf8ec6351d48949f98945a7f848b93f67bdf71616d",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks 1<=T<=1000 and each a,b,n in0..1e9."
+    },
+    {
+      "id": "1219_H",
+      "problem_sha256": "a6cf1e8fbee55e2934a78cb36f1986711f91450462e9f61804766cfe6ec5c9ed",
+      "validator_sha256": "80180736c0f67967fd1d803148d80d6e7437b076ff719ed80d928cb304a893b5",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks mapping indices1..N, query target1..N and 64-bit iteration count1..1e18; no permutation requirement."
+    },
+    {
+      "id": "1236_A",
+      "problem_sha256": "721de9555b793af7ff93e796dd6ce245d5c95e8bd979fd66d1d795df5f372352",
+      "validator_sha256": "4c97bafb235105fbbf65a8441c002c0f8019165775d957718b2c48f8f91b2b08",
+      "selected_guarantee_review": "hack_domain_supplement_required",
+      "note": "Validator enforces general t1..100 and heap bounds0..100 but omits explicit t=1 hack restriction. Preserve general-domain diagnostics and audit single-case replacements for corrected counterexample protocol; see separate executable audit."
+    },
+    {
+      "id": "1328_F",
+      "problem_sha256": "5ad41a1528a59ac839b9c48473be011662ec8a47ea4a6868083448f105a8b749",
+      "validator_sha256": "324c39616671115cc2385e14812dde6724f62c3c78013d48d9fe7028969a61c7",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks 1<=k<=n<=200000 and values1..1e9; equalization is an objective, not a promised property of input."
+    },
+    {
+      "id": "1369_D",
+      "problem_sha256": "0bea7f0bb0e475422163becd175f6ecae99c230bab764c52371d3ae88567f3fb",
+      "validator_sha256": "5b28edc6ebd81a7a074ad91f45a2af66b0742aa57925909de59f6be46458257d",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks t1..10000 and each scalar level1..2000000. No input tree or sum-of-levels guarantee."
+    },
+    {
+      "id": "1374_E1",
+      "problem_sha256": "941df4874e5750fc0b2df64b9b33b1fcec85cd2519480ab790b848a133090bc6",
+      "validator_sha256": "159b51c4062c1f577839b3c913ce8a44b99a7864e42c37c331e66315cc8f836f",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks E1 two-field header, k<=n, positive time<=10000 and binary preference flags; no guaranteed feasible selection."
+    },
+    {
+      "id": "1391_C",
+      "problem_sha256": "d09c4221bb42d6d6080d79bbf56fa325676519ba6a50c1c44d7f4708b8590b68",
+      "validator_sha256": "f1e06719a226b8331525629db7858ce017d43615a3aefcb62cfd69d3a6bebf10",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks sole scalar3<=n<=1e6. Permutations described in the task are counted, not supplied as input."
+    },
+    {
+      "id": "1420_D",
+      "problem_sha256": "ea75f4cc20db160bae4881afa3ca420d63355ef1e5945c4254bdf553bde47fbd",
+      "validator_sha256": "3cf04dd8d76d0a6e43983faf919f1d81eb5fb5e55b1a06b674d2505daecaf3ea",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n<=300000,k<=n,1<=l_i<=r_i<=1e9. Simultaneous intersection is not guaranteed and must not be required by validator."
+    }
+  ],
+  "scope": "Focused static review of stored narrative, Input and validator source; not exhaustive validator correctness or resource certification. No final-test executions.",
+  "official_crosschecks": [
+    "https://codeforces.com/problemset/problem/1236/A",
+    "https://codeforces.com/problemset/problem/1184/B3"
+  ]
+}

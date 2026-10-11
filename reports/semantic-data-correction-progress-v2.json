@@ -1,0 +1,22 @@
+{
+  "role": "semantic_data_correction_progress",
+  "newly_reviewed_training_problems": 18,
+  "total_reviewed_training_problems": 44,
+  "remaining_training_problem_reviews": 31,
+  "new_hack_domain_mismatches": 1,
+  "affected_human_witnesses": 3,
+  "affected_mutation_witnesses": 1,
+  "verified_single_case_replacements": 4,
+  "normal_exit_wrong_answer_repeats_per_replacement": 20,
+  "independent_reference_checks_per_replacement": 2,
+  "tests_passed": 22,
+  "training_ready": false,
+  "earlier_candidate_exports_superseded_for_training": true,
+  "note": "The v1 candidates remain immutable diagnostic artifacts and also contain multi-case 1236_A witnesses. General contest inputs allow t>1, but the explicitly stated hack domain requires t=1. Four verified repairs are staged in the audit report; new exports and tokenizer/source matching remain outstanding.",
+  "evidence_sha256": {
+    "reports/semantic-static-review-batch03-v1.json": "9396ed7161c8c4208edbc2e710704a5cfe4a0c14ebab907cef486136cda2074f",
+    "reports/stones-hack-domain-audit-v1.json": "faaa39489f4d9b2e45058dbb925068c6c196c20205d661b51e99924d0ad2566d",
+    "src/cexsearch/semantic_guards.py": "44fcdce38a9a4526ec5c64078668d29c7f82849d5655d4649156e47cf923d3ba",
+    "tests/test_stones_hack_domain.py": "7d9094b3cf35b28ed0fd888fafa170b3a5a54c218387b775c6de47e9fa3dcc9e"
+  }
+}

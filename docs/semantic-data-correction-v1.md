@@ -13,3 +13,7 @@ The proposed replacement `01-01-2013` is independently valid. The same candidate
 5. Resume the substantive RL study under a separately versioned schedule using corrected initialization and semantic reward guards. Do not execute the already prepared round-one updates under `online-rloo-development-v1` while its data hold is active. Existing checkpoints, samples and rewards remain archived.
 
 The two full-token source validation runs are already generated and preserved; complete their independent audits to retain an honest diagnostic record. This work does not authorize final-test execution or public release. Repeated seeds, broader baselines, a reproducible demo and the eventual two-paper independence decision remain in the research scope.
+
+## Follow-up: 1236A hack domain
+
+The third review batch distinguishes general contest inputs from the narrower stated hack domain. Four stored 1236A witnesses (three human, one mutation) have multiple cases. `reports/stones-hack-domain-audit-v1.json` preserves these as general-domain failures and supplies independently verified single-case replacements for all four programs. Future corrected counterexample protocols use t=1; the new supplement enforces this alongside the original validator. The original v1 repair overlay and candidate exports predate this finding and must not be used as final corrected training data. Merge these four repairs into a separately versioned, source-kind-aware correction overlay and repeat matching/token exposure checks after the remaining statement reviews.
