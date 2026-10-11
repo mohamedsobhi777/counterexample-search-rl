@@ -1,0 +1,23 @@
+{
+  "role": "corrected_online_round002_sampling_launched",
+  "round_index": 2,
+  "launch": {
+    "role": "corrected_next_sampling_worker_launched",
+    "round_index": 2,
+    "pid": 19565,
+    "log": "/content/semantic-online-round002-sampling.log"
+  },
+  "session": "icips-semantic-rl-recovery-v2",
+  "protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+  "parent_pair_verification_sha256": "aaf0e76445994d1bc46390fc7a2b00634e6ee9d736e27bd9b2e8e1411896522c",
+  "input_launch": {
+    "archive_sha256": "e1fb16613ccf0e0d9f78b3b154b68924a6b11f6ee77d3d0211313f0a7888fa4f",
+    "previous_rollout_manifest_sha256": "b57b53ae4c8f4c2d7153b700c4d4faa6e6ed943b52eb324a4e56b01aa5abcaad",
+    "previous_sampling_completion_sha256": "dd350bc2d8b51c8c133c53d17d405ad4d4501bb526dbfa155e9f41e33e960360",
+    "request_sha256": "7dc137036640c829b4d3ab3e5ee3118bef18f07db109ec0e9afe82a4ed1e3e14",
+    "role": "corrected_next_online_sampling_launch",
+    "round_index": 2,
+    "runner_sha256": "e71869eb285972fc2aaac3723ac7132a2432512483ed1583ac619b05cb7b5d17"
+  },
+  "note": "Third fresh scheduled training batch, from independently verified twice-updated RLOO checkpoint. Launch evidence only; completion, rewards and subsequent updates remain outstanding. No validation or final-test execution."
+}

@@ -1,0 +1,108 @@
+{
+  "max_shared_preupdate_logprob_difference": 0.5555849075317383,
+  "note": "Same frozen fresh reward stream, separate evolving weights and AdamW states. Later-round pre-update probabilities need not agree because parents differ. A no-signal RL branch need not forward any examples; the NLL branch still uses all eligible successes. Training progress only, not validation efficacy.",
+  "overlapping_preupdate_tokens": 739,
+  "rloo": {
+    "adapter_parameter_delta_l2": 0.004069507847509665,
+    "branch": "rloo",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "note": "One scheduled training-only round; no validation or efficacy claim. Successful-output control consumes the RL stream using its own optimizer and weights.",
+    "packages": {
+      "accelerate": "1.10.1",
+      "peft": "0.17.1",
+      "transformers": "4.57.1"
+    },
+    "parent_adapter_sha256": "b3737792e504cb7bdc560d938a2a02c2beb2b39cfd1ad94ca7193edbe2ba28fe",
+    "peak_allocated_bytes": 10388763648,
+    "protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+    "request_sha256": "b2b985f98a1dfa088ddd607a16cf08f820429e76e4857519688fe69c14dc3340",
+    "reward_manifest_sha256": "4f2d1e237b18ab822741b1ab66bb8a8d154c36aa07f11eec6b205dbe8b5b09ea",
+    "role": "online_policy_round_result",
+    "round_index": 1,
+    "sampling_adapter_sha256": "b3737792e504cb7bdc560d938a2a02c2beb2b39cfd1ad94ca7193edbe2ba28fe",
+    "selection": {
+      "eligible_completion_tokens": 8848,
+      "eligible_sequences": 128,
+      "group_categories": {
+        "all_one": 2,
+        "all_zero": 15,
+        "mixed": 15
+      },
+      "groups": 32,
+      "successful_completion_tokens": 739,
+      "successful_sequences": 32
+    },
+    "torch": "2.11.0+cu130",
+    "total_optimizer_steps": 2,
+    "update": {
+      "forward_completion_tokens": 8848,
+      "forward_input_tokens": 159456,
+      "forwarded_sequences": 128,
+      "gradient_completion_tokens": 1521,
+      "gradient_norm_before_clipping": 5.926883697509766,
+      "gradient_sequences": 60,
+      "optimizer_steps": 1,
+      "pre_update_surrogate_loss": -0.6487950878799893,
+      "sequence_denominator": 128,
+      "status": "updated"
+    },
+    "update_seconds": 43.25089505100004
+  },
+  "role": "verified_corrected_online_update_pair",
+  "round_index": 1,
+  "shared_positive_completion_tokens": 739,
+  "shared_positive_sequences": 32,
+  "success_nll": {
+    "adapter_parameter_delta_l2": 0.004070929730321283,
+    "branch": "success_nll",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "note": "One scheduled training-only round; no validation or efficacy claim. Successful-output control consumes the RL stream using its own optimizer and weights.",
+    "packages": {
+      "accelerate": "1.10.1",
+      "peft": "0.17.1",
+      "transformers": "4.57.1"
+    },
+    "parent_adapter_sha256": "899597bdf96f0d624aba4cc93c4826a6370ba3f48a23626358c5646f2005d3a7",
+    "peak_allocated_bytes": 9372976128,
+    "protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+    "request_sha256": "c731b155482d546c1e6dc8faff067cc1a7618ecaac6b3ce943da1d56af8c6533",
+    "reward_manifest_sha256": "4f2d1e237b18ab822741b1ab66bb8a8d154c36aa07f11eec6b205dbe8b5b09ea",
+    "role": "online_policy_round_result",
+    "round_index": 1,
+    "sampling_adapter_sha256": "b3737792e504cb7bdc560d938a2a02c2beb2b39cfd1ad94ca7193edbe2ba28fe",
+    "selection": {
+      "eligible_completion_tokens": 8848,
+      "eligible_sequences": 128,
+      "group_categories": {
+        "all_one": 2,
+        "all_zero": 15,
+        "mixed": 15
+      },
+      "groups": 32,
+      "successful_completion_tokens": 739,
+      "successful_sequences": 32
+    },
+    "torch": "2.11.0+cu130",
+    "total_optimizer_steps": 2,
+    "update": {
+      "forward_completion_tokens": 739,
+      "forward_input_tokens": 32605,
+      "forwarded_sequences": 32,
+      "gradient_completion_tokens": 739,
+      "gradient_norm_before_clipping": 25.731632232666016,
+      "gradient_sequences": 32,
+      "optimizer_steps": 1,
+      "pre_update_surrogate_loss": 7.608475171029568,
+      "sequence_denominator": 32,
+      "status": "updated"
+    },
+    "update_seconds": 17.42841968799985
+  },
+  "summarizer_sha256": "c6e78328ca2df62a199d231bf5592441eec00113bf631dd2d9a304490d081996",
+  "verification_sha256": {
+    "reports/semantic-online-round001-rloo-optimizer-verified-v2.json": "118c0750bb0727462c13b05ba40e45cc097d8fec606009c128f7d927c169da87",
+    "reports/semantic-online-round001-rloo-verified-v2.json": "e59cc0871337b743f7dbd8aeff25285e057c859ae97e88b72b25d5e4581a4720",
+    "reports/semantic-online-round001-success_nll-optimizer-verified-v2.json": "050fc7a26ce706226c6e63594cbcc29673900fa95d449ad490906fa7d1e946ba",
+    "reports/semantic-online-round001-success_nll-verified-v2.json": "731003d1574b089e2919d4ff047df555f389bb6570019d10f69f80866035c9d8"
+  }
+}
