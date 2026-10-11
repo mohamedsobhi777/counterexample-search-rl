@@ -1,8 +1,8 @@
 # Learning Efficient Counterexample Search with Execution Feedback
 
-**Status:** verified data construction, supervised fine-tuning, and initial development comparisons completed. A first one-step RLOO training check is verified. Execution-feedback controls are underway; RL efficacy, extended training, and final-test evaluation remain unfinished. See [current status](docs/status.md).
+**Status:** corrected supervised fine-tuning and its independently audited development baseline are complete (14/112 first-attempt discoveries). A fresh 32-round RL protocol and matched-success control are frozen; full-model optimizer-resume checks pass, and the first 128-action batch is sampled and judged (38 training rewards). Corrected RL efficacy and final-test evaluation remain unfinished. See [current status](docs/status.md).
 
-**Data correction (2026-10-11):** a statement-level audit found one invalid human training witness on 260B that the supplied validator and agreeing references accepted. It appears in the trained human conditions. Preserve existing results as development diagnostics; further online updates are held while semantic checks, corrected data and replication are prepared. Independently audited validation discoveries are not silently removed or relabeled.
+**Data correction (2026-10-11):** focused review of all 75 training problems led to four human-witness repairs and one mutation-witness repair on 260B and 1236A, preserving program identities. All 663 corrected candidate inputs pass the supplied validators plus applicable semantic supplements. New runs use separately versioned corrected exports; earlier runs remain development diagnostics. Further updates under the historical online protocol remain held.
 
 ## Research question
 
