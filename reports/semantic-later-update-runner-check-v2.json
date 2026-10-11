@@ -1,0 +1,12 @@
+{
+  "existing_artifacts_unchanged": true,
+  "files_sha256": {
+    "scripts/colab/launch_semantic_later_updates_v2.py": "43b3c89acf401518714006849c663cf479bdcadc4ec701035a5b3b7c90c6a33e",
+    "scripts/package_semantic_later_updates.py": "87cc44adf34ddd6a9411bdf6d614377845fab3a2466a7afba2c9b997b2d137e6",
+    "tests/test_semantic_later_update_archiving.py": "8e82e0a4be1f13c262c0fd014812d59d9561b8eb707536e1d96dd792d7aabed4"
+  },
+  "initial_bundle_rejected_by_later_packager": true,
+  "note": "CPU process/archive checks and actual initial-bundle rejection only; later-round GPU resume execution awaits a complete fresh reward batch. Numerical trainer and optimizer helpers unchanged.",
+  "role": "corrected_later_update_runner_check",
+  "subprocess_tests_passed": 5
+}
