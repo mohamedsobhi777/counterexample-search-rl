@@ -1,0 +1,225 @@
+{
+  "role": "statement_validator_static_review",
+  "problems_reviewed": 31,
+  "tasks": [
+    {
+      "id": "1446_D2",
+      "problem_sha256": "c4ef63f4bd8fd23d6d9f6acefed22c6cce9fb6f5be081957ed73856a12e6d6d1",
+      "validator_sha256": "26379ae550099230f8c3a26d2f071cf183402a06bb3b7e4f9bd8beacedbad083",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n<=200000 and each value1..n, matching D2 bounds; a tied mode is the searched objective, not an input promise."
+    },
+    {
+      "id": "1455_F",
+      "problem_sha256": "784e1c82f6c7713a4c42785f2ad69e0333874a02804d13c338db5d091df4c499",
+      "validator_sha256": "df32deb9aa4688208ba97dab8776a4d3e063543e058bce2b8fa5d51aa90eefe8",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks t<=1000,n<=500,k2..26 and exact string length/alphabet; no aggregate length constraint stated."
+    },
+    {
+      "id": "1466_C",
+      "problem_sha256": "97047bb2cf9b699dd33f559d235c91231e7cc55eacded5e6c538fb4c5fd90d4c",
+      "validator_sha256": "2f869f1281585c165b9664be025bbaa2b59ba438d43f8eed378baa3b9733942e",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks nonempty lowercase lines and aggregate length<=100000 with64-bit accumulation."
+    },
+    {
+      "id": "1497_D",
+      "problem_sha256": "59914d06a89ae634a09cfe84e87103e811dee768f732b9378a7455ee87c98f74",
+      "validator_sha256": "e5c5b1b1690429756a591712125fc277c875443cb171748412931a497f12caf7",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks per-case tags1..n,scores1..1e9 and aggregate n<=5000."
+    },
+    {
+      "id": "1512_G",
+      "problem_sha256": "5bc88bb7cf0c3602e320522ff7ddf30cbe72a0ff79705a3dc1d0df0737fad201",
+      "validator_sha256": "a9cf08bab5033caa87f5d9776d04fb06e3c86e19580b6417f75fe20306adc6db",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks t1..10000 and c1..1e7; existence of an inverse divisor sum is not promised."
+    },
+    {
+      "id": "1513_C",
+      "problem_sha256": "b445b8309dd1c59404a2743452f3bc7b901e83b57f0bf50be672c9137771beff",
+      "validator_sha256": "c8c5a14755d74b5fc2a4133fdc13d5422fb0e773f441cffd1fc10b0ff35b4a26",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks t<=200000,n1..1e9,m1..200000; zero operations are outside stated domain."
+    },
+    {
+      "id": "1540_C1",
+      "problem_sha256": "d5a3f4a04eef10e8b1b4e997c24860e76c3353e70f5f4d5774f6e1d7efdfe3f6",
+      "validator_sha256": "e8b2703eff767c6597536eca9bf64216f86969febfe77f9428beaca11671b122",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks C1 q=1, n2..100, both array lengths and0..100 entries, query in[-100000,100000]."
+    },
+    {
+      "id": "168_A",
+      "problem_sha256": "1a5b52d322983bc0f8d540aa130c7591d5548d139b40bc59d6ff7970e8c16b0e",
+      "validator_sha256": "22e26d1aa7f456c95c3a3053ce674c6cc433baf1250afdc9da757462311fcb49",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks x<=n and n,x,y1..10000; correctly permits y>100 as explicitly allowed."
+    },
+    {
+      "id": "195_A",
+      "problem_sha256": "9b8d4488b2fbc859bea0d0045b293ea123a8429dc024cb7fda8abae4c098c3c4",
+      "validator_sha256": "24ba2d3b8afc8fd1494e40283dc392fd8b16daf7593247fa744067c88056f06f",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks scalar bounds1..1000 and a>b."
+    },
+    {
+      "id": "235_A",
+      "problem_sha256": "530e68c5baaf8882b8fe702961242996a81628cef8b1414ad6a3dd0b1a279613",
+      "validator_sha256": "675283eaa122d7652144be0ca3f1ba3ae086be5eda84e4f703624c88ec6f650f",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks only input scalar n1..1e6; chosen LCM operands are output-search variables."
+    },
+    {
+      "id": "283_D",
+      "problem_sha256": "2ab1e0a561e989f6de18f7094474cecb571634088b82feca0895b862adddc92c",
+      "validator_sha256": "83e68a688dcb89532ee719220287ab7306a62ff92bb71f3d9d95a0b9b2c9bbe5",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n2..5000 and64-bit values1..1e15; coolness is an objective, not an initial constraint."
+    },
+    {
+      "id": "385_A",
+      "problem_sha256": "a0105695021ccc2b137102634e53b4f48927dd7e538bf54dd59af7020b84a4ff",
+      "validator_sha256": "a5ea136cbd1881e5f80b90f35f8d178f27fc690d2cf09c2763fcc9b11968de97",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n2..100,c0..100 and n prices0..100; no profitable trade required."
+    },
+    {
+      "id": "425_A",
+      "problem_sha256": "1e1040d1941457e6eb39c9b95144c88ca8f71004c414364806dbdcaac0c2005c",
+      "validator_sha256": "97d520b86ff653f22f84d8279e08a5ba1940fa05b7d350b22d1fa917cffeff03",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n1..200,k1..10 and n entries[-1000,1000]. Restored image defines objective, not extra input bounds."
+    },
+    {
+      "id": "449_D",
+      "problem_sha256": "84e591115751630a8a0c8a313a2f2163a6076237ae1a4e6a2dda8100374b507b",
+      "validator_sha256": "8b73d66559f837efcd7fb53fc56ac9d6172121146b23bda214d4dffb080bded2",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n1..1e6 and n values0..1e6."
+    },
+    {
+      "id": "500_C",
+      "problem_sha256": "2f944d473f95a030f8421b3dacff0aaa6f605ad6b30035720749e9c54ecace7f",
+      "validator_sha256": "5ba792db95f29a3a163d603404e0f8e07c212cc183719d1d342933b51ccbcf37",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n2..500,m1..1000,positive weights<=100 and read indices1..n; repeated reads correctly allowed."
+    },
+    {
+      "id": "526_A",
+      "problem_sha256": "75a8303a26259e933cccddaa59b6f3e9e422f86f17dc58d2e14366f8d36b5176",
+      "validator_sha256": "1c4639eaeaaf4c8c704d55f3f85093f1088f43b5a49967092b05347b11b90c42",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n1..100 and exactly n characters from star/dot alphabet; good-level property is not promised."
+    },
+    {
+      "id": "545_C",
+      "problem_sha256": "7255fcc8a9333d3bfc223ad2bad0e6900903367c485ed6b60d698f74ccd165ec",
+      "validator_sha256": "8c3e5f7d506938e8fa5831e372cd951a579c43b013b19dae4fa253c3d56f67e5",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n<=100000,positive bounded coordinates/heights,strictly increasing distinct coordinates."
+    },
+    {
+      "id": "571_B",
+      "problem_sha256": "ad288a0a6012c9fe223384bd478950ab869757eee1bdc18b4f3ae70c8bc0d840",
+      "validator_sha256": "16aa9719471740b532694e515d5b77cff464914a4fbbd810f15b7f3ee15dd0b3",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n2..300000,k1..min(5000,n-1) and signed array bounds1e9. Restored formula defines objective."
+    },
+    {
+      "id": "571_E",
+      "problem_sha256": "cbec4e50e81b9f1a3fed8b8cabb15611aae70788766bf2a4578031fb87051367",
+      "validator_sha256": "e2574099ab63e16334cb70e579da96e09e6dad8f3ea6d7ae386ca4b0642fcd6d",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n1..100,a,b1..1e9; common ratio1 allowed, intersection not promised."
+    },
+    {
+      "id": "592_E",
+      "problem_sha256": "28c43d0023b485455a50ac2626b8835245fc1a24d44fd885ae1ce4910d5754b7",
+      "validator_sha256": "7a984b0aacc352dd578a359cbc62ffc4e8ff2a7e5e3cfb50cad255f603b09711",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n3..345678,positive bounded coordinates/offsets,each point differs from offset and all coordinate pairs distinct; differences computed in64-bit."
+    },
+    {
+      "id": "670_B",
+      "problem_sha256": "10b4b25050e49fb2a6dd81394a0d0783bf4e55081bcdd5bf8a104d99062ad686",
+      "validator_sha256": "43ee05c14c74f5f5367380d3db55e1239ef028fae303606aa79706664e4d9ddc",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks unique IDs1..1e9 and k<=min(2e9,n(n+1)/2), calculating product in64-bit."
+    },
+    {
+      "id": "687_D",
+      "problem_sha256": "a52788ec10bd0d3d41ae5e866fdc0db05ad8a7907928146b229b501dcd0218b9",
+      "validator_sha256": "36d2aecffe0ca9423f4188e41c8db6d161b309135502c7a8b04dcdef3af43966",
+      "selected_guarantee_review": "enforced",
+      "note": "Restored image requires1<=m<=n(n-1)/2. Validator enforces simple undirected edges and query intervals; n>=2 follows m>=1 and simplicity, and extra500000 cap is redundant at n<=1000."
+    },
+    {
+      "id": "730_G",
+      "problem_sha256": "8768b8c70ed2331ac7392748464d3f2eb6f0159792192cea6808afe57303ba5c",
+      "validator_sha256": "d646a6c68ddd1488e33e50ba8df55aaa3d5bd61498d5fe5501abd9de686ee1c2",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n1..200,start1..1e9,duration1..5e6; starts need not be ordered or disjoint."
+    },
+    {
+      "id": "730_J",
+      "problem_sha256": "a9d9b3fbd74d01dacb8bca940b00d7cbc1fe876772e1d7ee9f6d30cefeb781b3",
+      "validator_sha256": "f37a2efe43b4a8f985528c52d661194f6673b05de37dc4d42d3faf9f13fa0f8b",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n<=100,both positive arrays<=100 and elementwise a_i<=b_i."
+    },
+    {
+      "id": "737_A",
+      "problem_sha256": "08c4e5ffb6b2646da2e8b2516a78ac46f896e6f564dc1f4a8edd9dd5d01d189b",
+      "validator_sha256": "f83bd2f577070434f44e9e3bbbbfeb0baca152b74d0ce9d01402f000f3d24aed",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks numeric ranges and distinct gas positions1..s-1; this implies k<=s-1 without separate header check. No feasible car guaranteed."
+    },
+    {
+      "id": "760_F",
+      "problem_sha256": "3dd9fc2b6eeccd1fae328c15260c6363e20d91013e99971432b0031782c73c17",
+      "validator_sha256": "7195ad2973053c1d528ae823dff5d86d8d5f3b768178946d0edb622cdc0eacdb",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n1..5000,exact n lowercase characters; repeated types allowed."
+    },
+    {
+      "id": "79_D",
+      "problem_sha256": "f519c6320b2e86b54b63ed382ce451e82efe5a9e6cda5ef1639742c5379b0b43",
+      "validator_sha256": "bcaae47a3e34c8af1da35d2984efe41085906c78ef4123e905bb4a6373789a95",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n1..10000,k1..10,l1..100,strictly increasing distinct targets1..n and lengths1..n; lengths may repeat."
+    },
+    {
+      "id": "875_D",
+      "problem_sha256": "69536d643dbba082e51990abf3235ade7bcdef50571ba2e1dece4794de58b043",
+      "validator_sha256": "474d6b151c0528649c8a0f2fae15214c45fe81c55198300218ab1b242a77ffbe",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n1..200000 and entries0..1e9; need not have a valid pair."
+    },
+    {
+      "id": "920_E",
+      "problem_sha256": "0572c6051e2dd84beac7864c4e3cd3f183b82737fb4df18c78228876cecc039a",
+      "validator_sha256": "23b31aaab5831ba2b0445964856d1c98d8b94540ff80f36188bc3787478a51ed",
+      "selected_guarantee_review": "enforced",
+      "note": "Restored image m<=min(n(n-1)/2,200000) matches validator; normalizes undirected pairs, rejects loops and duplicate/reversed pairs; no connectivity promise."
+    },
+    {
+      "id": "962_F",
+      "problem_sha256": "dcbc81493cf3a318b9bebe33bc8d2269c5b6baa4ec23b048d1499ac4de21b1c2",
+      "validator_sha256": "c27eecaff795fb1593195cb6eca36d0236cda4c4668b3dcaffa5b7c62203ed4c",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n<=100000,m<=min(n(n-1)/2,100000),no loops or repeated undirected pairs; disconnected and empty graphs allowed."
+    },
+    {
+      "id": "990_B",
+      "problem_sha256": "fa012bb9a8e106e42fc125fefb0c44b61181d7ef0ceb386489f279be0e00cd89",
+      "validator_sha256": "10358dba848d7c5579af3a6ab2bb2e96d94179482b8d692de5b3430dae52069c",
+      "selected_guarantee_review": "enforced",
+      "note": "Checks n<=200000,K1..1e6,array1..1e6; sizes need not be distinct or sorted."
+    }
+  ],
+  "statement_repairs_sha256": "855b447a3593ae4aa278beec98d2ab72dd605c36d072e148f7552857790f881e",
+  "scope": "Focused source review of narrative, Input and supplied validator. Uses previously verified statement-image repairs. Not an exhaustive validator or resource correctness proof; no final-test execution."
+}

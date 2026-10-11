@@ -1,0 +1,12 @@
+{
+  "role": "corrected_matching_identity_verification",
+  "old_matching_sha256": "0010c874b64e367cb4ff92b5c7d5cdd6622b3f696881186a7b40a38f06f1214b",
+  "new_matching_sha256": "38eb1ee33e5a67ec5ae90f22774e150c9ea0b4c309db0d03a6bca1d61c6272a9",
+  "same_program_selection": true,
+  "programs": 442,
+  "problems": 59,
+  "examples_per_source": 221,
+  "token_audit_v2_superseded": true,
+  "token_rows_unchanged_in_v3": true,
+  "note": "v2 token reports incorrectly defaulted descriptive prompt metadata because candidate manifests inherit it by parent hash. v3 verifies the parent manifest and records public_pass plus statement-repair hash; all per-row token counts and eligibility are unchanged. First matching attempt stopped at report-writing Path type error; preserved incomplete directory, reran fixed script into fresh canonical directory. No training occurred."
+}

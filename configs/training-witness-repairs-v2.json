@@ -1,0 +1,63 @@
+{
+  "role": "verified_training_witness_repair_overlay",
+  "status": "staged_for_corrected_exports_not_applied_to_historical_data",
+  "repairs": [
+    {
+      "id": "260_B",
+      "source_sha256": "1ac3b0d78e82b53917812ef99fe5ed148bb207aecbff3968063a168f06331b48",
+      "original_input_sha256": "b0e8f69ec63b166fbf5256028f30c1274176b786d6f36d8e5914d24c67e78bcf",
+      "replacement_input": "01-01-2013\n",
+      "replacement_expected_tokens": [
+        "01-01-2013"
+      ],
+      "repair_audit_sha256": "8f457dfc628ab99297490f0ff53b10b5c8543c49e68a50097f42830d1817aff1",
+      "source_kind": "human"
+    },
+    {
+      "id": "1236_A",
+      "source_kind": "human",
+      "source_sha256": "8b4312c5b3ee622fedb0aa9a1d9b9e4c7dc087e90d0eaa45972bcbc29bfda474",
+      "original_input_sha256": "2e6b343df073f06af251f0c873416b74ff3ff65907ca7b45d389bbb6678d338e",
+      "replacement_input": "1\n0 50 100\n",
+      "replacement_expected_tokens": [
+        "150"
+      ],
+      "repair_audit_sha256": "faaa39489f4d9b2e45058dbb925068c6c196c20205d661b51e99924d0ad2566d"
+    },
+    {
+      "id": "1236_A",
+      "source_kind": "human",
+      "source_sha256": "ef80b3b3c3154814f68e2a4d783569ac4970b3cdc5dafd3f2117866322f34576",
+      "original_input_sha256": "d9d96ce6f3fea454e8f3df742b34b235c847e3d10c34abc10e7ed1bafc9d1569",
+      "replacement_input": "1\n51 55 52\n",
+      "replacement_expected_tokens": [
+        "120"
+      ],
+      "repair_audit_sha256": "faaa39489f4d9b2e45058dbb925068c6c196c20205d661b51e99924d0ad2566d"
+    },
+    {
+      "id": "1236_A",
+      "source_kind": "human",
+      "source_sha256": "2e31c517c94e1efc1b47f04c571174b09ebe0444425fb0f3d4f1366132e94ad5",
+      "original_input_sha256": "2e6b343df073f06af251f0c873416b74ff3ff65907ca7b45d389bbb6678d338e",
+      "replacement_input": "1\n100 30 100\n",
+      "replacement_expected_tokens": [
+        "90"
+      ],
+      "repair_audit_sha256": "faaa39489f4d9b2e45058dbb925068c6c196c20205d661b51e99924d0ad2566d"
+    },
+    {
+      "id": "1236_A",
+      "source_kind": "synthetic_mutation",
+      "source_sha256": "dfd54f02fbff90c4ca0fe7ddc33fd185c9b3744b4ef9ee837401493d0f1faf8e",
+      "original_input_sha256": "2e6b343df073f06af251f0c873416b74ff3ff65907ca7b45d389bbb6678d338e",
+      "replacement_input": "1\n100 100 100\n",
+      "replacement_expected_tokens": [
+        "225"
+      ],
+      "repair_audit_sha256": "faaa39489f4d9b2e45058dbb925068c6c196c20205d661b51e99924d0ad2566d"
+    }
+  ],
+  "scope": "Four human and one mutation witness repairs for unchanged source programs. All75 training tasks have focused statement/validator reviews. New validator replay, matching/token budgets and corrected training protocols remain required; training_ready remains false.",
+  "parent_overlay_sha256": "6175682d3ecae5836851cf460a906167bf74ebcdccac1ffdcc983cc7faf45f77"
+}

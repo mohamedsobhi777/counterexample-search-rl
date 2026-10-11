@@ -1,0 +1,25 @@
+{
+  "role": "corrected_export_negative_checks",
+  "cases": [
+    {
+      "case": "missing_required_repairs",
+      "returncode": 1,
+      "output_created": false,
+      "error": "ValueError: Not all expected source-kind repairs were applied"
+    },
+    {
+      "case": "duplicate_source",
+      "returncode": 1,
+      "output_created": false,
+      "error": "ValueError: Duplicate or held-out parent row"
+    },
+    {
+      "case": "witness_hash_mismatch",
+      "returncode": 1,
+      "output_created": false,
+      "error": "ValueError: Original witness hash changed"
+    }
+  ],
+  "script_sha256": "9a318b7268412711c523c0cc4f3cda8bf1e762a52ed2f5bd196944e441ecd411",
+  "note": "Fixtures reseal parent dataset digest, so rejection exercises semantic identity/repair gates rather than only hash mismatches."
+}

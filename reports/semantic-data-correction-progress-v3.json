@@ -1,0 +1,29 @@
+{
+  "role": "semantic_data_correction_progress",
+  "focused_reviews_completed": 75,
+  "remaining_reviews": 0,
+  "validator_replay_rows": 663,
+  "validator_replay_problems": 75,
+  "validator_replay_failures": 0,
+  "human_repairs": 4,
+  "mutation_repairs": 1,
+  "human_token_eligible": 438,
+  "mutation_token_eligible": 223,
+  "matched_examples_per_source": 221,
+  "matched_problems": 59,
+  "matching_identities_unchanged": true,
+  "negative_export_checks": 3,
+  "training_ready": false,
+  "evidence_sha256": {
+    "reports/training-semantic-review-coverage-v1.json": "fe06ac07d97be774ce6e1b635efe9e5cf652f89b7a58c8e21c50a3c52c9ef7d7",
+    "reports/semantic-static-review-batch04-v1.json": "b6a4e83ce01e60013110e5b0a1a68ad6d3cbdbb6473773f2adf764e2f0fdbe73",
+    "reports/semantic-candidate-validator-replay-v2.json": "38370798ee1930ea26f8080c3da7ec633c924c16547f5cdbacd86f71362e74bf",
+    "reports/semantic-candidate-human-token-audit-v3.json": "2aca1bab51889e362bbb4c905d0bf9ec0fa307651a10eccb2e767d77298e99dd",
+    "reports/semantic-candidate-mutation-token-audit-v3.json": "dc93bbab08ef20e4af05b4b0598760aedbcf7b703501bbbcf064a29fbeb927cd",
+    "reports/semantic-candidate-matching-v2.json": "38eb1ee33e5a67ec5ae90f22774e150c9ea0b4c309db0d03a6bca1d61c6272a9",
+    "reports/semantic-candidate-matching-verified-v2.json": "71c532eb692b8f17777bf93c5b9fdf84a2b73118dd32773f98c7e1c439f747d1",
+    "reports/semantic-candidate-negative-checks-v2.json": "2c7200556a692710720f8d5095bda5fb57c40af453b677978c157f42f036cba2",
+    "configs/training-witness-repairs-v2.json": "e2d0e5407251bc5d0879a2ebbedb0c6cc39d7f8b9edd2cdfda71b24091ffb61c"
+  },
+  "note": "Corrected candidate data pass full supplied-validator replay plus targeted supplements. New versioned training/reward protocols and fresh training remain required. Review is not formal validator certification; final test untouched."
+}
