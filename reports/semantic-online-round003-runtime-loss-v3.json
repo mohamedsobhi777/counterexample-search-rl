@@ -1,0 +1,21 @@
+{
+  "role": "corrected_online_round003_confirmed_runtime_loss",
+  "round_index": 3,
+  "lost_session": "icips-semantic-rl-recovery-v3",
+  "lost_endpoint": "gpu-a100-s-kkb-euw4a1-1cyd9yplwf4uy",
+  "server_assignment_absent": true,
+  "worker_launch_confirmed": true,
+  "worker_pid": 11756,
+  "completed_checkpoint_retained": false,
+  "lost_update_compute": "unknown; no completed fourth-update archive or worker execution report was collected",
+  "preserved": "Complete round003 samples, rewards, prepared paired inputs, and exact verified round002 parent adapters/optimizer states are local and archived on W&B.",
+  "cause": "Unknown. Absence is confirmed from server assignments, not inferred from a polling timeout.",
+  "recovery_plan": "Do not allocate another runtime during the ongoing source validation. Once the healthy source-study A100 completes its current sequential validation jobs, restore the exact round002 parents and replay only the unchanged pending round003 update inputs. Do not resample or reset moments.",
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-003/paired-update-launch.json": "fb0ba8a5153350100d71f2876070dc79ed10f739663ee94e066fb6fec5d3f732",
+    "outputs/online-rloo-semantic-v2/round-003/paired-update-input.tar.gz": "36054ea16ccb9d4368dec7d237f214fd2b4ec1c716bc92731bb13ec04fb1d5e1",
+    "reports/semantic-online-round003-updates-started-v2.json": "9e828bbeb124c01513c7527b02c7b03559ba4be5ae18abe9fdbc6acbdfe095cd",
+    "reports/semantic-online-round003-samples-to-updates-v2.json": "5c67b13ab687c0e4fc6f627f7d062872fc021904ea62b0e5d4b721121ed1cb7d",
+    "outputs/colab-sessions-round003-update-check.txt": "acdcc99adba5bbe773f5ad15fc659e349e7690de80f7df98f19809d9cb207d1a"
+  }
+}

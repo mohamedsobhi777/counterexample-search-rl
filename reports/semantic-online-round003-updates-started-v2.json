@@ -1,0 +1,17 @@
+{
+  "role": "corrected_online_round003_updates_started",
+  "round_index": 3,
+  "session": "icips-semantic-rl-recovery-v3",
+  "launch": {
+    "role": "corrected_later_update_worker_launched",
+    "round_index": 3,
+    "pid": 11756,
+    "log": "/content/icips-semantic-round003-updates/worker.log"
+  },
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-003/paired-update-launch.json": "fb0ba8a5153350100d71f2876070dc79ed10f739663ee94e066fb6fec5d3f732",
+    "outputs/online-rloo-semantic-v2/round-003/paired-update-input.tar.gz": "36054ea16ccb9d4368dec7d237f214fd2b4ec1c716bc92731bb13ec04fb1d5e1",
+    "reports/semantic-online-round003-samples-to-updates-v2.json": "5c67b13ab687c0e4fc6f627f7d062872fc021904ea62b0e5d4b721121ed1cb7d"
+  },
+  "note": "Fourth update pair launched with unchanged verified parent adapters and persistent optimizer states. Training batch has fifty wrong-answer rewards among 128 eligible actions. Completed checkpoints require independent verification; no validation efficacy claim."
+}

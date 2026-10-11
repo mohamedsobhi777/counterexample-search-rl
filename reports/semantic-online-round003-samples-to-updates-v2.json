@@ -1,0 +1,119 @@
+{
+  "note": "Exact frozen samples and preserved prefixes checked. Unchanged semantic execution judge and branch preparers completed. Training rewards are not independently audited validation findings. Updates are prepared, not executed.",
+  "paired_update_launch": {
+    "archive_sha256": "36054ea16ccb9d4368dec7d237f214fd2b4ec1c716bc92731bb13ec04fb1d5e1",
+    "files_sha256": {
+      "rloo/construction-manifest.json": "b0c8d74f140f710b524942050d342cc5c91878e815b9b390a24753d707befdca",
+      "rloo/groups.json": "68f96c422ea72575dc4501aa91f21c8f01c041a5911f925d5725eb13a1f92b0d",
+      "rloo/numerical-check.json": "46493011da45bfbda554166f6603a6e687ae7e87cacaf2638cc88733c1d3ffa9",
+      "rloo/optimizer_resume.py": "f232682e66d8f73f159d5c7d82fb122be174109db2cc28bd2fb76ed7cb20107b",
+      "rloo/parent-receipt.json": "84a2ddcb0e0c6cd6b54dd08cbdaa648e2a35bb18dca3e6ba1f25c976e8d5f6af",
+      "rloo/policy_gradient.py": "ed99edf32447cdc679834c6d06fe3219fcd69a38e0315bef54307e737badd364",
+      "rloo/protocol.json": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+      "rloo/qwen-resume-check.json": "0e294af63db51d75fc6c6a2164dd8dfb8149ed4656376d59f369b7aea7a0c3ac",
+      "rloo/request.json": "6a7142a8975a4a843c2ea9f6523769cfe64f594dedbb04b5727b3342aed37011",
+      "rloo/requests.json": "f7f3703cd14f092a6531b844368145c9edd8e71a1088c54622c13affca4b3ec7",
+      "rloo/reward-complete.json": "da673c4571af318df8c82ec9d08af32f64dfc87d8f94a8e51d460dc3577be8a5",
+      "rloo/reward-manifest.json": "5186d0ac1b48eae655fb539673fab54ed4fb59402c759ef69f2ba4661e0dc62f",
+      "rloo/rewards.jsonl": "eb0ee5020c2e24089b0eba420079b1fb9f8f6f2d24fe6da3461360282b93c4fe",
+      "rloo/rollout-manifest.json": "1bf1a0c11914c0a4c64c876ca3ef6c354d30d821b1af9b040751a97541296d43",
+      "rloo/schedule-manifest.json": "fa13754b75b56cf922f199827ca0c28b08fc9f81d08c9bfa8e4003d210855429",
+      "rloo/semantic-protocol.json": "52c0163b46baa936cca59f8d3ab40d1c4eb3357205e054e892f99ac8d868db91",
+      "rloo/semantic_online.py": "d8ce8bd5790a542490f0e9a73e3f742bf0b4a1e38efe9ba4dbddf522da227d47",
+      "rloo/sequence_update.py": "794e2b630f82a7fea96257e57e4d5d9bac1af1bad4b78f09ef47cc59453f3234",
+      "rloo/source-export-manifest.json": "eebf640fdc8699e39a51e1ec9f74099b2d3007d8cbf96f9b4d6c82774f732fb3",
+      "rloo/success_control.py": "a2bcf9fb8f740326c05f29d06af67b37e1289c910896b8609fd7ea7342a682a2",
+      "rloo/trainer.py": "757873adb5f7996eef22f60981b6aca68e36031d24258fb5aef677c521048ba1",
+      "rloo/update_selection.py": "9c6b91d1cdcdfc5556eee4eb0c394e0c536ee2e1d7fcb4ec01861023cfa52cf7",
+      "success_nll/construction-manifest.json": "b0c8d74f140f710b524942050d342cc5c91878e815b9b390a24753d707befdca",
+      "success_nll/groups.json": "68f96c422ea72575dc4501aa91f21c8f01c041a5911f925d5725eb13a1f92b0d",
+      "success_nll/numerical-check.json": "46493011da45bfbda554166f6603a6e687ae7e87cacaf2638cc88733c1d3ffa9",
+      "success_nll/optimizer_resume.py": "f232682e66d8f73f159d5c7d82fb122be174109db2cc28bd2fb76ed7cb20107b",
+      "success_nll/parent-receipt.json": "7613b54c93b06bb6802e67a6a6e606737f3ad18414df3497c3f23ed5d0b33544",
+      "success_nll/policy_gradient.py": "ed99edf32447cdc679834c6d06fe3219fcd69a38e0315bef54307e737badd364",
+      "success_nll/protocol.json": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+      "success_nll/qwen-resume-check.json": "0e294af63db51d75fc6c6a2164dd8dfb8149ed4656376d59f369b7aea7a0c3ac",
+      "success_nll/request.json": "a6499ac0c1920d8833d911854e836fa9661e14e17b21e8d01d93b3602191a8a2",
+      "success_nll/requests.json": "f7f3703cd14f092a6531b844368145c9edd8e71a1088c54622c13affca4b3ec7",
+      "success_nll/reward-complete.json": "da673c4571af318df8c82ec9d08af32f64dfc87d8f94a8e51d460dc3577be8a5",
+      "success_nll/reward-manifest.json": "5186d0ac1b48eae655fb539673fab54ed4fb59402c759ef69f2ba4661e0dc62f",
+      "success_nll/rewards.jsonl": "eb0ee5020c2e24089b0eba420079b1fb9f8f6f2d24fe6da3461360282b93c4fe",
+      "success_nll/rollout-manifest.json": "1bf1a0c11914c0a4c64c876ca3ef6c354d30d821b1af9b040751a97541296d43",
+      "success_nll/schedule-manifest.json": "fa13754b75b56cf922f199827ca0c28b08fc9f81d08c9bfa8e4003d210855429",
+      "success_nll/semantic-protocol.json": "52c0163b46baa936cca59f8d3ab40d1c4eb3357205e054e892f99ac8d868db91",
+      "success_nll/semantic_online.py": "d8ce8bd5790a542490f0e9a73e3f742bf0b4a1e38efe9ba4dbddf522da227d47",
+      "success_nll/sequence_update.py": "794e2b630f82a7fea96257e57e4d5d9bac1af1bad4b78f09ef47cc59453f3234",
+      "success_nll/source-export-manifest.json": "eebf640fdc8699e39a51e1ec9f74099b2d3007d8cbf96f9b4d6c82774f732fb3",
+      "success_nll/success_control.py": "a2bcf9fb8f740326c05f29d06af67b37e1289c910896b8609fd7ea7342a682a2",
+      "success_nll/trainer.py": "757873adb5f7996eef22f60981b6aca68e36031d24258fb5aef677c521048ba1",
+      "success_nll/update_selection.py": "9c6b91d1cdcdfc5556eee4eb0c394e0c536ee2e1d7fcb4ec01861023cfa52cf7",
+      "wrapper.py": "0ba5ca563213a416b270f9a6224f4937aa589378e082a53192a97bd71a6bae6c"
+    },
+    "launcher_sha256": "43b3c89acf401518714006849c663cf479bdcadc4ec701035a5b3b7c90c6a33e",
+    "packager_sha256": "87cc44adf34ddd6a9411bdf6d614377845fab3a2466a7afba2c9b997b2d137e6",
+    "protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+    "request_sha256": {
+      "rloo": "6a7142a8975a4a843c2ea9f6523769cfe64f594dedbb04b5727b3342aed37011",
+      "success_nll": "a6499ac0c1920d8833d911854e836fa9661e14e17b21e8d01d93b3602191a8a2"
+    },
+    "role": "corrected_later_update_pair_launch",
+    "round_index": 3,
+    "wrapper_sha256": "0ba5ca563213a416b270f9a6224f4937aa589378e082a53192a97bd71a6bae6c"
+  },
+  "parent_pair_verification_sha256": "05daeacc7e0bfeda67c5f69e8d5600a049eb8d9a00e96dba9de9dc5de4e47b96",
+  "preserved_prefixes": {
+    "sampling-prefix-automatic.jsonl": {
+      "rows": 128,
+      "sha256": "290bbc0f02ac5ea06adeef139744e2838481e6996e0ea57b29acf7ddfd32b9c9"
+    }
+  },
+  "reward_manifest_sha256": "5186d0ac1b48eae655fb539673fab54ed4fb59402c759ef69f2ba4661e0dc62f",
+  "reward_summary": {
+    "eligible_samples": 128,
+    "execution_workers": 2,
+    "executions": {
+      "candidate_runs": 97,
+      "checker_runs": 194,
+      "reference_runs": 194,
+      "validator_runs": 127
+    },
+    "generated_tokens": 7887,
+    "generation_seconds": 783.878804219999,
+    "group_categories": {
+      "all_one": 6,
+      "all_zero": 13,
+      "mixed": 13
+    },
+    "groups": 32,
+    "judge_wall_seconds": 326.9179719798267,
+    "judging_seconds": 336.04941801307723,
+    "note": "Training-only reward batch, not a validation result or optimizer run. Full groups with reference/infrastructure failures are excluded. Constant-reward groups are retained and reported. Reviewed semantic supplements run before execution. Positive findings still require independent semantic audits. Per-action judging seconds overlap when problem workers exceed one; judge_wall_seconds reports elapsed local judging.",
+    "prompt_tokens": 171336,
+    "role": "training_policy_rewards",
+    "samples": 128,
+    "status_counts": {
+      "accepted": 47,
+      "invalid_input": 30,
+      "invalid_json": 1,
+      "wrong_answer": 50
+    },
+    "verified_wrong_answers": 50
+  },
+  "role": "corrected_online_samples_judged_updates_prepared",
+  "round_index": 3,
+  "sample_archive": {
+    "bytes": 76031,
+    "completion_sha256": "433a52c12a0ccac3655720e490a8f816f1716d00111630c4fc652370b154b1a2",
+    "path": "/content/semantic-online-round003-samples.tar.gz",
+    "role": "corrected_online_sample_archive",
+    "round_index": 3,
+    "sha256": "5ba71d4eb09cac63e9a24ac8c28de5849dabd953eb7e75f220e7268d77a70231"
+  },
+  "sample_counts": {
+    "generated_tokens": 7887,
+    "prompt_tokens": 171336,
+    "requests": 128,
+    "seconds": 783.878804219999
+  },
+  "workflow_sha256": "6d874d53e85d1344be9e3a4bbd6a186696dda4dde13eab824cfd5c7664c4e7f2"
+}

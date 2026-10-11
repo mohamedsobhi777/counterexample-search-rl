@@ -1,0 +1,90 @@
+{
+  "role": "corrected_online_sampling_complete",
+  "round_index": 3,
+  "archive": {
+    "role": "corrected_online_sample_archive",
+    "round_index": 3,
+    "path": "/content/semantic-online-round003-samples.tar.gz",
+    "bytes": 76031,
+    "sha256": "5ba71d4eb09cac63e9a24ac8c28de5849dabd953eb7e75f220e7268d77a70231",
+    "completion_sha256": "433a52c12a0ccac3655720e490a8f816f1716d00111630c4fc652370b154b1a2"
+  },
+  "samples": 128,
+  "groups": 32,
+  "generated_tokens": 7887,
+  "prompt_tokens": 171336,
+  "generation_seconds": 783.878804219999,
+  "metadata_sha256": "e4446b66e343b42dd9e11aea61299df4d7a6ee523cbe78b7066ae9997e071e78",
+  "preserved_prefixes": {
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/24e41f33bd3945116b08e5c824ee4c076f40447232c91929f6c57af9df328baa/samples.jsonl": {
+      "rows": 116,
+      "sha256": "24e41f33bd3945116b08e5c824ee4c076f40447232c91929f6c57af9df328baa"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/290bbc0f02ac5ea06adeef139744e2838481e6996e0ea57b29acf7ddfd32b9c9/samples.jsonl": {
+      "rows": 128,
+      "sha256": "290bbc0f02ac5ea06adeef139744e2838481e6996e0ea57b29acf7ddfd32b9c9"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/29e6bb4e2727afd7c40c5e929b9f61dd2c521c8ab7aaa6faf77b5d4065ba0260/samples.jsonl": {
+      "rows": 102,
+      "sha256": "29e6bb4e2727afd7c40c5e929b9f61dd2c521c8ab7aaa6faf77b5d4065ba0260"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/2bc9487e76ed0efe2f407d3d7d092d9ab42389464db7dc165bced90de679151c/samples.jsonl": {
+      "rows": 69,
+      "sha256": "2bc9487e76ed0efe2f407d3d7d092d9ab42389464db7dc165bced90de679151c"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/2f867729a830a3e97d792cd21db5061458a89e272f07d853ccf86e2b454003fa/samples.jsonl": {
+      "rows": 127,
+      "sha256": "2f867729a830a3e97d792cd21db5061458a89e272f07d853ccf86e2b454003fa"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/50e93d8e6b314b7d8fb507a6a7cc5ecebfac224aaa8c8553050148640a64e981/samples.jsonl": {
+      "rows": 49,
+      "sha256": "50e93d8e6b314b7d8fb507a6a7cc5ecebfac224aaa8c8553050148640a64e981"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/56554970ec48cef365d0e6ba5fe7a697b5a9542051650214a669eb066a8fce0d/samples.jsonl": {
+      "rows": 119,
+      "sha256": "56554970ec48cef365d0e6ba5fe7a697b5a9542051650214a669eb066a8fce0d"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/66619dfed03ad2c81bf93b6016ad1388b2d3fedf5e173a6eb9f9157115cc4583/samples.jsonl": {
+      "rows": 110,
+      "sha256": "66619dfed03ad2c81bf93b6016ad1388b2d3fedf5e173a6eb9f9157115cc4583"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/8c71d15b0047f90eecbd43ea1d8ea706cf8e13bc548078384e45a030e52eafde/samples.jsonl": {
+      "rows": 50,
+      "sha256": "8c71d15b0047f90eecbd43ea1d8ea706cf8e13bc548078384e45a030e52eafde"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/918eac9c055f5f9ee1eca4477ad2332d1aba84069f0469a579c8bca0a565ccab/samples.jsonl": {
+      "rows": 93,
+      "sha256": "918eac9c055f5f9ee1eca4477ad2332d1aba84069f0469a579c8bca0a565ccab"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/ad266d82e4578ec0833181364f30bd3fc26dcdc20ef0f49b964766338ebea975/samples.jsonl": {
+      "rows": 12,
+      "sha256": "ad266d82e4578ec0833181364f30bd3fc26dcdc20ef0f49b964766338ebea975"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/bf9220256c2fbcd082adbc0a24d923a65a5d1d2b250edcf146fa2dc27f768a68/samples.jsonl": {
+      "rows": 38,
+      "sha256": "bf9220256c2fbcd082adbc0a24d923a65a5d1d2b250edcf146fa2dc27f768a68"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/c9a5a7153f9b49f07f31dc1558ef134c8146042f573a0930210e67b2d780cd70/samples.jsonl": {
+      "rows": 46,
+      "sha256": "c9a5a7153f9b49f07f31dc1558ef134c8146042f573a0930210e67b2d780cd70"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/c9e6703ebac78719d1a542e9f8697491ce0180f6f5fa68f5cfcc4b7220b20913/samples.jsonl": {
+      "rows": 86,
+      "sha256": "c9e6703ebac78719d1a542e9f8697491ce0180f6f5fa68f5cfcc4b7220b20913"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/cafd9340478c565b000f595e63173bdf991375002f791bc9dd36b19c97dadb51/samples.jsonl": {
+      "rows": 57,
+      "sha256": "cafd9340478c565b000f595e63173bdf991375002f791bc9dd36b19c97dadb51"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/cee0a927faafe36cdf92c6adcf06fc4ec35d9225250587edc92318fd3b9b4c4c/samples.jsonl": {
+      "rows": 83,
+      "sha256": "cee0a927faafe36cdf92c6adcf06fc4ec35d9225250587edc92318fd3b9b4c4c"
+    },
+    "outputs/online-rloo-semantic-v2/round-003/automatic-backups-v3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855/samples.jsonl": {
+      "rows": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "all_observed_backups_byte_identical_prefixes": true,
+  "note": "Completed frozen fourth training batch. All collected automatic backups match final response bytes. No training reward or validation efficacy claim."
+}

@@ -1,0 +1,43 @@
+{
+  "role": "corrected_online_round003_recovery_staged",
+  "round_index": 3,
+  "session": "icips-source-caps-recovery-v3",
+  "endpoint": "gpu-a100-s-kkb-usc1f2-d9x3mx8hropu",
+  "parent_restore": {
+    "role": "corrected_online_parent_archives_restored",
+    "parent_round_index": 2,
+    "parents": {
+      "rloo": {
+        "bytes": 370639863,
+        "sha256": "082073af6743da95dbb061ba3f337e4eef94c16810900a253e6f9648bbd519f2",
+        "completion_sha256": "67e4f199f4c00a5b446b1a104623e5decc78e07b117adcb1953f8813dcaf517b",
+        "adapter_sha256": "0adbce24c4ce1109fc033ae3b7e60efcd085742b67e68a12723b52eb6d8cca84",
+        "optimizer_sha256": "53a5b0708c0f23acef83e1d30bc8193dff3f10f0b28eace407179dcf62f914af",
+        "all_completion_files_verified": true
+      },
+      "success_nll": {
+        "bytes": 370557389,
+        "sha256": "609783107c093637e1af6b0c59565483d09e7f3eff378c6c07c978fc93e5feb3",
+        "completion_sha256": "53883d5e4de8b7d037370d57962c6b1270039ba69baf9ca02494dfb90248f841",
+        "adapter_sha256": "fe3f8b7482d45a83f8d3c40aa8069e07d74ebf10a748b237639228ce7fc27436",
+        "optimizer_sha256": "1316725bd9fe9432ff6aa580a88092203d6efdc2c59d280b65a6ade55f4a3804",
+        "all_completion_files_verified": true
+      }
+    }
+  },
+  "sampling_root_restored": true,
+  "sampling_files": 11,
+  "update_input_uploaded": true,
+  "update_replay_launched": false,
+  "prerequisite": "Confirm the existing source-cap recovery suite has completed and all three inference archives are locally collected before starting GPU updates. No competing GPU work or automatic replay has started.",
+  "pending_action": "Launch the unchanged fourth update pair from the restored round002 parents with persistent moments, then independently verify weights, objective accounting and optimizer states. Do not regenerate round003 samples or rewards.",
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-003/parents-restored-v4.json": "220bde51b5e99a52d6a3bd3e64a0fdcc5ed31027fd33396c89ceae3ce0296ab0",
+    "outputs/online-rloo-semantic-v2/round-003/completed-sampling-root-v4.tar.gz": "9aa2b8081b3b8d383fbe661ffb5e6e906e0eb8f7e1bb77f2568a1096b974ccc4",
+    "outputs/online-rloo-semantic-v2/round-003/completed-sampling-root-v4.json": "24264dfca24750e15fc059ae0ef6c26642ce16382312eb513e39809638984e0a",
+    "outputs/online-rloo-semantic-v2/round-003/paired-update-launch.json": "fb0ba8a5153350100d71f2876070dc79ed10f739663ee94e066fb6fec5d3f732",
+    "outputs/online-rloo-semantic-v2/round-003/paired-update-input.tar.gz": "36054ea16ccb9d4368dec7d237f214fd2b4ec1c716bc92731bb13ec04fb1d5e1",
+    "reports/semantic-online-round003-runtime-loss-v3.json": "c63f8989ea84645508a2191cf100a28c7f7ceeaf2702bf6bbb6c4d5674fe31d4"
+  },
+  "note": "File transport/restoration only, performed while source inference continues on its existing A100. No additional VM allocation or research update. The missing runtime\u2019s unobserved update compute remains unknown."
+}
