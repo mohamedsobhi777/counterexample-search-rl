@@ -1,0 +1,19 @@
+{
+  "role": "development_training_data_hold",
+  "protocol_sha256": "46db9b4d70e00097e5c2f361328ab9e6fe596ad8f481f12c95644152d309e268",
+  "audit_sha256": "fed821fbbc15ab5b6a876f291ed79a393225e8c7385aeb82e477489a1ae34177",
+  "affected_problem": "260_B",
+  "invalid_training_source_sha256": "1ac3b0d78e82b53917812ef99fe5ed148bb207aecbff3968063a168f06331b48",
+  "last_completed_round": 0,
+  "round_one_samples_and_rewards_preserved": true,
+  "round_one_updates_executed": false,
+  "action": "Do not execute further updates under this initialization/schedule pending semantic data correction and a separately versioned protocol.",
+  "reason": "One human SFT target contains no valid date despite the problem guarantee. Actual GPU token audit confirms inclusion. The supplied validator and reference agreement are insufficient to establish input conformance.",
+  "preserve": "All historical checkpoints, completed validation and pending independent validation audits remain diagnostic evidence. No existing data or reported count is silently replaced.",
+  "next_work": [
+    "Audit 260B and broader input guarantees on training witnesses and reward actions",
+    "Version semantic checks and corrected human/mutation matching symmetrically",
+    "Retrain affected source conditions and supervised initialization under a new protocol",
+    "Resume substantive learning comparisons using corrected data; retain old results as labeled diagnostics"
+  ]
+}
