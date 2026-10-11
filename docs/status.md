@@ -1,6 +1,10 @@
-# Current research state — 2026-10-10
+# Current research state — 2026-10-11
 
 The research goal remains active. Both private repositories and Overleaf drafts are maintained. No final-test programs have been executed. The first one-update RL diagnostic establishes no improvement over supervised initialization; extended training and stronger controls remain required. A second paper remains conditional on an independent source-transfer contribution.
+
+## Latest execution state
+
+Colab runtimes were lost. The completed fresh 128-action reward batch, all trained adapters, and 67 reasoning responses are preserved locally and in W&B. A full-token human-source validation run printed 112 completions but its responses were not downloaded; its 4,852 generated tokens are recorded as lost work, with unknown measured runtime and no judged outcomes. Recovery/replay requires explicit amendments. The local RTX 4090 Laptop GPU passes the full Qwen/LoRA exact-resume diagnostic. Both online update branches complete the first scheduled round under a frozen hardware/path amendment and pass actual adapter/optimizer verification. Shared pre-update probabilities match on all 876 successful completion tokens. RLOO/NLL updates take 104.2/36.0 seconds. Fresh round-one sampling is running from the verified RLOO endpoint; no 32-round endpoint or new validation result is available. Earlier execution updates below are historical and superseded by this dated state.
 
 ## Data and training
 

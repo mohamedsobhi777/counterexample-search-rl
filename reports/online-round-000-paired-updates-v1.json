@@ -1,0 +1,106 @@
+{
+  "role": "completed_first_fresh_online_round",
+  "round_index": 0,
+  "rloo": {
+    "role": "online_policy_round_result",
+    "branch": "rloo",
+    "round_index": 0,
+    "request_sha256": "f02fa1881f501d1edfea21a0198ee4253986da7f69ff9f6cd5be38d7220c6c7c",
+    "protocol_sha256": "46db9b4d70e00097e5c2f361328ab9e6fe596ad8f481f12c95644152d309e268",
+    "parent_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "sampling_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "reward_manifest_sha256": "670ad9037939b7282c486aef9c714813e802fd40b8e487d510528eb27e7aac6c",
+    "selection": {
+      "groups": 32,
+      "group_categories": {
+        "all_zero": 16,
+        "mixed": 14,
+        "all_one": 2
+      },
+      "eligible_sequences": 128,
+      "successful_sequences": 35,
+      "eligible_completion_tokens": 11656,
+      "successful_completion_tokens": 876
+    },
+    "update": {
+      "optimizer_steps": 1,
+      "sequence_denominator": 128,
+      "forwarded_sequences": 128,
+      "gradient_sequences": 56,
+      "forward_input_tokens": 193756,
+      "forward_completion_tokens": 11656,
+      "gradient_completion_tokens": 1755,
+      "pre_update_surrogate_loss": -1.335261249449104,
+      "gradient_norm_before_clipping": 6.861843585968018,
+      "status": "updated"
+    },
+    "total_optimizer_steps": 1,
+    "adapter_parameter_delta_l2": 0.00571488598217379,
+    "update_seconds": 104.23493504431099,
+    "peak_allocated_bytes": 11435362304,
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "torch": "2.11.0+cu130",
+    "packages": {
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "peft": "0.17.1"
+    },
+    "note": "One scheduled training-only round; no validation or efficacy claim. Successful-output control consumes the RL stream using its own optimizer and weights."
+  },
+  "success_nll": {
+    "role": "online_policy_round_result",
+    "branch": "success_nll",
+    "round_index": 0,
+    "request_sha256": "7fddc769fbc6f2b3702c3799d60090178a98c63df51a03314a599309b19c64df",
+    "protocol_sha256": "46db9b4d70e00097e5c2f361328ab9e6fe596ad8f481f12c95644152d309e268",
+    "parent_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "sampling_adapter_sha256": "655b2e074e6ccb8b60c623ee39a42a64f821f2e474e827e54c53b069ee720f0e",
+    "reward_manifest_sha256": "670ad9037939b7282c486aef9c714813e802fd40b8e487d510528eb27e7aac6c",
+    "selection": {
+      "groups": 32,
+      "group_categories": {
+        "all_zero": 16,
+        "mixed": 14,
+        "all_one": 2
+      },
+      "eligible_sequences": 128,
+      "successful_sequences": 35,
+      "eligible_completion_tokens": 11656,
+      "successful_completion_tokens": 876
+    },
+    "update": {
+      "optimizer_steps": 1,
+      "sequence_denominator": 35,
+      "forwarded_sequences": 35,
+      "gradient_sequences": 35,
+      "forward_input_tokens": 40582,
+      "forward_completion_tokens": 876,
+      "gradient_completion_tokens": 876,
+      "pre_update_surrogate_loss": 9.564007114619017,
+      "gradient_norm_before_clipping": 24.0932559967041,
+      "status": "updated"
+    },
+    "total_optimizer_steps": 1,
+    "adapter_parameter_delta_l2": 0.005712741348707311,
+    "update_seconds": 36.00756174419075,
+    "peak_allocated_bytes": 10364781568,
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "torch": "2.11.0+cu130",
+    "packages": {
+      "transformers": "4.57.1",
+      "accelerate": "1.10.1",
+      "peft": "0.17.1"
+    },
+    "note": "One scheduled training-only round; no validation or efficacy claim. Successful-output control consumes the RL stream using its own optimizer and weights."
+  },
+  "shared_positive_sequences": 35,
+  "shared_positive_completion_tokens": 876,
+  "shared_preupdate_probabilities_exact": true,
+  "verification_sha256": {
+    "online-round-000-rloo-verified-v1.json": "afc5e1c2d3cdbc0bf25da9574803c1fa956d030c1878b09a631352c07eda2d38",
+    "online-round-000-rloo-optimizer-verified-v1.json": "92e7c58c349074cbbb0aad344adc1382ae392f4cebe42a3b19cb66eb9892fee3",
+    "online-round-000-success-nll-verified-v1.json": "9816543ec5f20392c804b4816e30b6fe21085717dddde9c02143777f235b14d1",
+    "online-round-000-success-nll-optimizer-verified-v1.json": "e8ca3ea2e1815e033f65e133a53d88fd49bfdcc2900a201cfc8b09417939f7a4"
+  },
+  "note": "First scheduled training round only, not the fixed 32-round endpoint or a validation efficacy result. Both branches preserve their own AdamW state. Round-zero sampling was on A100 and updates on RTX under a frozen amendment."
+}
