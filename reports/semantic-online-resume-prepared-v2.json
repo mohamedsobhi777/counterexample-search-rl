@@ -1,0 +1,9 @@
+{
+  "role": "corrected_online_resume_diagnostic_prepared",
+  "input_archive_sha256": "8cd957db2fb6b8a9abb3243f0c624fd6b0b7fc467aa947f442a6dc839446ec04",
+  "manifest_sha256": "95f3aa49088a789f02e9a0396034b120bb028733c316ee97cab0920e00e1eb24",
+  "protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+  "initial_checkpoint_archive_sha256": "e1f3c4fcbda7a36f85c063341dafd8e86e8a6860ae0c4ef554162f5943961420",
+  "script_sha256": "b65c9617602a2f4c29ea5fae53887fe90068af947d31f83ab879a992e72a4341",
+  "diagnostic_started": false
+}

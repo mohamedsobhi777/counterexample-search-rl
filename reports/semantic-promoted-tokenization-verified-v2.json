@@ -1,0 +1,10 @@
+{
+  "role": "corrected_online_tokenization_verified",
+  "fresh_audit_sha256": "0126a40b40cc6b885610910e8b231a4e7073b72c805c8c1bbdfbc53350eb3510",
+  "candidate_audit_sha256": "2aca1bab51889e362bbb4c905d0bf9ec0fa307651a10eccb2e767d77298e99dd",
+  "exact_ordered_rows_equal": true,
+  "examples": 440,
+  "included": 438,
+  "problems": 75,
+  "note": "Fresh tokenization against the promoted export. Dataset bytes and every row agree with the prior candidate audit; only the export provenance role/manifest changes."
+}
