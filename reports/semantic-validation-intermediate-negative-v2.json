@@ -1,0 +1,8 @@
+{
+  "role": "corrected_validation_intermediate_checkpoint_rejection",
+  "returncode": 1,
+  "output_created": false,
+  "error": "ValueError: Only verified corrected final checkpoint allowed",
+  "preparer_sha256": "954720d0ae5026b6f7ee796560d5dbc6e7485e3aaf6607f3bd854401b0c746a1",
+  "note": "Actual first-epoch backup cannot be promoted to development inference by this preparer; final verified endpoint is required."
+}

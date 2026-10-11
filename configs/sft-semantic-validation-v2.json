@@ -1,0 +1,30 @@
+{
+  "role": "corrected_sft_development_validation",
+  "checkpoint_selection": "Only independently verified final330-step corrected SFT endpoint; no intermediate selection.",
+  "split": "validation",
+  "final_test_execution": false,
+  "programs": 112,
+  "problems": 19,
+  "source_round": "outputs/episodes-sft-repaired-feedback-v1/round-000",
+  "source_manifest_sha256": "c7782eb2ee6936363b54be0b5678d1d52c64539fa973714db3d916017ea70f1e",
+  "source_requests_sha256": "53ff7fff287847be833a520a26bdb9c7d06b81096357bd0a2bf96996eaf684a5",
+  "source_states_sha256": "aaf6bd6bc1bbfae514bfd32adfe37be09bc5963def45cf31e5361b95327638d6",
+  "generation_config": {
+    "enable_thinking": false,
+    "initial_attempts": 1,
+    "max_context_tokens": 16384,
+    "max_input_bytes": 8192,
+    "max_new_tokens": 2048,
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8
+  },
+  "seed": 20261010,
+  "inference_script_sha256": "f3dd752cd0b671cc51d5ff45f57dca2f92751c6dde6dcab72c29e49871c02ad9",
+  "judge_script_sha256": "db8a007a6924c1953a2371b38df4ff68c954b3d0bea708e78801e208d34e2f37",
+  "training_config_sha256": "23e2b0015ed122e5aa34ae8f1525d1df57f2dd39a61e270aef0bbce2ec3f81a6",
+  "training_verifier_sha256": "d0d05b70cb2a9ec4696b5f7fee28b721828c5aa70bc5ba92e5d29b9ee233c78c",
+  "scope": "Initial fixed first-attempt development pass; preserve episode state for later four-attempt feedback/independent controls. Positives require independent semantic checks and repeated normal-exit failures. No final test or efficacy-based checkpoint selection."
+}
