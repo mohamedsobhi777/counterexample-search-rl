@@ -1,0 +1,21 @@
+{
+  "role": "corrected_sft_epoch_backup_verified",
+  "step": 110,
+  "epoch": 1.0,
+  "finite_adapter_tensors": 504,
+  "nonzero_lora_B_tensors": 252,
+  "finite_optimizer_states": 504,
+  "files_sha256": {
+    "adapter_config.json": "f7655e54c9124edec2a4202632bb8664a676c8b51dd5c5e1e8903b8287231d30",
+    "adapter_model.safetensors": "22f6d0a4cfb64f28d662b98f43eb6b9967b8c243463b0f120157ceef7b391c82",
+    "optimizer.pt": "d33f40bfec4d5aa0ac62eaacca4f26aa1dc8331907e700d8ae9b09830d033ca8",
+    "rng_state.pth": "da553f9801f9f7539731899dc0b50a9bdd4d6146efa7e89daab5ca93b7f73384",
+    "scheduler.pt": "019b5c7d2a1ec8b6cb391e8b0220ac9e5ac49401ad9f197f1ae0a009b1782605",
+    "trainer_state.json": "d7fd8e5e98a1189ad223af2426ce7f1399cb992553ccb4aedd2c3c5ba117bcde",
+    "training_args.bin": "1bf68d9180073ccc92b24d72c222c8d669581121d2eca4fb611938ffbf535f69"
+  },
+  "request_sha256": "58e017b84b41dbf4b0fd4872547304c8152802614884ce74ea2a65ea928ce9b7",
+  "verifier_sha256": "56a09128f0942c8d190924067d83b964cd7fd84a4554c740ca1f933a4d2f78fe",
+  "completion_verified": false,
+  "note": "First-epoch recovery backup from the continuing run, not the selected three-epoch endpoint. RNG/scheduler/arguments are byte-preserved; actual resume equivalence has not been tested."
+}
