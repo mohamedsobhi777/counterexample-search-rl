@@ -1,0 +1,196 @@
+{
+  "role": "test_statement_validator_review",
+  "reviewer": "Claude (AI assistant) on 2026-10-20; manual reading of each statement input section against its validator",
+  "problems": 23,
+  "gaps": [
+    "1208_D"
+  ],
+  "cohort_problems": 22,
+  "tasks": [
+    {
+      "id": "1037_E",
+      "problem_sha256": "d25a96bf006c9e1a03c51e62e0178daa56e71640471c886ac5adc2bad9b54cc4",
+      "validator_sha256": "a68b63449609521e0d011f9e77f4686ae115a00d6bdd35538c1e9c171aaa386d",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "1117_F",
+      "problem_sha256": "77c433bb7efdfe66f5e3d030120c6fe49fac7c5778405280457d52f1f8eb68bc",
+      "validator_sha256": "44d86b47126c3ee151348ca190f0d21784dc6c65bdabbb1136745cf80739a772",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "1202_C",
+      "problem_sha256": "d57984cd9bc47b23c0b8b0bc19dfa733a6049cdd916e7cfbdc924162851d420e",
+      "validator_sha256": "0f05e0b9412193cb1cacd5bb6a44f726ae8d72668f054e44bb3fef944289bf1b",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "1208_D",
+      "problem_sha256": "d3ff00bdd6247dfdc9dda92717e09c18c748b4d12258112500151a2ebfa18817",
+      "validator_sha256": "9dec6e3ba538b8775dfdd5af4f025e40c9974820e33305091af613476cc7c3ab",
+      "finding": "gap",
+      "detail": "The guarantee that s corresponds to a valid permutation is not enforced: the validator treats s_i+1 as an order statistic, while s_i is a sum of smaller earlier values. The same validator rejects the statement's public example, so the problem is already excluded from the test cohort (public_validator_rejection).",
+      "in_cohort": false
+    },
+    {
+      "id": "1227_D1",
+      "problem_sha256": "4b0eaa4473ced6686415db9bc132d8b8f74768230fd89270c6d7a0f5d5e7e06f",
+      "validator_sha256": "afb5fea8e7c8ee78afde7350756244578c1f72100df1f50db73527cd7a7756eb",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "124_D",
+      "problem_sha256": "5a3cf30d46949d41e5b5395ca1a5b26b57b7bec21ecb872e269cc9359d939a94",
+      "validator_sha256": "5fb64b18b9c1a815366d67a7ae949ab3e3ddc50b7beedf426b066fd499437897",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "1269_E",
+      "problem_sha256": "ad48d2b7b211744aa000d65817a19b5d107b49f208509546c3df099f9f09fae3",
+      "validator_sha256": "4fbb9d50b441f5c7077bc565537a819a2c50305e9edd1f6e87a72b4c8f9ff8c5",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "1374_B",
+      "problem_sha256": "40028c64e0b4fb3421a1eb8d132b4b662b318c3a81bb2ae8371b660dc5064bf7",
+      "validator_sha256": "5d87e69e30d8bec54a51a682dd1941a85472310ecc850943f2a62c7b49fe47fc",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "1470_E",
+      "problem_sha256": "fce2b3484cce32afe72995cda8d6e08979e88af19176379bbde63c388b062502",
+      "validator_sha256": "e3524855507d3d2857970da63b538e144a5f416c9492e829178d6b10f7ca0196",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "1490_G",
+      "problem_sha256": "00562330fdb522ea26864bb6b3dda367c72e913a544564257afc601efb5976f8",
+      "validator_sha256": "0bc652bf73590d4bb6723f612b01c45054102569ca9b06030aff5f4744ee8254",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "242_C",
+      "problem_sha256": "6760338752c88ee4ff256c860bd8ae8dd5c4b4a5f60765c243c7404888eaeb00",
+      "validator_sha256": "604ff4c71276d67290bc2d8082dc3c9ede8f6e4ae6fcdaf3817a989ca8da5c13",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "268_A",
+      "problem_sha256": "90fcf4d9dadeb161590d96a3f6576f49655a30de0db0181708ff1d78ebfd437a",
+      "validator_sha256": "75752b5664ca3a42c7bc7e63df7c9a1bad7b07c9751b275043349247a1620ae7",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "284_B",
+      "problem_sha256": "18d6a2a013bbef4fab0d1ff2f5a11924c302f75d980643734bd74ab046eb97ef",
+      "validator_sha256": "8ae50306d09958ae52743a7bdec9781455af8eb426d5793d94c276fd41b3a9c1",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "354_B",
+      "problem_sha256": "e002bbf304988dea81ab76738d367426cfe8f57f3fc2b9a69e1c26b9de16409b",
+      "validator_sha256": "6df0bdbe30e69f400f0b4d06ed6b616fa93e4cee69f4bdffe3875e34b58bf4ad",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "44_B",
+      "problem_sha256": "ecc888bf7589199dd7cfdcb2cc6e21215dafbe88ba1a004db81bb68d5220df32",
+      "validator_sha256": "302e2f2fd525a7757ceebff3368eda0f9e96fa680027b1b4972e5e02f6fa7d40",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "478_A",
+      "problem_sha256": "ccdc8a8c3bdc78a572e802b44fb56df8ffb27e7bc97903956ab5a8c07359db93",
+      "validator_sha256": "cf52032018ea2b85fb2d10db580966eaee41f99d3aef46c3033f5ba40311f920",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "494_D",
+      "problem_sha256": "6ee836e0b89a58686a2468ce35aca41920d2cd1a8197e1697349431e00c4a058",
+      "validator_sha256": "fc8122fe841b22c1a95e852557e20c30ac0f46998179b20c00d4edc66165bd7c",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "633_H",
+      "problem_sha256": "9e4b439eb3d6c4fd6d92042f394636b4ca0ffc49d8a03c9f2109a26d83c0d8e8",
+      "validator_sha256": "31bd8f8d021db47624fb01fc96ef1ac2830dda220bc8ab89d803e5adc81fbb1d",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "691_D",
+      "problem_sha256": "6ba5c81d9f007d12243eb5f109a0f793720f7957e67da6611eff6861fe4f7413",
+      "validator_sha256": "0b2fee9200cd0db2e5568937744e69325e022a01fc406d6af88ae7e18e767c2f",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "7_B",
+      "problem_sha256": "224122b627b44e6035a1647b1cd4e638b20e1b52321be01f66957807dfb81f2b",
+      "validator_sha256": "023d3be1022c483444f479d855b852fdf3e4e52346d17d9c8f14028537f86a5b",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "846_B",
+      "problem_sha256": "57243201680772adc952f0d9a6496e7d20ed6b927f0632b1ad1b0a23c494ddc3",
+      "validator_sha256": "2a6b2cee18dcb5d8035a53c6edb0fcd39d529432e789d2d051d2d80014f8963e",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "893_D",
+      "problem_sha256": "229511acb5b444fc9b9f351e8f44a6098f2aeba018f03429e643415ecc9d95e7",
+      "validator_sha256": "7329641962a1134ff5188bfed26ce80f7a28e4f96e346989ce511798a8c8b90f",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    },
+    {
+      "id": "914_F",
+      "problem_sha256": "4c2d1abe6131ee9c68ccf890770f9b959a4fff0f829590401a5c22cb29e3986e",
+      "validator_sha256": "87c4430d0ed8f108b51f80d1125944ea848e37321f82c47d8ed885afe59221f3",
+      "finding": "no_gap_found",
+      "detail": "All stated ranges, structural guarantees (permutation, tree, distinctness, crispness, symmetry, aggregate sums, non-bad endpoints) are enforced by the supplied validator.",
+      "in_cohort": true
+    }
+  ],
+  "note": "Review of stated input guarantees only; not a proof of validator correctness."
+}
