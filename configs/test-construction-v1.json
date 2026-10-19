@@ -1,0 +1,9 @@
+{
+  "role": "test_construction_protocol",
+  "decided": "2026-10-20",
+  "construction_authorized": true,
+  "model_inference_authorized": false,
+  "settings": "Identical to configs/validation-v1.json: all 23 test problems, 40 scanned candidates and at most 6 retained bugs per problem, public-example pass, wrong-answer witness against two agreeing references, then the same repeat-stability screening.",
+  "rationale": "Construction executes contestant programs and references only; no model sees test problems. Model inference on test stays disabled until every evaluation protocol (multiseed v4 and the LLM-bug source) is frozen and a separate test-evaluation config authorizes it.",
+  "required_before_inference": ["statement-versus-validator review of all 23 test problems, as done for training", "independent bounded oracles for audited positives"]
+}

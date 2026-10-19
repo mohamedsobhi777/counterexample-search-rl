@@ -1,8 +1,9 @@
 """Build witness-verified, sample-passing bug records on train or validation.
 
 All external programs (including validators/generators) execute in isolated containers.
-Reports include every attempted task and exclusion. No test-partition execution.
-Validation construction supports human sources only and preserves split labels.
+Reports include every attempted task and exclusion. Held-out construction (validation,
+and test once configs/test-construction-v1.json authorizes it) supports human sources only
+and preserves split labels.
 """
 import argparse,collections,concurrent.futures,contextlib,dataclasses,json,random,shlex,time,subprocess
 from pathlib import Path
@@ -15,7 +16,7 @@ from cexsearch.overlap import heldout_source_hashes,hash_set_digest
 parser=argparse.ArgumentParser()
 parser.add_argument('--problem-limit',type=int,default=12)
 parser.add_argument('--problem-offset',type=int,default=0)
-parser.add_argument('--split',choices=['train','validation'],default='train')
+parser.add_argument('--split',choices=['train','validation','test'],default='train')
 parser.add_argument('--scan-candidates',type=int,default=40)
 parser.add_argument('--max-bugs',type=int,default=6)
 parser.add_argument('--workers',type=int,default=3)
@@ -24,6 +25,7 @@ parser.add_argument('--source-kind',choices=['human','synthetic_mutation','model
 parser.add_argument('--source-proposals',type=Path)
 parser.add_argument('--generator-commands-manifest',type=Path)
 args=parser.parse_args()
+if args.split=='test' and not json.loads(Path('configs/test-construction-v1.json').read_text())['construction_authorized']:parser.error('Test construction is not authorized')
 if args.problem_offset<0 or min(args.problem_limit,args.scan_candidates,args.max_bugs,args.workers)<1:
  parser.error('Offset must be nonnegative and all budgets must be positive')
 if (args.source_kind=='human') != (args.source_proposals is None):parser.error('Nonhuman sources require --source-proposals; human sources forbid it')
@@ -187,7 +189,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor
    report={'id':id,'status':'infrastructure_failure','error':str(e),'bugs':[],'counts':{}}
    write_json(output/(id+'.json'),report)
   reports.append(report);print(id,report['status'],len(report['bugs']),flush=True)
-summary={'role':'training_pool_construction' if args.split=='train' else 'validation_pool_construction','problems_attempted':len(reports),
+summary={'role':{'train':'training_pool_construction','validation':'validation_pool_construction','test':'test_pool_construction'}[args.split],'problems_attempted':len(reports),
  'status_counts':dict(collections.Counter(r['status'] for r in reports)),
  'source_kind':args.source_kind,'retained_bugs':sum(len(r['bugs']) for r in reports),
  'counts':dict(sum((collections.Counter(r['counts']) for r in reports),collections.Counter()))}
