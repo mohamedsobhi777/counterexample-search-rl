@@ -28,8 +28,8 @@ image=subprocess.check_output(['docker','image','inspect','cexsearch-runner:pilo
 problems={};pool_metadata=[]
 for pool in args.pool:
  meta=json.loads((pool/'metadata.json').read_text());summary=json.loads((pool/'summary.json').read_text())
- if meta['split'] not in ['train','validation'] or summary['problems_attempted']!=len(meta['selected_ids']):
-  raise ValueError('Only completed train/validation pools may be audited')
+ if meta['split'] not in ['train','validation','test'] or summary['problems_attempted']!=len(meta['selected_ids']):
+  raise ValueError('Only completed train/validation/test pools may be audited')
  if meta['docker_image']!=image or meta['testlib_sha256']!=sha256_file(header_path):
   raise ValueError('Execution environment changed')
  pool_metadata.append({'pool':str(pool),'metadata_sha256':sha256_file(pool/'metadata.json'),'summary_sha256':sha256_file(pool/'summary.json')})
