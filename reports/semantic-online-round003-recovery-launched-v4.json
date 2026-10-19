@@ -1,0 +1,20 @@
+{
+  "role": "corrected_online_round003_recovery_launched",
+  "round_index": 3,
+  "session": "icips-source-caps-recovery-v3",
+  "launch": {
+    "role": "corrected_later_update_worker_launched",
+    "round_index": 3,
+    "pid": 11796,
+    "log": "/content/icips-semantic-round003-updates/worker.log"
+  },
+  "source_validation_inference_complete": true,
+  "all_three_source_inference_archives_locally_collected_and_hash_verified": true,
+  "files_sha256": {
+    "outputs/online-rloo-semantic-v2/round-003/paired-update-launch.json": "fb0ba8a5153350100d71f2876070dc79ed10f739663ee94e066fb6fec5d3f732",
+    "outputs/online-rloo-semantic-v2/round-003/paired-update-input.tar.gz": "36054ea16ccb9d4368dec7d237f214fd2b4ec1c716bc92731bb13ec04fb1d5e1",
+    "reports/semantic-online-round003-recovery-staged-v4.json": "6bec8054c19d0915789f397e19b9a4100e337efcd6e23a279466406bcb51435a",
+    "scripts/colab/supervise_semantic_update_recovery_v4.py": "e447eef14837069753d4cd638216b535c6fcca9821a9ce500426fb757a23c01b"
+  },
+  "note": "Unchanged frozen launcher, update bundles, third-update parent weights and persistent optimizer moments. No resampling. The Colab cell awaits the actual worker and archive completion without retries; this does not identify the cause of earlier runtime losses or bypass platform limits. Completed updates still require independent verification."
+}
