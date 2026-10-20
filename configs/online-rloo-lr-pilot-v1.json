@@ -1,0 +1,25 @@
+{
+  "role": "online_rloo_lr_pilot_protocol",
+  "decided": "2026-10-20, before any pilot sampling or update",
+  "motivation": "Under configs/online-rloo-semantic-v2.json (lr 1e-6) Adam moved every parameter by exactly steps x lr; after four rounds RLOO and the success-NLL control differed only in direction (drafts/REVIEW-2026-10-11.md). A null result there would reflect the step size, not the method.",
+  "base_protocol": "configs/online-rloo-semantic-v2.json",
+  "base_protocol_sha256": "1a7e0b20220c73f298972ec582b7ade455bbfd9e0cd0aa737451fb3f289371ab",
+  "schedule": "outputs/online-rloo-semantic-v2/schedule (frozen 32-round schedule); the pilot uses rounds 0-7 only",
+  "schedule_manifest_sha256": "fa13754b75b56cf922f199827ca0c28b08fc9f81d08c9bfa8e4003d210855429",
+  "rounds": 8,
+  "learning_rates": [
+    1e-05,
+    5e-05
+  ],
+  "unchanged_from_base": "initial adapter (corrected SFT), sampling distribution (temperature 1, full softmax, 2048 new tokens, 8192 context, per-request seeds), semantic reward protocol and judge script, RLOO estimator and denominator, success-NLL control on the same RLOO stream, AdamW betas/epsilon/weight decay, gradient cap 1, dropout disabled, one optimizer step per round, no-signal skipping",
+  "changed_from_base": [
+    "learning rate",
+    "number of rounds (8 of 32)",
+    "hardware: local RTX 4090 Laptop GPU instead of a Colab A100",
+    "sampling from a merged copy of the current RLOO adapter",
+    "optimizer state restored with load_state_dict in the same process-independent parameter order (checked by name and shape)"
+  ],
+  "evaluation": "SFT initialization and the four round-8 endpoints (2 learning rates x 2 branches) on the frozen 112-program validation cohort with the v4 k=8 protocol of human-bug-transfer (infer_k_samples_v4.py, judge_k_samples_cached_v4.py, bounded-oracle audit). Training reward per round and adapter movement are reported for every round. No intermediate checkpoint is evaluated.",
+  "decision_rule": "The RL paper proceeds only if, at some learning rate, the RLOO endpoint beats both the SFT initialization and its matched success-NLL control on the audited per-sample discovery rate, each with a problem-bootstrap 95% interval excluding zero (single seed; two learning rates are tested, so the result is exploratory). Otherwise RL is reported, if at all, as a negative pilot.",
+  "test_split": "Not used."
+}
