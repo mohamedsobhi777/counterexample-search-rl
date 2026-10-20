@@ -8,6 +8,7 @@ Run from the repository root: python3 scripts/local/rl_pilot_run.py
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -88,6 +89,10 @@ for lr in pilot['learning_rates']:
                      *(['--optimizer', optimizer] if optimizer else []), '--learning-rate', lr, '--round-index', index,
                      '--output', out], rd/f'{branch}-update.log')
             parents[branch] = (out/'adapter', out/'optimizer.pt')
+            previous = base/f'round-{index-1:03d}'/branch
+            if index and (previous/'optimizer.pt').exists():  # disk: keep only the current parent state (hashes stay in report.json)
+                (previous/'optimizer.pt').unlink()
+                shutil.rmtree(previous/'adapter')
             report = read(out/'report.json')
             print('ROUND', lr, index, branch, report['update']['status'], 'reward_rate=%.3f' % (
                 report['selection']['successful_sequences']/max(1, report['selection']['eligible_sequences'])),
